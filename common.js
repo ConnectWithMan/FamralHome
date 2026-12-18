@@ -525,7 +525,7 @@
                         </svg>
                     </button>
                     <div class="dropdown-menu">
-                        <a href="/practice/mock-test">Mock Tests</a>
+                        <a href="/practice/mock-tests">Mock Tests</a>
                         <a href="/practice/test-series">Test Series</a>
                         <a href="/practice" style="font-weight: 600; color: var(--primary-color, #0067b8); background: var(--surface-color, #f8fafc);">Practice Overview &rarr;</a>
                     </div>
