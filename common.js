@@ -56,6 +56,7 @@
             color: var(--text-dark);
             text-decoration: none;
             letter-spacing: -0.01em;
+            flex-shrink: 0;
         }
 
         .nav-logo img {
@@ -120,6 +121,13 @@
 
         .dropdown-menu.show {
             display: block;
+        }
+
+        @media (min-width: 821px) {
+            .nav-item.dropdown:last-child .dropdown-menu {
+                left: auto;
+                right: 0;
+            }
         }
 
         .dropdown-toggle .famral-icon {
@@ -324,7 +332,7 @@
             }
         }
 
-        @media (min-width: 769px) and (max-width: 960px) {
+        @media (min-width: 821px) and (max-width: 1024px) {
             .nav-container {
                 padding: 0 1rem;
             }
@@ -338,7 +346,7 @@
             }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 820px) {
             .navbar {
                 padding: 0.5rem 0;
             }
@@ -516,6 +524,22 @@
             <div class="nav-links-wrapper" id="navLinks">
                 <a href="/" class="nav-link">Home</a>
 
+                <!-- Navigator Dropdown -->
+                <div class="nav-item dropdown">
+                    <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+                        Navigator
+                        <svg class="famral-icon" style="width: 12px; height: 12px;" viewBox="0 0 24 24" stroke-width="2.5">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="/navigator/josaa-choice-builder">JoSAA Choice List Builder</a>
+                        <a href="/counselling/josaa">JoSAA Counselling Guide</a>
+                        <a href="/counselling/csab">CSAB Counselling Guide</a>
+                        <a href="/navigator" style="font-weight: 600; color: var(--primary-color, #0067b8); background: var(--surface-color, #f8fafc);">Navigator Overview &rarr;</a>
+                    </div>
+                </div>
+
                 <!-- Practice Dropdown -->
                 <div class="nav-item dropdown">
                     <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
@@ -527,72 +551,51 @@
                     <div class="dropdown-menu">
                         <a href="/practice/mock-tests">Mock Tests</a>
                         <a href="/practice/test-series">Test Series</a>
+                        <a href="/practice/jee-test-series">JEE Test Series 2027</a>
                         <a href="/practice" style="font-weight: 600; color: var(--primary-color, #0067b8); background: var(--surface-color, #f8fafc);">Practice Overview &rarr;</a>
                     </div>
                 </div>
 
-                <!-- Rank Predictor Dropdown -->
-                <div class="nav-item dropdown">
-                    <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-                        Rank Predictor
-                        <svg class="famral-icon" style="width: 12px; height: 12px;" viewBox="0 0 24 24" stroke-width="2.5">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg>
-                    </button>
-                    <div class="dropdown-menu">
-                        <a href="/exam/ap-eapcet/rank-predictor">AP EAPCET Rank Predictor</a>
-                        <a href="/exam/kcet/rank-predictor">KCET Rank Predictor</a>
-                        <a href="/exam/comedk/rank-predictor">COMEDK Rank Predictor</a>
-                        <a href="/exam/jee-main/rank-predictor">JEE Main Rank Predictor</a>
-                        <a href="/exam/jee-advanced/rank-predictor">JEE Advanced Rank Predictor</a>
-                        <a href="/exam/mht-cet/rank-predictor">MHT CET Rank Predictor</a>
-                        <a href="/exam/keam/rank-predictor">KEAM Rank Predictor</a>
-                        <a href="/exam/wbjee/rank-predictor">WBJEE Rank Predictor</a>
-                        <a href="/counselling/tnea/rank-predictor">TNEA Rank Predictor</a>
-                        <a href="/rank-predictor" style="font-weight: 600; color: var(--primary-color, #0067b8); background: var(--surface-color, #f8fafc);">View All Rank Predictors &rarr;</a>
-                    </div>
-                </div>
+                <a href="/notes" class="nav-link">Notes</a>
 
-                <!-- Percentile Predictor Dropdown -->
+                <!-- Counselling Dropdown -->
                 <div class="nav-item dropdown">
                     <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-                        Percentile Predictor
+                        Counselling
                         <svg class="famral-icon" style="width: 12px; height: 12px;" viewBox="0 0 24 24" stroke-width="2.5">
                             <polyline points="6 9 12 15 18 9"></polyline>
                         </svg>
                     </button>
                     <div class="dropdown-menu">
-                        <a href="/exam/jee-main/percentile-predictor">JEE Main Percentile Predictor</a>
-                        <a href="/exam/mht-cet/percentile-predictor">MHT CET Percentile Predictor</a>
-                        <a href="/exam/cat/percentile-predictor">CAT Percentile Predictor</a>
-                        <a href="/exam/nmat/percentile-predictor">NMAT Percentile Predictor</a>
-                        <a href="/exam/cuet/percentile-predictor">CUET Percentile Predictor</a>
-                        <a href="/percentile-predictor" style="font-weight: 600; color: var(--primary-color, #0067b8); background: var(--surface-color, #f8fafc);">View All Percentile Predictors &rarr;</a>
+                        <a href="/counselling/josaa">JoSAA Counselling</a>
+                        <a href="/counselling/csab">CSAB Special Rounds</a>
+                        <a href="/counselling/uptac">UPTAC Counselling</a>
+                        <a href="/counselling/reap">REAP Rajasthan</a>
+                        <a href="/counselling/tnea">TNEA Tamil Nadu</a>
+                        <a href="/counselling/mp-dte">MP DTE Counselling</a>
+                        <a href="/counselling/acpc">ACPC Gujarat</a>
+                        <a href="/counselling" style="font-weight: 600; color: var(--primary-color, #0067b8); background: var(--surface-color, #f8fafc);">View All Counselling Guides &rarr;</a>
                     </div>
                 </div>
-
-                <!-- College Predictor Dropdown -->
+                <!-- Exams Dropdown -->
                 <div class="nav-item dropdown">
                     <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-                        College Predictor
+                        Exams
                         <svg class="famral-icon" style="width: 12px; height: 12px;" viewBox="0 0 24 24" stroke-width="2.5">
                             <polyline points="6 9 12 15 18 9"></polyline>
                         </svg>
                     </button>
                     <div class="dropdown-menu">
-                        <a href="/exam/tg-eapcet/college-predictor">TG EAPCET College Predictor</a>
-                        <a href="/exam/ap-eapcet/college-predictor">AP EAPCET College Predictor</a>
-                        <a href="/exam/kcet/college-predictor">KCET College Predictor</a>
-                        <a href="/exam/comedk/college-predictor">COMEDK College Predictor</a>
-                        <a href="/exam/jee-main/college-predictor">JEE Main College Predictor</a>
-                        <a href="/exam/jee-advanced/college-predictor">JEE Advanced Predictor</a>
-                        <a href="/exam/mht-cet/college-predictor">MHT CET College Predictor</a>
-                        <a href="/exam/cuet/college-predictor">CUET UG College Predictor</a>
-                        <a href="/exam/bitsat/college-predictor">BITSAT College Predictor</a>
-                        <a href="/college-predictor" style="font-weight: 600; color: var(--primary-color, #0067b8); background: var(--surface-color, #f8fafc);">View All College Predictors &rarr;</a>
+                        <a href="/exam/jee-main">JEE Main</a>
+                        <a href="/exam/jee-advanced">JEE Advanced</a>
+                        <a href="/exam/bitsat">BITSAT</a>
+                        <a href="/exam/mht-cet">MHT CET</a>
+                        <a href="/exam/kcet">KCET</a>
+                        <a href="/exam/comedk">COMEDK</a>
+                        <a href="/exam/wbjee">WBJEE</a>
+                        <a href="/exams" style="font-weight: 600; color: var(--primary-color, #0067b8); background: var(--surface-color, #f8fafc);">View All Entrance Exams &rarr;</a>
                     </div>
                 </div>
-                <a href="/exams" class="nav-link">Exams</a>
             </div>
         </div>
     </nav>
@@ -847,7 +850,7 @@
 
         // Reset mobile menu if resized to desktop viewport
         window.addEventListener('resize', () => {
-            if (window.innerWidth > 768 && navLinks && navLinks.classList.contains('active')) {
+            if (window.innerWidth > 820 && navLinks && navLinks.classList.contains('active')) {
                 setMobileNavOpen(false);
             }
         });

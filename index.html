@@ -384,133 +384,6 @@
             transform: translateY(-1px);
         }
 
-        /* Navbar */
-        .navbar {
-            background: #ffffff;
-            border-bottom: 2px solid var(--border-color);
-            padding: 0.75rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1260px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-weight: 700;
-            font-size: 1.3rem;
-            color: var(--text-dark);
-            letter-spacing: -0.01em;
-        }
-
-        .nav-links-wrapper {
-            display: flex;
-            gap: 0.35rem;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .nav-item.dropdown {
-            position: relative;
-        }
-
-        .nav-link {
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 0.92rem;
-            color: var(--text-dark);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            padding: 0.5rem 0.8rem;
-            font-weight: 500;
-            border-radius: 4px;
-            transition: background-color 0.15s ease, color 0.15s ease;
-            height: 38px;
-            white-space: nowrap;
-        }
-
-        .nav-link:hover,
-        .nav-link.active {
-            background-color: #f0f7ff;
-            color: var(--primary-color);
-        }
-
-        .dropdown-menu {
-            display: none;
-            position: absolute;
-            top: calc(100% + 0.4rem);
-            right: 0;
-            left: auto;
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-            z-index: 100;
-            min-width: 260px;
-            max-height: 480px;
-            overflow-y: auto;
-            animation: fadeIn 0.15s ease-out;
-        }
-
-        .dropdown-menu.show {
-            display: block;
-        }
-
-        .dropdown-menu a {
-            display: block;
-            padding: 0.65rem 1.1rem;
-            font-size: 0.88rem;
-            color: var(--text-medium);
-            text-align: left;
-            transition: background-color 0.12s ease, color 0.12s ease;
-            border-bottom: 1px solid #f3f4f6;
-        }
-
-        .dropdown-menu a:last-child {
-            border-bottom: none;
-        }
-
-        .dropdown-menu a:hover {
-            background-color: #eff6ff;
-            color: var(--primary-color);
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(4px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .nav-toggle {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            color: var(--text-dark);
-            cursor: pointer;
-            padding: 0.5rem;
-            border-radius: 4px;
-        }
-
         /* Hero Section */
         .hero {
             text-align: left;
@@ -1250,58 +1123,6 @@
                 gap: 0.85rem;
             }
 
-            .nav-toggle {
-                display: block;
-            }
-
-            .nav-links-wrapper {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: #ffffff;
-                flex-direction: column;
-                padding: 1rem 1.25rem;
-                border-bottom: 2px solid var(--border-color);
-                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
-                align-items: flex-start;
-                gap: 0.5rem;
-                max-height: 80vh;
-                overflow-y: auto;
-            }
-
-            .nav-links-wrapper.active {
-                display: flex;
-            }
-
-            .nav-item.dropdown {
-                width: 100%;
-            }
-
-            .nav-link {
-                width: 100%;
-                justify-content: space-between;
-                padding: 0.65rem 0.5rem;
-                font-size: 1rem;
-            }
-
-            .dropdown-menu {
-                position: static;
-                box-shadow: none;
-                border: 1px solid #f1f5f9;
-                background-color: #f8fafc;
-                padding-left: 0.5rem;
-                max-height: none;
-                margin-top: 0.25rem;
-                border-radius: 6px;
-            }
-
-            .dropdown-menu a {
-                padding: 0.55rem 0.85rem;
-                font-size: 0.88rem;
-            }
-
             .cta {
                 flex-direction: column;
                 align-items: flex-start;
@@ -1339,6 +1160,291 @@
                 flex-direction: column;
                 align-items: center;
                 text-align: center;
+            }
+        }
+
+        /* Detailed Famral Platforms Showcase */
+        .platforms-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.35rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .platform-feature-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        .platform-feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+            border-color: #bfdbfe;
+        }
+
+        .platform-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        .platform-pill {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            background: var(--primary-light);
+            color: var(--primary-color);
+        }
+
+        .platform-pill.pill-emerald {
+            background: #ecfdf5;
+            color: var(--accent-emerald);
+        }
+
+        .platform-pill.pill-purple {
+            background: #f5f3ff;
+            color: var(--accent-purple);
+        }
+
+        .platform-domain {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .platform-feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.45rem;
+        }
+
+        .platform-summary {
+            font-size: 0.91rem;
+            color: var(--text-medium);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .platform-features-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .platform-features-list li {
+            font-size: 0.86rem;
+            color: var(--text-medium);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            line-height: 1.45;
+        }
+
+        .platform-features-list li::before {
+            content: "✓";
+            color: var(--primary-color);
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .platform-sublinks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .platform-sublink {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            padding: 0.28rem 0.6rem;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .platform-sublink:hover {
+            background: var(--primary-light);
+            border-color: #93c5fd;
+        }
+
+        .platform-actions {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            padding-top: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .platform-actions .btn {
+            padding: 0.62rem 1rem;
+            font-size: 0.85rem;
+            flex: 1 1 auto;
+            text-align: center;
+        }
+
+        .ecosystem-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .ecosystem-mini-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.15rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            transition: border-color 0.18s ease, background 0.18s ease;
+        }
+
+        .ecosystem-mini-card:hover {
+            border-color: var(--primary-color);
+            background: #ffffff;
+        }
+
+        .ecosystem-mini-card h4 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .ecosystem-mini-card p {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            line-height: 1.45;
+        }
+
+        .ecosystem-mini-arrow {
+            font-weight: 800;
+            color: var(--primary-color);
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        /* Hero Layout & Quick-Launch Panel */
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1.18fr 0.82fr;
+            gap: 2.25rem;
+            align-items: center;
+        }
+
+        .hero-hub-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.25rem;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+            min-width: 0;
+        }
+
+        .hero-hub-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 0.75rem;
+            margin-bottom: 0.85rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-hub-title {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .hero-hub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .hero-hub-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.72rem 0.85rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--surface-color);
+            transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+        }
+
+        .hero-hub-item:hover {
+            border-color: var(--primary-color);
+            background: #ffffff;
+            transform: translateX(2px);
+        }
+
+        .hero-hub-item strong {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .hero-hub-item span {
+            display: block;
+            font-size: 0.77rem;
+            color: var(--text-light);
+        }
+
+        .hero-hub-arrow {
+            font-weight: 800;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 1024px) {
+
+            .platforms-showcase-grid,
+            .ecosystem-strip,
+            .hero-layout {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1rem;
+            }
+
+            .platform-feature-card,
+            .hero-hub-card {
+                padding: 1.1rem;
+            }
+
+            .platform-actions .btn {
+                width: 100%;
             }
         }
     </style>
@@ -1450,100 +1556,206 @@
         <!-- Hero Section -->
         <section class="hero">
             <div class="container">
-                <div class="hero-badge">
-                    <span>✨</span> Free Admission Predictors, Exam Guides &amp; Counselling Tools 2027
-                </div>
-                <h1>College Predictors, Rank Predictors &amp; Counselling Tools</h1>
-                <p>
-                    Predict your rank and college chances across 50+ predictors, explore 35+ entrance exam guides,
-                    practice JEE mock tests, and build your JoSAA &amp; CSAB choice list &mdash; completely free.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#college-predictors" class="btn btn-primary">College Predictor</a>
-                    <a href="#rank-predictors" class="btn btn-secondary">Rank Predictor</a>
-                    <a href="#percentile-predictors" class="btn btn-secondary">Percentile Predictor</a>
-                    <a href="/navigator" class="btn btn-secondary">College Navigator</a>
-                </div>
+                <div class="hero-layout">
+                    <div>
+                        <div class="hero-badge">
+                            <span>✨</span> Free Admission Predictors, JEE Practice, Notes &amp; Counselling 2027
+                        </div>
+                        <h1>Predict Ranks, Practice JEE &amp; Build Your JoSAA Choice List</h1>
+                        <p>
+                            Estimate admission chances across 50+ predictors, attempt timed JEE mock tests, download
+                            open-access revision notes, and plan your JoSAA &amp; CSAB preference order &mdash;
+                            completely free.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="#college-predictors" class="btn btn-primary">College Predictors</a>
+                            <a href="/navigator/josaa-choice-builder" class="btn btn-secondary">JoSAA Choice Builder</a>
+                            <a href="#rank-predictors" class="btn btn-secondary">Rank Predictors</a>
+                        </div>
 
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <span class="stat-num">50+</span>
-                        <span class="stat-label">Admission Predictors</span>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-num">50+</span>
+                                <span class="stat-label">Admission Predictors</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-num">35+</span>
+                                <span class="stat-label">Entrance Exam Guides</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-num">40+</span>
+                                <span class="stat-label">Counselling Systems</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-num">100%</span>
+                                <span class="stat-label">Free &amp; Cutoff-Backed</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="stat-item">
-                        <span class="stat-num">35+</span>
-                        <span class="stat-label">Entrance Exam Guides</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-num">40+</span>
-                        <span class="stat-label">Counselling Systems</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-num">100%</span>
-                        <span class="stat-label">Free &amp; Cutoff-Backed</span>
-                    </div>
+
+                    <aside class="hero-hub-card" aria-label="Famral Platforms Quick Launch">
+                        <div class="hero-hub-header">
+                            <span class="hero-hub-title">Famral Ecosystem</span>
+                        </div>
+                        <div class="hero-hub-list">
+                            <a href="/navigator" class="hero-hub-item">
+                                <div>
+                                    <strong>Famral Navigator</strong>
+                                    <span>JoSAA &amp; CSAB choice builder with 2022&ndash;2026 cutoffs</span>
+                                </div>
+                                <span class="hero-hub-arrow">&rarr;</span>
+                            </a>
+                            <a href="/practice" class="hero-hub-item">
+                                <div>
+                                    <strong>Famral Practice</strong>
+                                    <span>NTA-style JEE Main &amp; Advanced CBT mock tests &amp; PYQs</span>
+                                </div>
+                                <span class="hero-hub-arrow">&rarr;</span>
+                            </a>
+                            <a href="/notes" class="hero-hub-item">
+                                <div>
+                                    <strong>Famral Notes</strong>
+                                    <span>Chapter-wise JEE study PDFs &amp; formula sheets</span>
+                                </div>
+                                <span class="hero-hub-arrow">&rarr;</span>
+                            </a>
+                            <a href="#percentile-predictors" class="hero-hub-item">
+                                <div>
+                                    <strong>Percentile &amp; Rank Predictors</strong>
+                                    <span>Marks-to-percentile &amp; rank estimates for 2027</span>
+                                </div>
+                                <span class="hero-hub-arrow">&rarr;</span>
+                            </a>
+                        </div>
+                    </aside>
                 </div>
             </div>
         </section>
 
-        <!-- FAMRAL ECOSYSTEM HUBS -->
-        <section class="section" id="famral-platforms" style="padding: 2.5rem 0;">
+        <!-- FAMRAL ECOSYSTEM PLATFORMS -->
+        <section class="section" id="famral-platforms" style="padding: 3.25rem 0;">
             <div class="container">
-                <h2 class="section-title">Explore Famral Platforms &amp; Hubs</h2>
-                <p class="section-subtitle">Dedicated workspaces for JEE preparation, free revision notes, JoSAA/CSAB
-                    choice filling, and 2027 exam &amp; counselling directories.</p>
-                <div class="predictor-cards-grid">
+                <h2 class="section-title">Explore Famral Platforms</h2>
+                <p class="section-subtitle">Purpose-built, free workspaces for every stage of your exam and admission
+                    journey &mdash; from JEE preparation and revision notes to JoSAA/CSAB choice filling.</p>
 
-                    <a href="/navigator" class="predictor-card-link">
-                        <div class="predictor-card-body">
-                            <div class="predictor-card-state state-india">Choice List Builder</div>
-                            <h3 class="predictor-card-title">Famral Navigator</h3>
-                            <p class="predictor-card-desc">Build Dream/Target/Safe JoSAA &amp; CSAB preference lists
-                                with 2022&ndash;2026 rank trends and side-by-side comparison.</p>
+                <div class="platforms-showcase-grid">
+                    <!-- Famral Navigator -->
+                    <article class="platform-feature-card">
+                        <div>
+                            <div class="platform-card-top">
+                                <span class="platform-pill">Choice List &amp; Cutoffs</span>
+                                <span class="platform-domain">navigator.famral.com</span>
+                            </div>
+                            <h3>Famral Navigator</h3>
+                            <p class="platform-summary">Dedicated JoSAA, JEE &amp; CSAB admission intelligence workspace
+                                to shortlist eligible IITs, NITs, IIITs &amp; GFTIs and finalize your preference order
+                                before portal locking.</p>
+                            <ul class="platform-features-list">
+                                <li>2022&ndash;2026 Round 1&ndash;5 opening &amp; closing rank trends</li>
+                                <li>Automatic Dream, Target &amp; Safe choice classification</li>
+                                <li>Home State (HS), Other State (OS) &amp; Female-Only quota filters</li>
+                                <li>Side-by-side college comparison, PDF/Excel export &amp; share links</li>
+                            </ul>
+                            <div class="platform-sublinks">
+                                <a href="/navigator/josaa-choice-builder" class="platform-sublink">JoSAA Choice
+                                    Builder</a>
+                                <a href="/counselling/josaa" class="platform-sublink">JoSAA Guide</a>
+                                <a href="/counselling/csab" class="platform-sublink">CSAB Guide</a>
+                            </div>
                         </div>
-                        <div class="predictor-card-cta">Open Navigator</div>
-                    </a>
-
-                    <a href="/practice" class="predictor-card-link">
-                        <div class="predictor-card-body">
-                            <div class="predictor-card-state state-india">Mock Tests &amp; PYQs</div>
-                            <h3 class="predictor-card-title">Famral Practice</h3>
-                            <p class="predictor-card-desc">Full-length JEE Main &amp; JEE Advanced mock tests,
-                                chapter-wise practice, PYQ papers, and performance analytics.</p>
+                        <div class="platform-actions">
+                            <a href="/navigator" class="btn btn-primary">Explore Navigator</a>
+                            <a href="https://navigator.famral.com/" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-secondary">Launch App &rarr;</a>
                         </div>
-                        <div class="predictor-card-cta">Start Practicing</div>
-                    </a>
+                    </article>
 
-                    <a href="/notes" class="predictor-card-link">
-                        <div class="predictor-card-body">
-                            <div class="predictor-card-state state-india">Free Study PDFs</div>
-                            <h3 class="predictor-card-title">Famral Notes</h3>
-                            <p class="predictor-card-desc">Open-access JEE Main &amp; JEE Advanced study notes, revision
-                                PDFs, and formula sheets with zero login required.</p>
+                    <!-- Famral Practice -->
+                    <article class="platform-feature-card">
+                        <div>
+                            <div class="platform-card-top">
+                                <span class="platform-pill pill-emerald">Mock Tests &amp; PYQs</span>
+                                <span class="platform-domain">practice.famral.com</span>
+                            </div>
+                            <h3>Famral Practice</h3>
+                            <p class="platform-summary">Online JEE Main &amp; JEE Advanced Computer-Based Test (CBT)
+                                platform engineered to build speed, accuracy, and exam temperament under real timed
+                                conditions.</p>
+                            <ul class="platform-features-list">
+                                <li>Full-length NTA-style JEE Main &amp; Advanced CBT mock tests</li>
+                                <li>Structured full-syllabus, part-syllabus &amp; chapter test series</li>
+                                <li>Chapter-wise Previous Year Questions (PYQs) with solutions</li>
+                                <li>Instant scorecards, accuracy &amp; time-per-question analytics</li>
+                            </ul>
+                            <div class="platform-sublinks">
+                                <a href="/practice/mock-tests" class="platform-sublink">Mock Tests</a>
+                                <a href="/practice/test-series" class="platform-sublink">Test Series</a>
+                                <a href="/practice/jee-test-series" class="platform-sublink">JEE Test Series</a>
+                                <a href="/exam/jee-main" class="platform-sublink">JEE Main Guide</a>
+                            </div>
                         </div>
-                        <div class="predictor-card-cta">Browse Notes</div>
-                    </a>
-
-                    <a href="/exams" class="predictor-card-link">
-                        <div class="predictor-card-body">
-                            <div class="predictor-card-state state-india">35+ Exams 2027</div>
-                            <h3 class="predictor-card-title">Entrance Exam Guides</h3>
-                            <p class="predictor-card-desc">Complete 2027 guides for JEE Main, NEET UG, GATE, CUET,
-                                BITSAT, VITEEE, IISER IAT, UCEED, NATA, and more.</p>
+                        <div class="platform-actions">
+                            <a href="/practice" class="btn btn-primary">Explore Practice</a>
+                            <a href="https://practice.famral.com/" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-secondary">Start Testing &rarr;</a>
                         </div>
-                        <div class="predictor-card-cta">View All Exams</div>
-                    </a>
+                    </article>
 
-                    <a href="/counselling" class="predictor-card-link">
-                        <div class="predictor-card-body">
-                            <div class="predictor-card-state state-india">Central &amp; State</div>
-                            <h3 class="predictor-card-title">Counselling Hub 2027</h3>
-                            <p class="predictor-card-desc">Step-by-step guides for JoSAA, CSAB Special Rounds, REAP,
-                                TNEA, UPTAC, JAC Delhi, MP DTE, and more.</p>
+                    <!-- Famral Notes -->
+                    <article class="platform-feature-card">
+                        <div>
+                            <div class="platform-card-top">
+                                <span class="platform-pill pill-purple">Free Study PDFs</span>
+                                <span class="platform-domain">notes.famral.com</span>
+                            </div>
+                            <h3>Famral Notes</h3>
+                            <p class="platform-summary">Open-access digital library of structured JEE Main &amp; JEE
+                                Advanced revision notes, formula sheets, and concept summaries with zero login or
+                                paywall.</p>
+                            <ul class="platform-features-list">
+                                <li>Chapter-wise Physics, Chemistry &amp; Mathematics PDFs</li>
+                                <li>High-yield formula sheets &amp; reaction summaries for quick revision</li>
+                                <li>Curated by exam weightage for last-minute JEE prep</li>
+                                <li>Instant download &amp; mobile-friendly reading anywhere</li>
+                            </ul>
+                            <div class="platform-sublinks">
+                                <a href="/notes" class="platform-sublink">JEE Revision PDFs</a>
+                                <a href="/exam/jee-advanced" class="platform-sublink">JEE Advanced Guide</a>
+                            </div>
                         </div>
-                        <div class="predictor-card-cta">Explore Counselling</div>
-                    </a>
+                        <div class="platform-actions">
+                            <a href="/notes" class="btn btn-primary">Explore Notes</a>
+                            <a href="https://notes.famral.com/" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-secondary">Open Library &rarr;</a>
+                        </div>
+                    </article>
+                </div>
 
+                <!-- Directories & Predictor Hubs Strip -->
+                <div class="ecosystem-strip">
+                    <a href="/college-predictor" class="ecosystem-mini-card">
+                        <div>
+                            <h4>50+ Admission Predictors</h4>
+                            <p>College, Rank &amp; Percentile predictors for JEE, CUET, GATE, CAT, BITSAT &amp; state
+                                exams.</p>
+                        </div>
+                        <span class="ecosystem-mini-arrow">&rarr;</span>
+                    </a>
+                    <a href="/exams" class="ecosystem-mini-card">
+                        <div>
+                            <h4>35+ Entrance Exam Guides</h4>
+                            <p>2027 dates, syllabus, pattern &amp; cutoffs for national and state entrance exams.</p>
+                        </div>
+                        <span class="ecosystem-mini-arrow">&rarr;</span>
+                    </a>
+                    <a href="/counselling" class="ecosystem-mini-card">
+                        <div>
+                            <h4>40+ Counselling Guides</h4>
+                            <p>JoSAA, CSAB, JAC Delhi, UPTAC, REAP, TNEA, MP DTE, HSTES, ACPC &amp; more.</p>
+                        </div>
+                        <span class="ecosystem-mini-arrow">&rarr;</span>
+                    </a>
                 </div>
             </div>
         </section>
