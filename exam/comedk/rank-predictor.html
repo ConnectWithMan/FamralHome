@@ -23,9 +23,16 @@
   <meta property="og:description"
     content="Free COMEDK 2027 Rank Predictor: Estimate your COMEDK UGET rank from your expected marks out of 180 (PCM). Check college admission chances for Karnataka private engineering colleges." />
   <meta property="og:image" content="https://www.famral.com/image/rank-predictor.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@famralofficial" />
+  <meta name="twitter:creator" content="@famralofficial" />
+  <meta name="twitter:title" content="COMEDK Rank Predictor 2027 - Predict COMEDK UGET Rank from Marks | Famral" />
+  <meta name="twitter:description"
+    content="Estimate your COMEDK UGET 2027 rank from your expected score out of 180 (PCM, no negative marking) and check Karnataka private engineering college chances." />
+  <meta name="twitter:image" content="https://www.famral.com/image/rank-predictor.png" />
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,6 +107,32 @@
         "url": "https://www.famral.com/image/famral.webp"
       }
     }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.famral.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Rank Predictor",
+        "item": "https://www.famral.com/rank-predictor"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "COMEDK Rank Predictor 2027",
+        "item": "https://www.famral.com/exam/comedk/rank-predictor"
+      }
+    ]
   }
   </script>
   <script type="application/ld+json">
@@ -272,11 +305,6 @@
     .results-table tr:hover td { background-color: rgba(0,103,184,.02) }
     @media(max-width:1200px) { .predictors-grid { grid-template-columns: repeat(3, 1fr) } }
     @media(max-width:768px) {
-      .dropdown-menu { position: static; box-shadow: none; border: none; padding-left: 1rem }
-      .nav-toggle { display: block }
-      .nav-links-wrapper { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; flex-direction: column; padding: 1rem; border-bottom: 2px solid var(--border-color); align-items: flex-start; gap: .5rem }
-      .nav-links-wrapper.active { display: flex }
-      .nav-link { width: 100%; justify-content: space-between }
       .hero h1 { font-size: 2rem }
       .content-grid { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1.25rem; padding: .5rem; margin-left: -5%; margin-right: -5%; padding-left: 5%; padding-right: 5%; -webkit-overflow-scrolling: touch }
       .content-grid::-webkit-scrollbar { display: none }
@@ -289,6 +317,20 @@
       .rank-stats-grid { grid-template-columns: 1fr 1fr }
     }
     @media(max-width:480px) { .predictors-grid { grid-template-columns: 1fr } }
+
+    .hero-quick-links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.25rem }
+    .hero-quick-link { display: inline-flex; align-items: center; gap: .45rem; padding: .55rem 1rem; border-radius: 6px; font-size: .875rem; font-weight: 600; text-decoration: none; border: 1px solid #cbd5e1; background: #fff; color: var(--text-dark); transition: border-color .15s ease, color .15s ease, transform .15s ease }
+    .hero-quick-link:hover { border-color: var(--primary-color); color: var(--primary-color); transform: translateY(-1px) }
+    .hero-quick-link.primary { background: var(--primary-color); border-color: var(--primary-color); color: #fff }
+    .hero-quick-link.primary:hover { background: #005296; color: #fff }
+    .karnataka-tools-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem }
+    .karnataka-tool-card { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between; gap: .5rem; text-decoration: none; color: inherit; transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease }
+    .karnataka-tool-card:hover { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, .06) }
+    .karnataka-tool-card strong { font-size: .95rem; color: var(--text-dark); display: block; margin-bottom: .25rem }
+    .karnataka-tool-card span { font-size: .82rem; color: var(--text-light); line-height: 1.45; display: block }
+    .karnataka-tool-card em { font-style: normal; font-size: .82rem; font-weight: 700; color: var(--primary-color) }
+    @media(max-width:992px) { .karnataka-tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+    @media(max-width:560px) { .karnataka-tools-grid { grid-template-columns: 1fr } .hero-quick-link { width: 100%; justify-content: center } }
   </style>
 </head>
 
@@ -306,6 +348,12 @@
         </div>
         <h1>COMEDK Rank Predictor 2027</h1>
         <p>Predict your COMEDK UGET (Undergraduate Entrance Test) rank from your expected marks out of 180. Enter your Physics, Chemistry, and Mathematics scores to estimate your COMEDK rank and check your college admission prospects for Karnataka's top private engineering colleges.</p>
+        <div class="hero-quick-links">
+          <a href="/exam/comedk/college-predictor" class="hero-quick-link primary"><i class="fas fa-university"></i> COMEDK College Predictor &rarr;</a>
+          <a href="/exam/comedk" class="hero-quick-link"><i class="fas fa-book-open"></i> COMEDK 2027 Guide</a>
+          <a href="/exam/kcet/rank-predictor" class="hero-quick-link"><i class="fas fa-chart-line"></i> KCET Rank Predictor</a>
+          <a href="/rank-predictor" class="hero-quick-link"><i class="fas fa-ranking-star"></i> All Rank Predictors</a>
+        </div>
       </div>
     </section>
     <section class="section" id="predictor-tool">
@@ -318,7 +366,7 @@
                 <div class="form-group">
                   <label for="comedk-score">COMEDK Total Score / Marks (out of 180)</label>
                   <input type="number" id="comedk-score" class="form-control" placeholder="Enter total expected score (e.g. 135)" required min="0" max="180" step="1">
-                  <small style="color:var(--text-light);font-size:.78rem;">Combine Physics (60) + Chemistry (60) + Mathematics (60) scores. Each correct answer = 1 mark; wrong answer = -0.25 marks.</small>
+                  <small style="color:var(--text-light);font-size:.78rem;">Combine Physics (60) + Chemistry (60) + Mathematics (60) scores. Each correct answer = +1 mark; <strong>NO negative marking</strong> (0 marks deducted for wrong answers).</small>
                 </div>
                 <div class="form-group">
                   <label for="stream-type">Stream / Programme</label>
@@ -353,8 +401,9 @@
               <p style="font-size:.8rem;color:var(--text-light);margin-top:1rem;border-top:1px dashed #c8e3ff;padding-top:.75rem;">
                 <i class="fas fa-info-circle" style="color:var(--primary-color);"></i> <strong>Disclaimer:</strong> COMEDK rank prediction is an estimate based on verified historical COMEDK UGET marks vs rank distributions. Actual rank depends on overall candidate performance and paper difficulty in COMEDK UGET 2027.
               </p>
-              <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #c8e3ff;text-align:center;">
-                <a href="/exam/comedk/college-predictor" class="btn btn-secondary" style="border-color:var(--primary-color);color:var(--primary-color);font-size:.9rem;display:inline-flex;align-items:center;gap:.5rem;width:100%;justify-content:center;"><i class="fas fa-university"></i> Predict Colleges Based On Your COMEDK Rank <i class="fas fa-arrow-right"></i></a>
+              <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #c8e3ff;display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;">
+                <a href="/exam/comedk/college-predictor" class="btn btn-secondary" style="border-color:var(--primary-color);color:var(--primary-color);font-size:.9rem;display:inline-flex;align-items:center;gap:.5rem;flex:1 1 240px;justify-content:center;"><i class="fas fa-university"></i> Predict Colleges Based On Your Rank <i class="fas fa-arrow-right"></i></a>
+                <a href="/exam/comedk" class="btn btn-secondary" style="font-size:.9rem;display:inline-flex;align-items:center;gap:.5rem;flex:1 1 220px;justify-content:center;"><i class="fas fa-book-open"></i> COMEDK 2027 Counselling Guide</a>
               </div>
             </div>
           </div>
@@ -444,6 +493,33 @@
       </div>
     </section>
 
+    <section class="section" id="marks-vs-rank" style="border-top:1px solid var(--border-color);background:var(--surface-color);">
+      <div class="container">
+        <h2 style="margin-bottom:.5rem;">COMEDK 2027 Expected Marks vs Rank Table (Out of 180)</h2>
+        <p style="color:var(--text-light);max-width:820px;margin-bottom:1.5rem;font-size:.95rem;">Indicative COMEDK UGET score-to-rank mapping based on historical trends across ~1.7&ndash;2 lakh annual candidates. Actual ranks vary with shift difficulty and candidate turnout.</p>
+        <div class="table-responsive">
+          <table class="results-table" style="min-width:620px;">
+            <thead>
+              <tr>
+                <th>COMEDK Score (Out of 180)</th>
+                <th>Expected Rank Range</th>
+                <th>Realistic College &amp; Branch Prospects</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>150 &ndash; 180</strong></td><td>1 &ndash; 300</td><td>RVCE (CSE / ISE / AI-ML), BMSCE &amp; MSRIT (CSE)</td></tr>
+              <tr><td><strong>135 &ndash; 149</strong></td><td>301 &ndash; 1,500</td><td>RVCE (ECE / EEE), BMSCE &amp; MSRIT (CSE / ISE / ECE)</td></tr>
+              <tr><td><strong>120 &ndash; 134</strong></td><td>1,501 &ndash; 4,500</td><td>MSRIT (ECE), DSCE (CSE / ISE), BIT Bengaluru (CSE)</td></tr>
+              <tr><td><strong>105 &ndash; 119</strong></td><td>4,501 &ndash; 10,500</td><td>DSCE (ECE), NIE Mysuru, SIT Tumkur, BMSIT (CSE)</td></tr>
+              <tr><td><strong>90 &ndash; 104</strong></td><td>10,501 &ndash; 22,000</td><td>SMVIT, RNSIT, CMRIT, BNMIT (CSE / ISE / ECE)</td></tr>
+              <tr><td><strong>75 &ndash; 89</strong></td><td>22,001 &ndash; 40,000</td><td>Core branches at top colleges &amp; CSE at emerging institutes</td></tr>
+              <tr><td><strong>50 &ndash; 74</strong></td><td>40,001 &ndash; 75,000+</td><td>Mid-tier &amp; regional private engineering colleges in Karnataka</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="counseling-guide" style="border-top:1px solid var(--border-color);">
       <div class="container">
         <div style="max-width:900px;margin:0 auto;">
@@ -455,7 +531,7 @@
               <div><strong>Equal Subject Weightage:</strong> All three subjects &mdash; Physics, Chemistry, and Mathematics &mdash; carry equal weightage of 60 marks each (total 180). Unlike JEE, no subject has extra weight.</div>
             </li>
             <li style="display:flex;gap:.75rem;align-items:flex-start;color:var(--text-light);line-height:1.7;"><i class="fas fa-circle-check" style="color:var(--primary-color);margin-top:.25rem;"></i>
-              <div><strong>Negative Marking:</strong> COMEDK UGET follows -0.25 marks for every wrong answer. Accuracy is therefore critical to optimize your net score and rank.</div>
+              <div><strong>No Negative Marking:</strong> COMEDK UGET has <strong>NO negative marking</strong> (0 marks deducted for wrong or unattempted answers). Attempting all 180 questions strategically maximizes your net score and rank.</div>
             </li>
             <li style="display:flex;gap:.75rem;align-items:flex-start;color:var(--text-light);line-height:1.7;"><i class="fas fa-circle-check" style="color:var(--primary-color);margin-top:.25rem;"></i>
               <div><strong>All-India Competition (No Domicile Requirement):</strong> Unlike state board exams, COMEDK admits students from all states. Roughly 1.7&ndash;2 lakh students appear annually, competing for ~30,000+ seats.</div>
@@ -464,6 +540,9 @@
               <div><strong>Tie-Breaking Rules:</strong> In case of equal total score, tiebreaker order is: 1) Higher marks in Mathematics, 2) Higher marks in Physics, 3) Higher marks in Chemistry, 4) Older age (date of birth).</div>
             </li>
           </ul>
+          <div style="padding:1rem 1.25rem;background:#eff6ff;border-left:4px solid var(--primary-color);border-radius:6px;font-size:.92rem;color:#1e3a8a;line-height:1.65;">
+            <strong>Post-Allotment Decisions Explained:</strong> After Round 1 seat allotment, candidates choose one of four actions: <em>Accept &amp; Freeze</em>, <em>Accept &amp; Upgrade</em>, <em>Reject &amp; Upgrade</em>, or <em>Reject &amp; Withdraw</em>. Read the complete decision simulator, refund rules, and choice-filling strategy in our <a href="/exam/comedk" style="color:var(--primary-color);font-weight:700;text-decoration:underline;">COMEDK UGET 2027 Authority Guide</a>.
+          </div>
         </div>
       </div>
     </section>
@@ -565,7 +644,7 @@
             </h3>
             <ul class="checklist-list" style="margin-top:1rem;">
               <li class="checklist-item"><i class="fas fa-circle-chevron-right" style="color:var(--primary-color);margin-top:.25rem;"></i>
-                <div><strong>Examination Structure:</strong> 180 questions &mdash; Physics (60) + Chemistry (60) + Mathematics (60). Each correct answer = 1 mark; wrong answer = -0.25 marks. Total = 180 marks.</div>
+                <div><strong>Examination Structure:</strong> 180 questions &mdash; Physics (60) + Chemistry (60) + Mathematics (60). Each correct answer = +1 mark; <strong>no negative marking</strong> (0 for wrong answers). Total = 180 marks.</div>
               </li>
               <li class="checklist-item"><i class="fas fa-circle-chevron-right" style="color:var(--primary-color);margin-top:.25rem;"></i>
                 <div><strong>Duration &amp; Mode:</strong> 3-hour online Computer Based Test (CBT). No sectional time limit &mdash; candidates can freely navigate between sections.</div>
@@ -617,8 +696,49 @@
           </div>
           <div class="faq-item">
             <div class="faq-question" onclick="toggleFaq(this)">How is the COMEDK tiebreaker resolved? <i class="fas fa-chevron-down"></i></div>
-            <div class="faq-answer">If two or more candidates obtain identical total marks in COMEDK UGET, tiebreaking rules are applied in the following order: 1) Higher marks in Mathematics, 2) Higher marks in Physics, 3) Higher marks in Chemistry, 4) Older candidate by date of birth gets the better rank.</div>
+            <div class="faq-answer">If two or more candidates obtain identical total marks in COMEDK UGET, tiebreaking rules are applied in the following order: 1) Higher marks in Mathematics, 2) Higher marks in Physics, 3) Higher marks in Chemistry, 4) Older candidate by date of birth gets the better rank. Once you estimate your rank, check eligible colleges in our <a href="/exam/comedk/college-predictor" style="color:var(--primary-color);font-weight:600;text-decoration:underline;">COMEDK College Predictor 2027</a>.</div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="karnataka-resources" style="border-top:1px solid var(--border-color);background:var(--surface-color);">
+      <div class="container">
+        <h2 style="margin-bottom:.5rem;">Related Karnataka &amp; Engineering Admission Tools</h2>
+        <p style="color:var(--text-light);max-width:780px;margin-bottom:1.5rem;">Use your estimated COMEDK rank to predict eligible colleges, explore counselling rules, or compare KCET, MET, and JEE Main options.</p>
+        <div class="karnataka-tools-grid">
+          <a href="/exam/comedk/college-predictor" class="karnataka-tool-card">
+            <div><strong>COMEDK College Predictor 2027</strong><span>Predict RVCE, BMSCE, MSRIT, DSCE &amp; 160+ Karnataka colleges by rank.</span></div>
+            <em>Predict Colleges &rarr;</em>
+          </a>
+          <a href="/exam/comedk" class="karnataka-tool-card">
+            <div><strong>COMEDK UGET 2027 Guide</strong><span>Choice filling, Accept &amp; Upgrade rules, fees &amp; surrender policy.</span></div>
+            <em>Read COMEDK Guide &rarr;</em>
+          </a>
+          <a href="/exam/kcet/rank-predictor" class="karnataka-tool-card">
+            <div><strong>KCET Rank Predictor 2027</strong><span>Calculate 50:50 KEA rank from KCET (180) &amp; 2nd PUC (300) marks.</span></div>
+            <em>Calculate KCET Rank &rarr;</em>
+          </a>
+          <a href="/exam/kcet/college-predictor" class="karnataka-tool-card">
+            <div><strong>KCET College Predictor 2027</strong><span>Predict Karnataka Govt, aided &amp; private seats by KEA category.</span></div>
+            <em>Predict KCET Colleges &rarr;</em>
+          </a>
+          <a href="/exam/kcet" class="karnataka-tool-card">
+            <div><strong>KCET 2027 Authority Guide</strong><span>KEA option entry, SNQ 5% fee waiver, Article 371J &amp; cutoff trends.</span></div>
+            <em>Read KCET Guide &rarr;</em>
+          </a>
+          <a href="/exam/met/rank-predictor" class="karnataka-tool-card">
+            <div><strong>MET Rank Predictor 2027</strong><span>Calculate MIT Manipal &amp; MIT Bengaluru 50:50 Band rank.</span></div>
+            <em>Predict MET Rank &rarr;</em>
+          </a>
+          <a href="/exam/jee-main/rank-predictor" class="karnataka-tool-card">
+            <div><strong>JEE Main Rank Predictor 2027</strong><span>Estimate All-India CRL &amp; category rank for NITK Surathkal &amp; IIITs.</span></div>
+            <em>Predict JEE Rank &rarr;</em>
+          </a>
+          <a href="/rank-predictor" class="karnataka-tool-card">
+            <div><strong>All Rank Predictors 2027</strong><span>Explore rank predictors across 20+ national &amp; state entrance exams.</span></div>
+            <em>View All Predictors &rarr;</em>
+          </a>
         </div>
       </div>
     </section>

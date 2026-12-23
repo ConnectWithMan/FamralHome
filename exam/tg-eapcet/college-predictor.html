@@ -1322,6 +1322,107 @@
                 padding: 0.75rem;
             }
         }
+
+        .hero-quick-links {
+            margin-top: 1.25rem;
+            display: flex;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-quick-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text-dark);
+            transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+        }
+
+        .hero-quick-link:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-1px);
+        }
+
+        .hero-quick-link.primary {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .hero-quick-link.primary:hover {
+            background: #005296;
+            color: #ffffff;
+        }
+
+        .tg-tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .tg-tool-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.5rem;
+            transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .tg-tool-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        .tg-tool-card strong {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tg-tool-card span {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            line-height: 1.45;
+            display: block;
+        }
+
+        .tg-tool-card em {
+            font-style: normal;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 992px) {
+            .tg-tools-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            .tg-tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-quick-link {
+                width: 100%;
+                justify-content: center;
+            }
+        }
     </style>
 
 
@@ -1348,6 +1449,12 @@
                     chances in top Telangana engineering colleges. Enter your TG EAPCET rank or marks, select your
                     local region, category, and gender quota, and get cutoff-based matches instantly.
                 </p>
+                <div class="hero-quick-links">
+                    <a href="/exam/tg-eapcet/rank-predictor" class="hero-quick-link primary"><i class="fas fa-calculator"></i> Calculate TG EAPCET Rank &rarr;</a>
+                    <a href="/exam/tg-eapcet" class="hero-quick-link"><i class="fas fa-book-open"></i> TG EAPCET 2027 Guide</a>
+                    <a href="/exam/ap-eapcet/college-predictor" class="hero-quick-link"><i class="fas fa-building-columns"></i> AP EAPCET Predictor</a>
+                    <a href="/college-predictor" class="hero-quick-link"><i class="fas fa-compass"></i> All College Predictors</a>
+                </div>
                 <nav aria-label="Breadcrumb" style="margin-top:1rem;">
                     <ol style="display:flex;gap:0.4rem;list-style:none;font-size:0.85rem;color:var(--text-light);flex-wrap:wrap;"
                         itemscope itemtype="https://schema.org/BreadcrumbList">
@@ -1400,6 +1507,7 @@
                                     <label id="score-label" for="jee-rank">TG EAPCET Rank</label>
                                     <input type="number" id="jee-rank" class="form-control"
                                         placeholder="Enter Rank (e.g., 15000)" required min="1" max="250000" step="1">
+                                    <small style="color:var(--text-light);font-size:0.78rem;display:block;margin-top:0.35rem;">Don&rsquo;t know your rank? <a href="/exam/tg-eapcet/rank-predictor" style="color:var(--primary-color);font-weight:600;text-decoration:underline;">Estimate it with the TG EAPCET Rank Predictor &rarr;</a></small>
                                 </div>
 
                                 <!-- Local Region -->
@@ -1807,9 +1915,7 @@
                             marks
                             out of 160 secure a rank under 100, making them highly competitive for top branches like CSE
                             at
-                            Osmania University. The <strong>TG EAPCET College Predictor</strong> includes a built-in
-                            mapping system that converts your estimated marks to projected ranks, allowing you to run
-                            predictions even before the official ranks are published.
+                            Osmania University. You can also run a full marks-to-rank estimate in our <a href="/exam/tg-eapcet/rank-predictor" style="color:var(--primary-color);font-weight:600;text-decoration:underline;">TG EAPCET Rank Predictor 2027</a> or review TS ePASS &amp; web-options rules in the <a href="/exam/tg-eapcet" style="color:var(--primary-color);font-weight:600;text-decoration:underline;">TG EAPCET 2027 Authority Guide</a>.
                         </p>
 
                         <h3 style="margin-top: 2rem; margin-bottom: 1rem; font-size: 1.3rem; color: var(--text-dark);">
@@ -1919,6 +2025,49 @@
                                 ranks) for female candidates.
                             </div>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="telangana-resources" style="border-top: 1px solid var(--border-color); background: #ffffff;">
+                <div class="container">
+                    <h2 style="margin-bottom: 0.5rem;">Related Telangana &amp; Engineering Admission Tools</h2>
+                    <p style="color: var(--text-light); max-width: 780px; margin-bottom: 1.5rem;">
+                        Continue planning your Telangana, Andhra Pradesh, and national B.Tech admissions with connected Famral predictors and guides.
+                    </p>
+                    <div class="tg-tools-grid">
+                        <a href="/exam/tg-eapcet/rank-predictor" class="tg-tool-card">
+                            <div><strong>TG EAPCET Rank Predictor 2027</strong><span>Convert expected CBT marks (out of 160) into Telangana State Merit Rank.</span></div>
+                            <em>Calculate Rank &rarr;</em>
+                        </a>
+                        <a href="/exam/tg-eapcet" class="tg-tool-card">
+                            <div><strong>TG EAPCET 2027 Authority Guide</strong><span>OU local quota (85%), TS ePASS fee waiver (&lt;10k rank) &amp; counselling rules.</span></div>
+                            <em>Read TG EAPCET Guide &rarr;</em>
+                        </a>
+                        <a href="/exam/ap-eapcet/college-predictor" class="tg-tool-card">
+                            <div><strong>AP EAPCET College Predictor</strong><span>Predict AUCE, JNTUK, SVUCE &amp; 260+ Andhra Pradesh colleges.</span></div>
+                            <em>Predict AP Colleges &rarr;</em>
+                        </a>
+                        <a href="/exam/ap-eapcet" class="tg-tool-card">
+                            <div><strong>AP EAPCET 2027 Authority Guide</strong><span>AU/SVU local quotas, JVD fee reimbursement &amp; APSCHE counselling.</span></div>
+                            <em>Read AP EAPCET Guide &rarr;</em>
+                        </a>
+                        <a href="/exam/ts-polycet" class="tg-tool-card">
+                            <div><strong>TS POLYCET 2027 Guide</strong><span>Telangana polytechnic entrance exam dates, cutoffs &amp; college guide.</span></div>
+                            <em>Read TS POLYCET &rarr;</em>
+                        </a>
+                        <a href="/exam/tgicet" class="tg-tool-card">
+                            <div><strong>TG ICET 2027 Guide</strong><span>Telangana MBA &amp; MCA admissions via OU, JNTUH &amp; CBIT cutoffs.</span></div>
+                            <em>Read TG ICET &rarr;</em>
+                        </a>
+                        <a href="/exam/jee-main/college-predictor" class="tg-tool-card">
+                            <div><strong>JEE Main College Predictor</strong><span>Check NIT Warangal, IIITs &amp; GFTI cutoffs under JoSAA/CSAB.</span></div>
+                            <em>Predict JEE Colleges &rarr;</em>
+                        </a>
+                        <a href="/navigator/josaa-choice-builder" class="tg-tool-card">
+                            <div><strong>JoSAA Choice List Builder</strong><span>Build Dream, Target &amp; Safe preference lists on Famral Navigator.</span></div>
+                            <em>Build Choice List &rarr;</em>
+                        </a>
                     </div>
                 </div>
             </section>

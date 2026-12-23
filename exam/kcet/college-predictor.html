@@ -13,8 +13,8 @@
   <meta name="author" content="Famral" />
   <meta name="theme-color" content="#0067b8" />
   <meta name="format-detection" content="telephone=no" />
-  <meta name="geo.region" content="IN" />
-  <meta name="geo.placename" content="India" />
+  <meta name="geo.region" content="IN-KA" />
+  <meta name="geo.placename" content="Bengaluru, Karnataka, India" />
   <link rel="icon" type="image/webp" href="/image/famral.webp">
   <link rel="canonical" href="https://www.famral.com/exam/kcet/college-predictor" />
   <meta property="og:type" content="website" />
@@ -25,9 +25,16 @@
   <meta property="og:description"
     content="Free KCET Engineering College Predictor 2027: Predict B.Tech admission chances in top Karnataka colleges. Enter your KCET rank to get instant category-based results." />
   <meta property="og:image" content="https://www.famral.com/image/college-predictor.png" />
+  <meta property="og:image:width" content="1731" />
+  <meta property="og:image:height" content="909" />
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@famralofficial" />
+  <meta name="twitter:title"
+    content="KCET Engineering College Predictor 2027 - Karnataka B.Tech Admission Predictor | Famral" />
+  <meta name="twitter:description"
+    content="Predict B.Tech admission chances in RVCE, BMSCE, MSRIT, PESU &amp; 180+ Karnataka engineering colleges using your KCET rank." />
+  <meta name="twitter:image" content="https://www.famral.com/image/college-predictor.png" />
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
@@ -108,6 +115,32 @@
       "logo": "https://www.famral.com/image/famral.webp",
       "sameAs": [
         "https://twitter.com/famralofficial"
+      ]
+    }
+    </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.famral.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Predictor",
+          "item": "https://www.famral.com/college-predictor"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "KCET College Predictor 2027",
+          "item": "https://www.famral.com/exam/kcet/college-predictor"
+        }
       ]
     }
     </script>
@@ -1302,7 +1335,7 @@
       font-size: 0.75rem;
       display: inline-flex;
       align-items: center;
-      gap: 0.2/rem;
+      gap: 0.25rem;
       margin-top: auto;
     }
 
@@ -1322,6 +1355,108 @@
     @media (max-width: 480px) {
       .predictors-grid {
         grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-quick-links {
+      margin-top: 1.25rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-quick-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-dark);
+      transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .hero-quick-link:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+      transform: translateY(-1px);
+    }
+
+    .hero-quick-link.primary {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: #ffffff;
+    }
+
+    .hero-quick-link.primary:hover {
+      background: #005296;
+      color: #ffffff;
+    }
+
+    .karnataka-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .karnataka-tool-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.5rem;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .karnataka-tool-card:hover {
+      border-color: var(--primary-color);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .karnataka-tool-card strong {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .karnataka-tool-card span {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      line-height: 1.45;
+      display: block;
+    }
+
+    .karnataka-tool-card em {
+      font-style: normal;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    @media (max-width: 992px) {
+      .karnataka-tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .karnataka-tools-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-quick-link {
+        width: 100%;
+        justify-content: center;
       }
     }
   </style>
@@ -1351,6 +1486,12 @@
           select your reservation category, quota region, and preferred branch, and get category-wise rank-based matches
           instantly.
         </p>
+        <div class="hero-quick-links">
+          <a href="/exam/kcet/rank-predictor" class="hero-quick-link primary"><i class="fas fa-calculator"></i> Calculate KCET Rank (50:50) &rarr;</a>
+          <a href="/exam/kcet" class="hero-quick-link"><i class="fas fa-book-open"></i> KCET 2027 Authority Guide</a>
+          <a href="/exam/comedk/college-predictor" class="hero-quick-link"><i class="fas fa-building-columns"></i> COMEDK College Predictor</a>
+          <a href="/college-predictor" class="hero-quick-link"><i class="fas fa-compass"></i> All College Predictors</a>
+        </div>
       </div>
     </section>
 
@@ -1367,6 +1508,7 @@
                   <label id="score-label" for="keam-score">KCET Rank</label>
                   <input type="number" id="keam-score" class="form-control" placeholder="Enter KCET rank (e.g., 5000)"
                     required min="1" max="200000" step="1">
+                  <small style="color:var(--text-light);font-size:0.78rem;display:block;margin-top:0.35rem;">Don&rsquo;t know your KCET rank? <a href="/exam/kcet/rank-predictor" style="color:var(--primary-color);font-weight:600;text-decoration:underline;">Calculate it with the KCET Rank Predictor &rarr;</a></small>
                 </div>
 
                 <div class="form-group">
@@ -1672,7 +1814,8 @@
               Choosing the right engineering college in Karnataka and B.Tech branch can be challenging, but the
               <strong>KCET College Predictor</strong> makes it simpler. By leveraging historical KEA counselling
               data and closing ranks, the predictor provides candidates with accurate insights into which
-              branches and institutions are within their reach based on their reservation category and KCET rank.
+              branches and institutions are within their reach based on their reservation category and KCET rank. If you
+              only have your raw KCET marks (out of 180) and 2nd PUC PCM marks, first estimate your rank with our <a href="/exam/kcet/rank-predictor" style="color:var(--primary-color);font-weight:600;text-decoration:underline;">KCET Rank Predictor 2027</a> or read the full <a href="/exam/kcet" style="color:var(--primary-color);font-weight:600;text-decoration:underline;">KCET 2027 Counselling &amp; Cutoff Guide</a>.
             </p>
 
             <h3 style="margin-top: 2rem; margin-bottom: 1rem; font-size: 1.3rem; color: var(--text-dark);">
@@ -2167,6 +2310,60 @@
                 same colleges and have standard higher tuition fees set by KEA.
               </div>
             </div>
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleFaq(this)">
+                How is my KCET 2027 rank calculated from KCET marks and 2nd PUC marks?
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                KEA computes your engineering merit rank using a 50:50 composite formula: 50% weightage to KCET PCM
+                marks (out of 180) and 50% weightage to Class 12 / 2nd PUC Board PCM marks (out of 300). Estimate your
+                rank using our <a href="/exam/kcet/rank-predictor" style="color:var(--primary-color);font-weight:600;text-decoration:underline;">KCET Rank Predictor 2027</a>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="karnataka-resources" style="border-top: 1px solid var(--border-color); background: #ffffff;">
+        <div class="container">
+          <h2 style="margin-bottom: 0.5rem;">Related Karnataka &amp; Engineering Admission Tools</h2>
+          <p style="color: var(--text-light); max-width: 780px; margin-bottom: 1.5rem;">
+            Continue planning your Karnataka and national B.Tech admissions with connected Famral rank predictors, exam guides, and choice-list tools.
+          </p>
+          <div class="karnataka-tools-grid">
+            <a href="/exam/kcet/rank-predictor" class="karnataka-tool-card">
+              <div><strong>KCET Rank Predictor 2027</strong><span>Calculate your 50:50 KEA rank from KCET (180) &amp; 2nd PUC (300) marks.</span></div>
+              <em>Calculate KCET Rank &rarr;</em>
+            </a>
+            <a href="/exam/kcet" class="karnataka-tool-card">
+              <div><strong>KCET 2027 Authority Guide</strong><span>KEA option entry, SNQ 5% fee waiver, Article 371J &amp; cutoff trends.</span></div>
+              <em>Read KCET Guide &rarr;</em>
+            </a>
+            <a href="/exam/comedk/college-predictor" class="karnataka-tool-card">
+              <div><strong>COMEDK College Predictor</strong><span>Check RVCE, BMSCE, MSRIT &amp; top private college cutoffs via COMEDK.</span></div>
+              <em>Predict COMEDK &rarr;</em>
+            </a>
+            <a href="/exam/comedk/rank-predictor" class="karnataka-tool-card">
+              <div><strong>COMEDK Rank Predictor 2027</strong><span>Estimate your COMEDK UGET rank from raw marks (out of 180).</span></div>
+              <em>Predict COMEDK Rank &rarr;</em>
+            </a>
+            <a href="/exam/comedk" class="karnataka-tool-card">
+              <div><strong>COMEDK UGET 2027 Guide</strong><span>Exam dates, syllabus, counselling rounds &amp; fee structure.</span></div>
+              <em>Read COMEDK Guide &rarr;</em>
+            </a>
+            <a href="/exam/met/college-predictor" class="karnataka-tool-card">
+              <div><strong>MET College Predictor 2027</strong><span>Predict MIT Manipal, MIT Bengaluru &amp; MUJ B.Tech branches.</span></div>
+              <em>Predict Manipal &rarr;</em>
+            </a>
+            <a href="/exam/jee-main/college-predictor" class="karnataka-tool-card">
+              <div><strong>JEE Main College Predictor</strong><span>Check NITK Surathkal, IIIT Bangalore &amp; GFTI cutoffs.</span></div>
+              <em>Predict JEE Colleges &rarr;</em>
+            </a>
+            <a href="/navigator/josaa-choice-builder" class="karnataka-tool-card">
+              <div><strong>JoSAA Choice List Builder</strong><span>Build Dream, Target &amp; Safe preference lists on Famral Navigator.</span></div>
+              <em>Build Choice List &rarr;</em>
+            </a>
           </div>
         </div>
       </section>

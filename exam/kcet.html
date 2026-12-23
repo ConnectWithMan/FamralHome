@@ -157,7 +157,7 @@
     "@context": "https://schema.org",
     "@type": "HowTo",
     "name": "How to Register and Complete Option Entry in KCET 2027 Counselling",
-    "description": "Step-by-step procedure to verify documents, generate secret key, fill college options, and exercise choices on the official portal https://kcetcounselling.in/ and KEA website https://kea.kar.nic.in/.",
+    "description": "Step-by-step procedure to verify documents, generate secret key, fill college options, and exercise choices on the official KEA portals https://kea.kar.nic.in/ and https://cetonline.karnataka.gov.in/kea/.",
     "step": [
       {
         "@type": "HowToStep",
@@ -204,7 +204,7 @@
         "name": "What is the official website for KCET 2027 counselling?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The dedicated web portal for KCET counselling updates, schedule tracking, and cutoffs is https://kcetcounselling.in/, alongside the government examinations portal https://kea.kar.nic.in/."
+          "text": "The official government portals for KCET counselling updates, schedule tracking, option entry, and seat allotment results are https://kea.kar.nic.in/ and https://cetonline.karnataka.gov.in/kea/."
         }
       },
       {
@@ -1231,6 +1231,63 @@
                 font-size: 1.65rem;
             }
         }
+
+        .kcet-tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .kcet-tool-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.5rem;
+            transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .kcet-tool-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        .kcet-tool-card strong {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .kcet-tool-card span {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            line-height: 1.45;
+            display: block;
+        }
+
+        .kcet-tool-card em {
+            font-style: normal;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 992px) {
+            .kcet-tools-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            .kcet-tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
@@ -1319,11 +1376,8 @@
                             <tr>
                                 <td>Official Web Portals</td>
                                 <td>
-                                    <a href="https://kcetcounselling.in/" target="_blank" rel="noopener noreferrer"
-                                        style="color: var(--primary-color); font-weight: 700; text-decoration: underline;">https://kcetcounselling.in/</a>
-                                    &bull;
                                     <a href="https://kea.kar.nic.in/" target="_blank" rel="noopener noreferrer"
-                                        style="color: var(--primary-color); font-weight: 600;">kea.kar.nic.in</a> &amp;
+                                        style="color: var(--primary-color); font-weight: 600;">kea.kar.nic.in</a> &bull;
                                     <a href="https://cetonline.karnataka.gov.in/kea/" target="_blank"
                                         rel="noopener noreferrer"
                                         style="color: var(--primary-color); font-weight: 600;">cetonline.karnataka.gov.in/kea</a>
@@ -1372,14 +1426,14 @@
 
                 <div class="callout callout-emerald" style="border-left-color: #7c3aed; background-color: #faf5ff;">
                     <div class="callout-title" style="color: #6b21a8;">
-                        <span>🌐</span> Dedicated Authority Portal: KCET Counselling 2027
+                        <span>🎯</span> KCET 2027 Rank &amp; College Predictor Toolkit
                     </div>
                     <p class="callout-p">
-                        For live notification circulars, round-wise schedule announcements, option entry links, and
-                        cutoff archives,
-                        visit the dedicated portal at <a href="https://kcetcounselling.in/" target="_blank"
-                            rel="noopener noreferrer"
-                            style="color: #6b21a8; font-weight: 700; text-decoration: underline;">https://kcetcounselling.in/</a>.
+                        Estimate your KEA 50:50 composite rank with the <a href="/exam/kcet/rank-predictor"
+                            style="color: #6b21a8; font-weight: 700; text-decoration: underline;">KCET Rank Predictor 2027</a>
+                        and shortlist RVCE, BMSCE, MSRIT &amp; PESU branches in the <a href="/exam/kcet/college-predictor"
+                            style="color: #6b21a8; font-weight: 700; text-decoration: underline;">KCET College Predictor 2027</a>
+                        before KEA option entry begins.
                     </p>
                 </div>
 
@@ -1750,9 +1804,12 @@
                                 <span class="badge badge-primary">January – February 2027</span>
                             </div>
                             <p class="timeline-desc">
-                                Online registration on kea.kar.nic.in and the dedicated portal (<a
-                                    href="https://kcetcounselling.in/" target="_blank" rel="noopener noreferrer"
-                                    style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">https://kcetcounselling.in/</a>).
+                                Online registration on <a href="https://kea.kar.nic.in/" target="_blank"
+                                    rel="noopener noreferrer"
+                                    style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">kea.kar.nic.in</a>
+                                and <a href="https://cetonline.karnataka.gov.in/kea/" target="_blank"
+                                    rel="noopener noreferrer"
+                                    style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">cetonline.karnataka.gov.in/kea</a>.
                                 Candidates fill personal details, SATS student ID (for Karnataka board students),
                                 reservation claims,
                                 and upload photograph &amp; signature.
@@ -1890,11 +1947,10 @@
                             <h3 class="info-card-title">Registration &amp; Verification</h3>
                         </div>
                         <p>
-                            Register for KCET, track updates on <a href="https://kcetcounselling.in/" target="_blank"
+                            Register for KCET on <a href="https://kea.kar.nic.in/" target="_blank"
                                 rel="noopener noreferrer"
-                                style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">KCET
-                                Counselling 2027
-                                Portal</a>, appear for the exam, and verify your eligibility documents. Karnataka PUC
+                                style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">kea.kar.nic.in</a>,
+                            appear for the exam, and verify your eligibility documents. Karnataka PUC
                             candidates are
                             largely verified online through the SATS database, while CBSE/ICSE and special quota
                             claimants complete
@@ -1937,10 +1993,9 @@
                             <h3 class="info-card-title">Strategic Option Entry</h3>
                         </div>
                         <p>
-                            Add preferred engineering colleges and branches from the full master list. You can review
-                            branch cutoff
-                            trends on <a href="https://kcetcounselling.in/" target="_blank" rel="noopener noreferrer"
-                                style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">https://kcetcounselling.in/</a>
+                            Add preferred engineering colleges and branches from the full master list. Review
+                            category-wise closing ranks with our <a href="/exam/kcet/college-predictor"
+                                style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">KCET College Predictor 2027</a>
                             before finalizing your preference list. There is <strong>no limit on the number of
                                 choices</strong> you
                             can enter. Arrange them strictly in order of your true dream preferences (1, 2, 3... 200+).
@@ -2539,14 +2594,17 @@
                             <span class="faq-icon">+</span>
                         </button>
                         <div class="faq-answer">
-                            The dedicated authority portal for KCET counselling schedule tracking, option entry
-                            tutorials, round-wise
-                            cutoff archives, and seat matrix notifications is <a href="https://kcetcounselling.in/"
+                            The official government examination and counselling portals for KCET 2027 notifications,
+                            option entry, and seat allotment results are <a href="https://kea.kar.nic.in/"
                                 target="_blank" rel="noopener noreferrer"
-                                style="color: var(--primary-color); font-weight: 700; text-decoration: underline;">https://kcetcounselling.in/</a>.
-                            Additionally, the official government examination portal is <a
-                                href="https://kea.kar.nic.in/" target="_blank" rel="noopener noreferrer"
-                                style="color: var(--primary-color); font-weight: 600;">kea.kar.nic.in</a>.
+                                style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">kea.kar.nic.in</a>
+                            and <a href="https://cetonline.karnataka.gov.in/kea/" target="_blank"
+                                rel="noopener noreferrer"
+                                style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">cetonline.karnataka.gov.in/kea</a>.
+                            You can also estimate your rank and colleges using our <a href="/exam/kcet/rank-predictor"
+                                style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">KCET Rank Predictor</a>
+                            and <a href="/exam/kcet/college-predictor"
+                                style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">KCET College Predictor</a>.
                         </div>
                     </div>
 
@@ -2673,7 +2731,9 @@
                             PCM aggregate
                             percentage (out of 300). Both scores are normalized using standard mathematical models to
                             ensure parity
-                            between Karnataka State PU Board, CBSE, and CISCE students.
+                            between Karnataka State PU Board, CBSE, and CISCE students. Estimate your composite score
+                            with our <a href="/exam/kcet/rank-predictor"
+                                style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">KCET Rank Predictor 2027</a>.
                         </div>
                     </div>
 
@@ -2693,6 +2753,51 @@
                             seats.
                         </div>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RELATED KARNATAKA & ENGINEERING TOOLS -->
+        <section class="section" id="related-kcet-resources" style="border-top: 1px solid var(--border-color);">
+            <div class="container">
+                <h2 class="section-title">Related Karnataka &amp; Engineering Admission Tools</h2>
+                <p class="section-subtitle">
+                    Plan your KCET, COMEDK, and national engineering admissions with Famral&rsquo;s connected predictors and guides.
+                </p>
+
+                <div class="kcet-tools-grid">
+                    <a href="/exam/kcet/college-predictor" class="kcet-tool-card">
+                        <div><strong>KCET College Predictor 2027</strong><span>Predict RVCE, BMSCE, MSRIT, PESU &amp; 180+ KEA colleges by category.</span></div>
+                        <em>Predict KCET Colleges &rarr;</em>
+                    </a>
+                    <a href="/exam/kcet/rank-predictor" class="kcet-tool-card">
+                        <div><strong>KCET Rank Predictor 2027</strong><span>Calculate your 50:50 KEA rank from KCET (180) &amp; 2nd PUC (300) marks.</span></div>
+                        <em>Calculate KCET Rank &rarr;</em>
+                    </a>
+                    <a href="/exam/comedk" class="kcet-tool-card">
+                        <div><strong>COMEDK UGET 2027 Guide</strong><span>Private Karnataka engineering dates, pattern, fees &amp; counselling rules.</span></div>
+                        <em>Read COMEDK Guide &rarr;</em>
+                    </a>
+                    <a href="/exam/comedk/college-predictor" class="kcet-tool-card">
+                        <div><strong>COMEDK College Predictor</strong><span>Check non-Karnataka &amp; Karnataka private college cutoffs via COMEDK.</span></div>
+                        <em>Predict COMEDK Colleges &rarr;</em>
+                    </a>
+                    <a href="/exam/comedk/rank-predictor" class="kcet-tool-card">
+                        <div><strong>COMEDK Rank Predictor 2027</strong><span>Estimate your COMEDK UGET rank from raw marks (out of 180).</span></div>
+                        <em>Predict COMEDK Rank &rarr;</em>
+                    </a>
+                    <a href="/exam/met" class="kcet-tool-card">
+                        <div><strong>MET 2027 Manipal Guide</strong><span>MIT Manipal &amp; MIT Bengaluru 50:50 Band rank, fees &amp; cutoffs.</span></div>
+                        <em>Read MET Guide &rarr;</em>
+                    </a>
+                    <a href="/exam/jee-main/college-predictor" class="kcet-tool-card">
+                        <div><strong>JEE Main College Predictor</strong><span>Check NITK Surathkal, IIIT Bangalore &amp; GFTI cutoffs.</span></div>
+                        <em>Predict JEE Colleges &rarr;</em>
+                    </a>
+                    <a href="/navigator/josaa-choice-builder" class="kcet-tool-card">
+                        <div><strong>JoSAA Choice List Builder</strong><span>Build Dream, Target &amp; Safe preference lists on Famral Navigator.</span></div>
+                        <em>Build Choice List &rarr;</em>
+                    </a>
                 </div>
             </div>
         </section>

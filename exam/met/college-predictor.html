@@ -1296,6 +1296,108 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        .hero-quick-links {
+            margin-top: 1.25rem;
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-quick-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 1.05rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text-dark);
+            transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+        }
+
+        .hero-quick-link:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-1px);
+        }
+
+        .hero-quick-link.primary {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .hero-quick-link.primary:hover {
+            background: #005296;
+            color: #ffffff;
+        }
+
+        .manipal-tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .manipal-tool-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.5rem;
+            transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .manipal-tool-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        .manipal-tool-card strong {
+            font-size: 0.95rem;
+            color: #0f172a;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .manipal-tool-card span {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            line-height: 1.45;
+            display: block;
+        }
+
+        .manipal-tool-card em {
+            font-style: normal;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 992px) {
+            .manipal-tools-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            .manipal-tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-quick-link {
+                width: 100%;
+                justify-content: center;
+            }
+        }
     </style>
 </head>
 
@@ -1313,10 +1415,15 @@
                     Manipal Academy of Higher Education (MAHE) campuses. Enter your MET rank, select your preferred
                     branch and campus to get instant rank-based admission probability estimates for MIT Manipal, MIT
                     Bengaluru, MU Jaipur, and SMIT Sikkim.</p>
-                <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;">
-                    <a href="/exam/met"
-                        style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 1rem;background:var(--primary-color);color:#fff;border-radius:4px;font-size:0.875rem;font-weight:600;text-decoration:none;">
-                        <span>📘</span> MET 2027 Authority Guide &amp; Cutoffs &rarr;
+                <div class="hero-quick-links">
+                    <a href="/exam/met/rank-predictor" class="hero-quick-link primary">
+                        <i class="fas fa-calculator"></i> Calculate MET Rank (50:50 Band) &rarr;
+                    </a>
+                    <a href="/exam/met" class="hero-quick-link">
+                        <i class="fas fa-book-open"></i> MET 2027 Authority Guide &amp; Cutoffs
+                    </a>
+                    <a href="/college-predictor" class="hero-quick-link">
+                        <i class="fas fa-compass"></i> All College Predictors
                     </a>
                 </div>
             </div>
@@ -1333,6 +1440,7 @@
                                     <label for="met-rank">Enter Your MET 2027 Rank</label>
                                     <input type="number" id="met-rank" class="form-control" placeholder="e.g. 4500"
                                         min="1" max="100000" required>
+                                    <small style="color:var(--text-light);font-size:.78rem;display:block;margin-top:.35rem;">Don&rsquo;t know your MET rank? <a href="/exam/met/rank-predictor" style="color:var(--primary-color);font-weight:600;text-decoration:underline;">Estimate it with the MET Rank Predictor &rarr;</a></small>
                                 </div>
                                 <div class="form-group">
                                     <label for="seat-type">Seat Category</label>
@@ -1579,7 +1687,8 @@
                     <p style="color:var(--text-light);line-height:1.8;margin-bottom:1.5rem;font-size:1rem;">Selecting
                         the optimal campus and specialization is critical. The <strong>MET College Predictor</strong>
                         simplifies this process by matching your MET rank against official cutoff statistics to give
-                        branch-wise predictions.</p>
+                        branch-wise predictions. If you only have your raw MET score (out of 240) and Class 12th board
+                        percentage, first estimate your All India Rank using our <a href="/exam/met/rank-predictor" style="color:var(--primary-color);font-weight:600;text-decoration:underline;">MET Rank Predictor 2027</a> or read the complete <a href="/exam/met" style="color:var(--primary-color);font-weight:600;text-decoration:underline;">MET 2027 Counselling &amp; Cutoff Guide</a>.</p>
 
                     <h3 style="margin-top:2rem;margin-bottom:1rem;font-size:1.3rem;color:var(--text-dark);">
                         Understanding MAHE Campuses &amp; Tiers</h3>
@@ -1724,7 +1833,62 @@
                                 MET rank merit without caste/category reservations (such as SC/ST/OBC). However,
                                 separate allocations exist for NRI and Foreign students.</div>
                         </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFaq(this)">How is the MET 2027 rank calculated from
+                                my score and Class 12th marks? <i class="fas fa-chevron-down"></i></div>
+                            <div class="faq-answer">MAHE computes the MET merit rank using a 50:50 composite system: 50%
+                                weightage to your MET score (out of 240) and 50% weightage to your Class 12th Board
+                                aggregate mapped to the MAHE Band System. Calculate your expected rank with our <a href="/exam/met/rank-predictor" style="color:var(--primary-color);font-weight:600;text-decoration:underline;">MET Rank Predictor 2027</a>.</div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFaq(this)">Where can I check MET 2027 counselling
+                                rounds, fees, and scholarships? <i class="fas fa-chevron-down"></i></div>
+                            <div class="faq-answer">Explore round-wise MAHE counselling rules, campus-wise B.Tech fee
+                                structures, and Freeship/Merit-cum-Means scholarships in our <a href="/exam/met" style="color:var(--primary-color);font-weight:600;text-decoration:underline;">MET 2027 Authority Guide</a>.</div>
+                        </div>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="manipal-resources" style="border-top:1px solid var(--border-color);background:#ffffff;">
+            <div class="container">
+                <h2 style="margin-bottom:0.5rem;">Related Manipal &amp; Engineering Admission Tools</h2>
+                <p style="color:var(--text-light);max-width:780px;margin-bottom:1.5rem;">Continue your B.Tech admission
+                    planning with connected Famral rank predictors, exam guides, and choice-list builders.</p>
+                <div class="manipal-tools-grid">
+                    <a href="/exam/met/rank-predictor" class="manipal-tool-card">
+                        <div><strong>MET Rank Predictor 2027</strong><span>Convert your MET score (240) &amp; Board Band into an estimated All India Rank.</span></div>
+                        <em>Calculate MET Rank &rarr;</em>
+                    </a>
+                    <a href="/exam/met" class="manipal-tool-card">
+                        <div><strong>MET 2027 Authority Guide</strong><span>Exam dates, syllabus, 50:50 Band rules, fees &amp; MAHE counselling schedule.</span></div>
+                        <em>Read MET Guide &rarr;</em>
+                    </a>
+                    <a href="/exam/bitsat/college-predictor" class="manipal-tool-card">
+                        <div><strong>BITSAT College Predictor</strong><span>Check Pilani, Goa &amp; Hyderabad campus cutoffs from your BITSAT score.</span></div>
+                        <em>Predict BITS &rarr;</em>
+                    </a>
+                    <a href="/exam/viteee/college-predictor" class="manipal-tool-card">
+                        <div><strong>VITEEE College Predictor</strong><span>Estimate Category 1&ndash;5 branches at VIT Vellore, Chennai, AP &amp; Bhopal.</span></div>
+                        <em>Predict VIT &rarr;</em>
+                    </a>
+                    <a href="/exam/srmjeee" class="manipal-tool-card">
+                        <div><strong>SRMJEEE 2027 Exam Guide</strong><span>SRMIST KTR, Ramapuram &amp; AP exam pattern, fees &amp; cutoffs.</span></div>
+                        <em>Read SRMJEEE Guide &rarr;</em>
+                    </a>
+                    <a href="/exam/comedk/college-predictor" class="manipal-tool-card">
+                        <div><strong>COMEDK College Predictor</strong><span>Predict RVCE, BMSCE, MSRIT &amp; top Karnataka engineering colleges.</span></div>
+                        <em>Predict COMEDK &rarr;</em>
+                    </a>
+                    <a href="/exam/jee-main/college-predictor" class="manipal-tool-card">
+                        <div><strong>JEE Main College Predictor</strong><span>Check NIT, IIIT &amp; GFTI options across Home State &amp; Other State quotas.</span></div>
+                        <em>Predict JEE Colleges &rarr;</em>
+                    </a>
+                    <a href="/navigator/josaa-choice-builder" class="manipal-tool-card">
+                        <div><strong>JoSAA Choice List Builder</strong><span>Build Dream, Target &amp; Safe preference lists on Famral Navigator.</span></div>
+                        <em>Build Choice List &rarr;</em>
+                    </a>
                 </div>
             </div>
         </section>
