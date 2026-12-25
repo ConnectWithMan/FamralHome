@@ -6,49 +6,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>404 Page Not Found | Famral</title>
   <meta name="description"
-    content="Oops! The page you are looking for does not exist. Return to Famral's homepage.">
+    content="Oops! The page you are looking for does not exist. Explore Famral's free rank predictors, college predictors, and percentile predictors.">
   <meta name="keywords"
-    content="college predictor, jee college predictor, famral college predictor">
+    content="college predictor, rank predictor, jee college predictor, jee rank predictor, famral college predictor">
   <link rel="icon" type="image/webp" href="/image/famral.webp">
 
   <!-- SEO & Social Tags -->
   <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#0067b8" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.famral.com/404" />
   <meta property="og:title" content="404 Page Not Found | Famral" />
   <meta property="og:description"
-    content="Oops! The page you are looking for does not exist. Return to Famral's homepage." />
+    content="Oops! The page you are looking for does not exist. Explore Famral's free rank predictors and college predictors." />
   <meta property="og:image" content="https://www.famral.com/image/famral-home.webp" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-          as="style"
-          onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript>
-      <link rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
-    </noscript>
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    as="style"
+    onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  </noscript>
 
-      <!-- Enhanced Design Styles -->
+  <!-- Enhanced Design Styles -->
   <style>
-    /* Reset & Base Styles */
-    * {
+    *,
+    *::before,
+    *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
+    :root {
+      --primary-color: #0067b8;
+      --primary-hover: #005da6;
+      --primary-light: #eff6ff;
+      --text-dark: #111827;
+      --text-medium: #374151;
+      --text-light: #6b7280;
+      --border-color: #e5e7eb;
+      --surface-color: #f8fafc;
+      --surface-card: #ffffff;
+    }
+
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: var(--text-dark);
       line-height: 1.6;
-      background-color: #fff;
+      background-color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    main {
+      flex: 1;
     }
 
     img {
@@ -56,375 +76,685 @@
       height: auto;
     }
 
-    ul {
-      list-style: none;
-    }
-
     a {
       text-decoration: none;
       color: inherit;
     }
 
-    /* Variables */
-    :root {
-      --primary-color: #0067b8;
-      --text-dark: #000000;
-      --text-light: #505050;
-      --border-color: #e6e6e6;
-      --surface-color: #f2f2f2;
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
     }
 
-    /* Layout Utilities */
     .container {
       max-width: 1260px;
       margin: 0 auto;
-      padding: 0 5%;
-    }
-
-    /* Navbar Main Styles */
-    .navbar {
-      background: white;
-      border-bottom: 1px solid var(--border-color);
-      padding: 0.75rem 0;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-
-    .nav-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      max-width: 1200px;
-      margin: 0 auto;
       padding: 0 1.5rem;
+      width: 100%;
     }
 
-    .nav-logo {
-      display: flex;
+    /* 404 Hero Section */
+    .error-hero {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 103, 184, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 0%, rgba(99, 102, 241, 0.08), transparent 40%),
+        linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border-bottom: 1px solid var(--border-color);
+      padding: 4.5rem 0 3.75rem;
+      text-align: center;
+    }
+
+    .error-badge {
+      display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.45rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      font-size: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary-color);
+      background-color: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 2px rgba(0, 103, 184, 0.06);
+    }
+
+    .error-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #ef4444;
+      flex-shrink: 0;
+    }
+
+    .error-code {
+      font-size: clamp(4.5rem, 12vw, 7.25rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #0067b8 0%, #2563eb 55%, #6366f1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.85rem;
+      user-select: none;
+    }
+
+    .error-hero h1 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 700;
       color: var(--text-dark);
-    }
-
-    .nav-links-wrapper {
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-    }
-
-    .nav-toggle {
-      display: none;
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      color: var(--text-dark);
-      cursor: pointer;
-      padding: 0.5rem;
-    }
-
-    /* Hero Section */
-    .hero {
-      text-align: left;
-      padding: 5rem 1rem;
-      background: var(--surface-color);
-    }
-
-    .hero h1 {
-      font-size: 3rem;
       line-height: 1.2;
-      margin-bottom: 1rem;
-      color: var(--text-dark);
-      font-weight: 600;
+      margin-bottom: 0.75rem;
     }
 
-    .hero p {
-      font-size: 1.125rem;
+    .error-subtitle {
+      font-size: clamp(0.98rem, 1.8vw, 1.1rem);
+      color: var(--text-medium);
+      max-width: 600px;
+      margin: 0 auto 0.75rem;
+    }
+
+    .requested-path {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      margin: 0 auto 1.5rem;
+      max-width: 640px;
+      font-size: 0.85rem;
       color: var(--text-light);
-      max-width: 700px;
-      margin: 0 0 2rem;
+      word-break: break-all;
     }
 
-    .hero-buttons {
+    .requested-path.visible {
+      display: inline-flex;
+      flex-wrap: wrap;
+    }
+
+    .requested-path code {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      color: #1e3a8a;
+      padding: 0.15rem 0.5rem;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Search Box */
+    .predictor-search-wrap {
+      max-width: 560px;
+      margin: 1.75rem auto 1.25rem;
+      position: relative;
+    }
+
+    .predictor-search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .predictor-search-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 2.75rem 0 2.85rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text-dark);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .predictor-search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .predictor-search-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(0, 103, 184, 0.15), 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .predictor-search-clear {
+      position: absolute;
+      right: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-light);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .predictor-search-clear.visible {
+      display: inline-flex;
+    }
+
+    .predictor-search-clear:hover {
+      background-color: #f1f5f9;
+      color: var(--text-dark);
+    }
+
+    /* Smart Suggestions based on URL */
+    .smart-suggestions {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 auto 1.5rem;
+      max-width: 720px;
+    }
+
+    .smart-suggestions.visible {
       display: flex;
-      gap: 1rem;
-      justify-content: flex-start;
-      margin-top: 1.5rem;
     }
 
-    /* Typography */
-    h2 {
-      font-size: 2rem;
-      text-align: left;
-      margin-bottom: 2rem;
-      color: var(--text-dark);
-      font-weight: 600;
-    }
-
-    p {
+    .smart-suggestions-label {
+      font-size: 0.84rem;
       color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .suggestion-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.32rem 0.8rem;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      transition: all 0.15s ease;
+    }
+
+    .suggestion-chip:hover {
+      background: var(--primary-color);
+      color: #ffffff;
+      border-color: var(--primary-color);
     }
 
     /* Buttons */
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
     .btn {
-      padding: 0.625rem 1.5rem;
-      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.35rem;
+      border-radius: 8px;
       font-weight: 600;
-      text-decoration: none;
-      transition: background-color 0.2s;
-      display: inline-block;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
+      transition: all 0.18s ease;
+      cursor: pointer;
     }
 
     .btn-primary {
       background-color: var(--primary-color);
-      color: white;
-      border: 2px solid transparent;
-    }
-
-    .btn-secondary {
-      background-color: transparent;
-      color: var(--text-dark);
-      border: 2px solid var(--border-color);
-    }
-
-    .btn:hover {
-      transform: none;
-      box-shadow: none;
+      color: #ffffff;
+      border: 1.5px solid var(--primary-color);
     }
 
     .btn-primary:hover {
-      background-color: #005da6;
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 103, 184, 0.22);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--text-dark);
+      border: 1.5px solid #d1d5db;
     }
 
     .btn-secondary:hover {
-      background-color: rgba(0, 0, 0, 0.05);
+      background-color: #f8fafc;
+      border-color: var(--primary-color);
+      color: var(--primary-color);
     }
 
-    /* Footer */
-    .site-footer {
-      background-color: #ffffff;
-      padding: 4rem 0 2rem;
-      border-top: none;
+    /* Predictor Sections */
+    .section {
+      padding: 3.5rem 0;
+    }
+
+    .bg-surface {
+      background-color: var(--surface-color);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.25;
+      position: relative;
+      padding-left: 1rem;
+    }
+
+    .section-title::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.12em;
+      bottom: 0.12em;
+      width: 5px;
+      background: linear-gradient(180deg, var(--primary-color), #3b82f6);
+      border-radius: 4px;
+    }
+
+    #rank-predictors .section-title::before {
+      background: linear-gradient(180deg, #0284c7, #06b6d4);
+    }
+
+    #percentile-predictors .section-title::before {
+      background: linear-gradient(180deg, #7c3aed, #6366f1);
+    }
+
+    #popular-hubs .section-title::before {
+      background: linear-gradient(180deg, #059669, #10b981);
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-top: 0.35rem;
+      padding-left: 1rem;
+    }
+
+    .view-all-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      white-space: nowrap;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .view-all-link:hover {
+      background-color: var(--primary-light);
+    }
+
+    /* Predictor Card Grid */
+    .predictor-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .predictor-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .predictor-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #0067b8, #3b82f6, #6366f1);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    #rank-predictors .predictor-card::before {
+      background: linear-gradient(90deg, #0284c7, #06b6d4, #10b981);
+    }
+
+    #percentile-predictors .predictor-card::before {
+      background: linear-gradient(90deg, #7c3aed, #6366f1, #ec4899);
+    }
+
+    .predictor-card:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+      box-shadow: 0 10px 22px rgba(0, 103, 184, 0.1);
+    }
+
+    .predictor-card:hover::before {
+      opacity: 1;
+    }
+
+    .predictor-card.hidden {
+      display: none;
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      margin-bottom: 0.65rem;
+      border: 1px solid #bfdbfe;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .badge-maharashtra {
+      background-color: #fff7ed;
+      color: #c2410c;
+      border-color: #fed7aa;
+    }
+
+    .badge-rajasthan {
+      background-color: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .badge-karnataka {
+      background-color: #faf5ff;
+      color: #7e22ce;
+      border-color: #e9d5ff;
+    }
+
+    .badge-delhi {
+      background-color: #fff1f2;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+
+    .badge-kerala {
+      background-color: #f0fdf4;
+      color: #15803d;
+      border-color: #bbf7d0;
+    }
+
+    .badge-tamil-nadu {
+      background-color: #eef2ff;
+      color: #4338ca;
+      border-color: #c7d2fe;
+    }
+
+    .badge-west-bengal {
+      background-color: #f0fdfa;
+      color: #0f766e;
+      border-color: #99f6e4;
+    }
+
+    .badge-telangana,
+    .badge-ap {
+      background-color: #ecfeff;
+      color: #0e7490;
+      border-color: #a5f3fc;
+    }
+
+    .badge-gujarat {
+      background-color: #fefce8;
+      color: #a16207;
+      border-color: #fef08a;
+    }
+
+    .badge-up {
+      background-color: #fdf2f8;
+      color: #be185d;
+      border-color: #fbcfe8;
+    }
+
+    .badge-mba {
+      background-color: #f5f3ff;
+      color: #6d28d9;
+      border-color: #ddd6fe;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.35;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.45;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary-color);
       margin-top: auto;
     }
 
-    .footer-links-grid {
+    .predictor-card:hover .card-cta svg {
+      transform: translateX(3px);
+    }
+
+    .card-cta svg {
+      transition: transform 0.15s ease;
+    }
+
+    /* Hub Cards */
+    .hub-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 3rem;
-      margin-bottom: 3rem;
-    }
-
-    .footer-links-grid h4 {
-      margin-bottom: 1rem;
-      font-size: 1rem;
-      color: var(--text-dark);
-      font-weight: 600;
-      text-transform: none;
-      letter-spacing: normal;
-    }
-
-    .footer-links-grid ul li {
-      margin-bottom: 0.75rem;
-    }
-
-    .footer-links-grid a {
-      color: var(--text-light);
-      transition: color 0.2s;
-      font-size: 0.875rem;
-    }
-
-    .footer-links-grid a:hover {
-      color: var(--text-dark);
-      text-decoration: underline;
-    }
-
-    .footer-content {
-      border-top: 1px solid var(--border-color);
-      padding-top: 2rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 1rem;
-      color: var(--text-light);
-      font-size: 0.875rem;
     }
 
-    .back-to-top {
-      color: var(--text-dark);
-      font-weight: 600;
-    }
-
-    /* Navbar Dropdown & Mega Menu Styles */
-    .nav-item.dropdown {
-      position: relative;
-    }
-
-    .nav-link {
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.95rem;
-      color: var(--text-dark);
+    .hub-card {
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 1rem;
-      font-weight: 500;
-      transition: background-color 0.2s;
-      border-radius: 2px;
-      text-decoration: none;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 1.15rem;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
 
-    .nav-link:hover {
-      background-color: var(--surface-color);
+    .hub-card:hover {
+      border-color: #93c5fd;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 103, 184, 0.08);
+    }
+
+    .hub-card-title {
+      font-size: 0.96rem;
+      font-weight: 600;
       color: var(--text-dark);
     }
 
-    .dropdown-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 0.5rem);
-      right: 0;
-      left: auto;
-      background: white;
-      border: 1px solid var(--border-color);
-      border-radius: 2px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      z-index: 100;
-      min-width: 240px;
-      animation: fadeIn 0.1s ease-out;
+    .hub-card-desc {
+      font-size: 0.82rem;
+      color: var(--text-light);
     }
 
-    .dropdown-menu.show {
+    /* Empty Search State */
+    .no-results-banner {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      margin: 2rem auto 0;
+      max-width: 640px;
+      background: var(--surface-color);
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+    }
+
+    .no-results-banner.visible {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(5px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .mega-column h4 {
+    .no-results-banner h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
       color: var(--text-dark);
-      font-size: 0.875rem;
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-      padding-left: 0.75rem;
     }
 
-    .mega-column a {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
+    .no-results-banner p {
+      font-size: 0.92rem;
       color: var(--text-light);
-      text-decoration: none;
-      padding: 0.5rem 0.75rem;
-      border-radius: 2px;
-      transition: all 0.1s;
-      font-size: 0.9rem;
+      margin-bottom: 1rem;
     }
 
-    .mega-column a:hover {
-      background-color: var(--surface-color);
-      color: var(--text-dark);
-      transform: none;
-      text-decoration: underline;
+    .search-status {
+      display: none;
+      font-size: 0.85rem;
+      color: var(--text-medium);
+      margin-top: 0.55rem;
+      font-weight: 500;
     }
 
-    .mega-column a i {
-      width: 20px;
+    .search-status.visible {
+      display: block;
+    }
+
+    /* Ad Wrapper */
+    .ad-wrapper {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
       text-align: center;
-      color: var(--primary-color);
-      transition: none;
     }
 
-    .mega-column a:hover i {
-      color: var(--primary-color);
+    .icon-sm {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .predictor-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .hub-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 768px) {
-      .dropdown-menu {
-        position: static;
-        animation: none;
+      .error-hero {
+        padding: 3.25rem 0 2.75rem;
       }
 
-      .mega-column h4 {
-        margin-top: 1rem;
+      .section {
+        padding: 2.5rem 0;
       }
 
-      /* Mobile Nav Toggle Logic */
-      .nav-toggle {
-        display: block;
+      .predictor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
       }
 
-      .nav-links-wrapper {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: white;
-        flex-direction: column;
+      .hub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .predictor-card {
         padding: 1rem;
-        border-bottom: 1px solid var(--border-color);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
-        align-items: flex-start;
-        gap: 0.5rem;
       }
 
-      .nav-links-wrapper.active {
-        display: flex;
+      .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 340px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .predictor-grid,
+      .hub-grid {
+        grid-template-columns: 1fr;
       }
 
-      .nav-link {
-        width: 100%;
-        justify-content: space-between;
-      }
-
-      .hero h1 {
-        font-size: 2rem;
+      .container {
+        padding: 0 1rem;
       }
     }
   </style>
 
+  <!-- Adsense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7876432493491415"
+    crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H57NCR0QYN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
 
-  <!-- Schema.org Markup -->
-      <!-- Adsense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7876432493491415"
-        crossorigin="anonymous"></script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H57NCR0QYN"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
+    gtag('config', 'G-H57NCR0QYN');
+  </script>
+  <!-- OneSignal -->
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function (OneSignal) {
+      await OneSignal.init({
+        appId: "72462423-a0fd-4ef3-9cf5-a279f6e03553",
+      });
+    });
+  </script>
 
-        gtag('config', 'G-H57NCR0QYN');
-    </script>
-    <!-- OneSignal -->
-    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-    <script>
-        window.OneSignalDeferred = window.OneSignalDeferred || [];
-        OneSignalDeferred.push(async function (OneSignal) {
-            await OneSignal.init({
-                appId: "72462423-a0fd-4ef3-9cf5-a279f6e03553",
-            });
-        });
-    </script>
-
-    <script type="application/ld+json">
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -437,62 +767,675 @@
     }
   }
   </script>
-
-
 </head>
 
 <body>
-
   <!-- Shared Global Navbar injected by common.js -->
-    <div id="navbar-placeholder"></div>
-
-
+  <div id="navbar-placeholder"></div>
 
   <main>
-    <!-- 404 Error Section -->
-    <section class="hero" style="text-align: center; padding: 10rem 1rem;">
+    <!-- 404 Hero Section -->
+    <section class="error-hero">
       <div class="container">
-        <h1 style="font-size: 8rem; color: var(--primary-color); margin-bottom: 0;">404</h1>
-        <h2 style="text-align: center; margin-bottom: 1rem;">Page Not Found</h2>
-        <p style="margin: 0 auto 2rem; max-width: 600px; font-size: 1.125rem;">Oops! The page you are looking for might
-          have been removed, had its name changed, or is temporarily unavailable.</p>
-        <div class="hero-buttons" style="justify-content: center;">
-          <a href="/" class="btn btn-primary">Return to Homepage</a>
+        <span class="error-badge">
+          <span class="error-badge-dot" aria-hidden="true"></span>
+          Error 404
+        </span>
+        <div class="error-code" aria-hidden="true">404</div>
+        <h1>Page Not Found</h1>
+        <p class="error-subtitle">
+          The page you tried to open may have moved, been renamed, or doesn't exist. Jump straight into our free college and rank predictors below.
+        </p>
+
+        <p class="requested-path" id="requested-path">
+          Couldn't find <code id="requested-path-value"></code>
+        </p>
+
+        <!-- Instant Predictor Filter -->
+        <div class="predictor-search-wrap" role="search">
+          <svg class="predictor-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="predictor-search"
+            class="predictor-search-input"
+            placeholder="Find a predictor (e.g. JEE Main, CUET, MHT CET, KCET, rank)..."
+            aria-label="Filter rank and college predictors"
+            autocomplete="off" />
+          <button type="button" id="search-clear" class="predictor-search-clear" aria-label="Clear search">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          <p class="search-status" id="search-status" aria-live="polite"></p>
+        </div>
+
+        <!-- Contextual Suggestions inferred from the missing URL -->
+        <div class="smart-suggestions" id="smart-suggestions" aria-label="Suggested pages"></div>
+
+        <div class="hero-buttons">
+          <a href="/" class="btn btn-primary">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5"></path>
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+            </svg>
+            Return Home
+          </a>
+          <a href="/college-predictor" class="btn btn-secondary">All College Predictors</a>
+          <a href="/rank-predictor" class="btn btn-secondary">All Rank Predictors</a>
           <a href="/contact" class="btn btn-secondary">Contact Support</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty search state -->
+    <div class="container">
+      <div class="no-results-banner" id="no-results-banner">
+        <h3>No matching predictor found</h3>
+        <p>Try another exam or state name, or browse our complete predictor directories.</p>
+        <div class="hero-buttons" style="margin-top: 0;">
+          <a href="/college-predictor" class="btn btn-primary">Browse All College Predictors</a>
+          <a href="/rank-predictor" class="btn btn-secondary">Browse All Rank Predictors</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- College Predictors Section -->
+    <section class="section" id="college-predictors" aria-labelledby="college-predictors-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="college-predictors-heading">College Predictors</h2>
+            <p class="section-subtitle">Check likely, safe, and reach colleges based on your exam rank, percentile, and category.</p>
+          </div>
+          <a href="/college-predictor" class="view-all-link">
+            View all college predictors
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="predictor-grid">
+          <a href="/exam/jee-main/college-predictor" class="predictor-card" data-search="jee main college predictor josaa nit iiit gfti national india">
+            <div>
+              <span class="card-badge">All India</span>
+              <h3 class="card-title">JEE Main College Predictor</h3>
+              <p class="card-desc">Predict NITs, IIITs, and GFTIs using your JEE Main rank, category, and home state.</p>
+            </div>
+            <span class="card-cta">Predict Colleges <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/jee-advanced/college-predictor" class="predictor-card" data-search="jee advanced college predictor iit josaa national india">
+            <div>
+              <span class="card-badge">All India</span>
+              <h3 class="card-title">JEE Advanced College Predictor</h3>
+              <p class="card-desc">Find matching IITs and B.Tech branches by JEE Advanced rank and seat pool.</p>
+            </div>
+            <span class="card-cta">Predict Colleges <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/cuet/college-predictor" class="predictor-card" data-search="cuet ug college predictor central universities national india">
+            <div>
+              <span class="card-badge">All India</span>
+              <h3 class="card-title">CUET UG College Predictor</h3>
+              <p class="card-desc">Estimate admission chances across central and participating universities.</p>
+            </div>
+            <span class="card-cta">Predict Colleges <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/cuet/du-college-predictor" class="predictor-card" data-search="du delhi university cuet college predictor">
+            <div>
+              <span class="card-badge badge-delhi">Delhi</span>
+              <h3 class="card-title">DU College Predictor</h3>
+              <p class="card-desc">Match your CUET score against North and South Campus Delhi University cutoffs.</p>
+            </div>
+            <span class="card-cta">Predict Colleges <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/mht-cet/college-predictor" class="predictor-card" data-search="mht cet college predictor maharashtra engineering cap">
+            <div>
+              <span class="card-badge badge-maharashtra">Maharashtra</span>
+              <h3 class="card-title">MHT CET College Predictor</h3>
+              <p class="card-desc">Explore Maharashtra B.Tech colleges based on MHT CET percentile and category.</p>
+            </div>
+            <span class="card-cta">Predict Colleges <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/kcet/college-predictor" class="predictor-card" data-search="kcet college predictor karnataka engineering">
+            <div>
+              <span class="card-badge badge-karnataka">Karnataka</span>
+              <h3 class="card-title">KCET College Predictor</h3>
+              <p class="card-desc">Check Karnataka engineering seat options by KCET rank and reservation quota.</p>
+            </div>
+            <span class="card-cta">Predict Colleges <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/comedk/college-predictor" class="predictor-card" data-search="comedk college predictor karnataka bangalore engineering">
+            <div>
+              <span class="card-badge badge-karnataka">Karnataka</span>
+              <h3 class="card-title">COMEDK College Predictor</h3>
+              <p class="card-desc">Predict top private engineering colleges in Karnataka using COMEDK rank.</p>
+            </div>
+            <span class="card-cta">Predict Colleges <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/wbjee/college-predictor" class="predictor-card" data-search="wbjee college predictor west bengal jadavpur engineering">
+            <div>
+              <span class="card-badge badge-west-bengal">West Bengal</span>
+              <h3 class="card-title">WBJEE College Predictor</h3>
+              <p class="card-desc">Estimate West Bengal engineering colleges and branches from your WBJEE rank.</p>
+            </div>
+            <span class="card-cta">Predict Colleges <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/counselling/tnea/college-predictor" class="predictor-card" data-search="tnea college predictor tamil nadu anna university">
+            <div>
+              <span class="card-badge badge-tamil-nadu">Tamil Nadu</span>
+              <h3 class="card-title">TNEA College Predictor</h3>
+              <p class="card-desc">Predict Tamil Nadu B.E./B.Tech colleges using your TNEA cutoff score.</p>
+            </div>
+            <span class="card-cta">Predict Colleges <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/counselling/uptac/college-predictor" class="predictor-card" data-search="uptac aktu college predictor uttar pradesh engineering">
+            <div>
+              <span class="card-badge badge-up">Uttar Pradesh</span>
+              <h3 class="card-title">UPTAC College Predictor</h3>
+              <p class="card-desc">Match JEE Main rank against AKTU and UP government engineering cutoffs.</p>
+            </div>
+            <span class="card-cta">Predict Colleges <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/counselling/reap/college-predictor" class="predictor-card" data-search="reap college predictor rajasthan engineering mbm rtu">
+            <div>
+              <span class="card-badge badge-rajasthan">Rajasthan</span>
+              <h3 class="card-title">REAP College Predictor</h3>
+              <p class="card-desc">Check Rajasthan B.Tech admissions using JEE Main percentile or board marks.</p>
+            </div>
+            <span class="card-cta">Predict Colleges <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/counselling/jac-delhi/college-predictor" class="predictor-card" data-search="jac delhi college predictor dtu nsut iiitd igdtuw">
+            <div>
+              <span class="card-badge badge-delhi">Delhi</span>
+              <h3 class="card-title">JAC Delhi College Predictor</h3>
+              <p class="card-desc">Predict DTU, NSUT, IIIT-Delhi, and IGDTUW cutoffs from JEE Main CRL rank.</p>
+            </div>
+            <span class="card-cta">Predict Colleges <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/bitsat/college-predictor" class="predictor-card" data-search="bitsat college predictor bits pilani goa hyderabad">
+            <div>
+              <span class="card-badge">All India</span>
+              <h3 class="card-title">BITSAT College Predictor</h3>
+              <p class="card-desc">Check expected branches across BITS Pilani, Goa, and Hyderabad campuses.</p>
+            </div>
+            <span class="card-cta">Predict Colleges <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/cat/college-predictor" class="predictor-card" data-search="cat college predictor mba iim management">
+            <div>
+              <span class="card-badge badge-mba">MBA</span>
+              <h3 class="card-title">CAT College Predictor</h3>
+              <p class="card-desc">Estimate IIM and top B-school shortlist chances by CAT percentile.</p>
+            </div>
+            <span class="card-cta">Predict Colleges <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/gate/college-predictor" class="predictor-card" data-search="gate college predictor mtech iit nit psu">
+            <div>
+              <span class="card-badge">All India</span>
+              <h3 class="card-title">GATE College Predictor</h3>
+              <p class="card-desc">Explore M.Tech admissions across IITs, NITs, and IIITs using your GATE score.</p>
+            </div>
+            <span class="card-cta">Predict Colleges <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/counselling/csab/college-predictor" class="predictor-card" data-search="csab special round college predictor nit iiit gfti">
+            <div>
+              <span class="card-badge">All India</span>
+              <h3 class="card-title">CSAB College Predictor</h3>
+              <p class="card-desc">Discover special-round vacant seat opportunities in NITs, IIITs, and GFTIs.</p>
+            </div>
+            <span class="card-cta">Predict Colleges <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rank Predictors Section -->
+    <section class="section bg-surface" id="rank-predictors" aria-labelledby="rank-predictors-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="rank-predictors-heading">Rank Predictors</h2>
+            <p class="section-subtitle">Estimate your expected All India or state merit rank from raw marks or percentile.</p>
+          </div>
+          <a href="/rank-predictor" class="view-all-link">
+            View all rank predictors
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="predictor-grid">
+          <a href="/exam/jee-main/rank-predictor" class="predictor-card" data-search="jee main rank predictor crl percentile marks national india">
+            <div>
+              <span class="card-badge">All India</span>
+              <h3 class="card-title">JEE Main Rank Predictor</h3>
+              <p class="card-desc">Convert JEE Main percentile or marks into an expected CRL and category rank.</p>
+            </div>
+            <span class="card-cta">Predict Rank <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/jee-advanced/rank-predictor" class="predictor-card" data-search="jee advanced rank predictor iit marks national india">
+            <div>
+              <span class="card-badge">All India</span>
+              <h3 class="card-title">JEE Advanced Rank Predictor</h3>
+              <p class="card-desc">Estimate your IIT-JEE Advanced CRL and category rank from expected marks.</p>
+            </div>
+            <span class="card-cta">Predict Rank <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/cuet/rank-predictor" class="predictor-card" data-search="cuet ug rank predictor marks percentile national india">
+            <div>
+              <span class="card-badge">All India</span>
+              <h3 class="card-title">CUET UG Rank Predictor</h3>
+              <p class="card-desc">See your projected CUET UG rank range from normalized exam scores.</p>
+            </div>
+            <span class="card-cta">Predict Rank <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/gate/rank-predictor" class="predictor-card" data-search="gate rank predictor marks score mtech national india">
+            <div>
+              <span class="card-badge">All India</span>
+              <h3 class="card-title">GATE Rank Predictor</h3>
+              <p class="card-desc">Estimate your GATE AIR and score based on expected marks and paper.</p>
+            </div>
+            <span class="card-cta">Predict Rank <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/mht-cet/rank-predictor" class="predictor-card" data-search="mht cet rank predictor maharashtra percentile marks">
+            <div>
+              <span class="card-badge badge-maharashtra">Maharashtra</span>
+              <h3 class="card-title">MHT CET Rank Predictor</h3>
+              <p class="card-desc">Estimate your Maharashtra state merit rank from MHT CET percentile.</p>
+            </div>
+            <span class="card-cta">Predict Rank <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/kcet/rank-predictor" class="predictor-card" data-search="kcet rank predictor karnataka marks board pcm">
+            <div>
+              <span class="card-badge badge-karnataka">Karnataka</span>
+              <h3 class="card-title">KCET Rank Predictor</h3>
+              <p class="card-desc">Combine KCET marks and board percentage to estimate your Karnataka rank.</p>
+            </div>
+            <span class="card-cta">Predict Rank <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/comedk/rank-predictor" class="predictor-card" data-search="comedk rank predictor karnataka marks">
+            <div>
+              <span class="card-badge badge-karnataka">Karnataka</span>
+              <h3 class="card-title">COMEDK Rank Predictor</h3>
+              <p class="card-desc">Get an expected COMEDK UGET rank range from your raw score out of 180.</p>
+            </div>
+            <span class="card-cta">Predict Rank <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/wbjee/rank-predictor" class="predictor-card" data-search="wbjee rank predictor west bengal gmr marks">
+            <div>
+              <span class="card-badge badge-west-bengal">West Bengal</span>
+              <h3 class="card-title">WBJEE Rank Predictor</h3>
+              <p class="card-desc">Estimate your WBJEE General Merit Rank from Paper 1 and Paper 2 marks.</p>
+            </div>
+            <span class="card-cta">Predict Rank <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/counselling/tnea/rank-predictor" class="predictor-card" data-search="tnea rank predictor tamil nadu cutoff marks">
+            <div>
+              <span class="card-badge badge-tamil-nadu">Tamil Nadu</span>
+              <h3 class="card-title">TNEA Rank Predictor</h3>
+              <p class="card-desc">Convert your TNEA engineering cutoff out of 200 into an expected rank.</p>
+            </div>
+            <span class="card-cta">Predict Rank <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/counselling/reap/rank-predictor" class="predictor-card" data-search="reap rank predictor rajasthan merit percentile">
+            <div>
+              <span class="card-badge badge-rajasthan">Rajasthan</span>
+              <h3 class="card-title">REAP Rank Predictor</h3>
+              <p class="card-desc">Estimate your Rajasthan REAP merit rank using JEE Main percentile or PCM%.</p>
+            </div>
+            <span class="card-cta">Predict Rank <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/keam/rank-predictor" class="predictor-card" data-search="keam rank predictor kerala marks">
+            <div>
+              <span class="card-badge badge-kerala">Kerala</span>
+              <h3 class="card-title">KEAM Rank Predictor</h3>
+              <p class="card-desc">Project your Kerala engineering rank from KEAM score and board marks.</p>
+            </div>
+            <span class="card-cta">Predict Rank <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/ap-eapcet/rank-predictor" class="predictor-card" data-search="ap eapcet eamcet rank predictor andhra pradesh marks">
+            <div>
+              <span class="card-badge badge-ap">Andhra Pradesh</span>
+              <h3 class="card-title">AP EAPCET Rank Predictor</h3>
+              <p class="card-desc">Estimate your Andhra Pradesh EAPCET rank from exam and intermediate scores.</p>
+            </div>
+            <span class="card-cta">Predict Rank <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/tg-eapcet/rank-predictor" class="predictor-card" data-search="tg ts eapcet eamcet rank predictor telangana marks">
+            <div>
+              <span class="card-badge badge-telangana">Telangana</span>
+              <h3 class="card-title">TG EAPCET Rank Predictor</h3>
+              <p class="card-desc">Calculate your expected Telangana EAPCET rank from your exam score.</p>
+            </div>
+            <span class="card-cta">Predict Rank <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/gujcet/rank-predictor" class="predictor-card" data-search="gujcet rank predictor gujarat acpc marks">
+            <div>
+              <span class="card-badge badge-gujarat">Gujarat</span>
+              <h3 class="card-title">GUJCET Rank Predictor</h3>
+              <p class="card-desc">Estimate your Gujarat ACPC merit rank from GUJCET and board scores.</p>
+            </div>
+            <span class="card-cta">Predict Rank <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/ipu-cet/rank-predictor" class="predictor-card" data-search="ipu cet rank predictor delhi ggsipu">
+            <div>
+              <span class="card-badge badge-delhi">Delhi</span>
+              <h3 class="card-title">IPU CET Rank Predictor</h3>
+              <p class="card-desc">Check expected GGSIPU entrance rank range from your raw score.</p>
+            </div>
+            <span class="card-cta">Predict Rank <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/met/rank-predictor" class="predictor-card" data-search="met manipal rank predictor mit engineering">
+            <div>
+              <span class="card-badge">All India</span>
+              <h3 class="card-title">MET Rank Predictor</h3>
+              <p class="card-desc">Estimate your Manipal Entrance Test rank for MIT campuses.</p>
+            </div>
+            <span class="card-cta">Predict Rank <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Percentile Predictors Section -->
+    <section class="section" id="percentile-predictors" aria-labelledby="percentile-predictors-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="percentile-predictors-heading">Percentile Predictors</h2>
+            <p class="section-subtitle">Turn your raw exam marks into an estimated percentile in seconds.</p>
+          </div>
+          <a href="/percentile-predictor" class="view-all-link">
+            View all percentile predictors
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="predictor-grid">
+          <a href="/exam/jee-main/percentile-predictor" class="predictor-card" data-search="jee main percentile predictor marks shift">
+            <div>
+              <span class="card-badge">All India</span>
+              <h3 class="card-title">JEE Main Percentile Predictor</h3>
+              <p class="card-desc">Estimate your NTA percentile from marks out of 300 and shift difficulty.</p>
+            </div>
+            <span class="card-cta">Predict Percentile <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/mht-cet/percentile-predictor" class="predictor-card" data-search="mht cet percentile predictor maharashtra marks">
+            <div>
+              <span class="card-badge badge-maharashtra">Maharashtra</span>
+              <h3 class="card-title">MHT CET Percentile Predictor</h3>
+              <p class="card-desc">Estimate your MHT CET PCM percentile from marks out of 200.</p>
+            </div>
+            <span class="card-cta">Predict Percentile <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/cuet/percentile-predictor" class="predictor-card" data-search="cuet ug percentile predictor marks score">
+            <div>
+              <span class="card-badge">All India</span>
+              <h3 class="card-title">CUET Percentile Predictor</h3>
+              <p class="card-desc">Convert your raw CUET UG subject score to an estimated percentile.</p>
+            </div>
+            <span class="card-cta">Predict Percentile <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+
+          <a href="/exam/cat/percentile-predictor" class="predictor-card" data-search="cat percentile predictor mba iim marks">
+            <div>
+              <span class="card-badge badge-mba">MBA</span>
+              <h3 class="card-title">CAT Percentile Predictor</h3>
+              <p class="card-desc">Estimate overall and sectional CAT percentiles from your scaled score.</p>
+            </div>
+            <span class="card-cta">Predict Percentile <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Hubs Strip -->
+    <section class="section bg-surface" id="popular-hubs" aria-labelledby="popular-hubs-heading" style="padding: 2.75rem 0;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 1.25rem;">
+          <div>
+            <h2 class="section-title" id="popular-hubs-heading">Popular Hubs</h2>
+          </div>
+        </div>
+
+        <div class="hub-grid">
+          <a href="/navigator" class="hub-card">
+            <span class="hub-card-title">Famral Navigator</span>
+            <span class="hub-card-desc">JoSAA choice builder &amp; rank trends</span>
+          </a>
+          <a href="/practice" class="hub-card">
+            <span class="hub-card-title">Famral Practice</span>
+            <span class="hub-card-desc">Mock tests &amp; test series</span>
+          </a>
+          <a href="/counselling" class="hub-card">
+            <span class="hub-card-title">Counselling Hub</span>
+            <span class="hub-card-desc">Guides for JoSAA, CSAB &amp; states</span>
+          </a>
+          <a href="/exams" class="hub-card">
+            <span class="hub-card-title">Entrance Exams</span>
+            <span class="hub-card-desc">All national &amp; state exam pages</span>
+          </a>
+          <a href="/notes" class="hub-card">
+            <span class="hub-card-title">Study Notes</span>
+            <span class="hub-card-desc">Free revision notes &amp; formula sheets</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7876432493491415"
-     crossorigin="anonymous"></script>
-<!-- FmrlNotFondPgRespnsvAd -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-7876432493491415"
-     data-ad-slot="7246941950"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
+  <div class="ad-wrapper">
+    <!-- FmrlNotFondPgRespnsvAd -->
+    <ins class="adsbygoogle"
+      style="display:block"
+      data-ad-client="ca-pub-7876432493491415"
+      data-ad-slot="7246941950"
+      data-ad-format="auto"
+      data-full-width-responsive="true"></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
 
-
-  <!-- Footer -->
   <!-- Shared Global Footer injected by common.js -->
-    <div id="footer-placeholder"></div>
+  <div id="footer-placeholder"></div>
 
-    <script src="/common.js"></script>
+  <script src="/common.js"></script>
 
-  <!-- Simple JS for Mobile Menu Toggle -->
   <script>
-        // Nav & Footer managed by common.js
+    (function () {
+      'use strict';
 
+      // 1. Show requested missing path safely & suggest matching predictors
+      const pathEl = document.getElementById('requested-path');
+      const pathValueEl = document.getElementById('requested-path-value');
+      const suggestionsEl = document.getElementById('smart-suggestions');
+
+      const rawPath = window.location.pathname || '';
+      const decodedPath = (() => {
+        try {
+          return decodeURIComponent(rawPath);
+        } catch (e) {
+          return rawPath;
+        }
+      })();
+
+      if (decodedPath && decodedPath !== '/' && decodedPath !== '/404' && decodedPath !== '/404.html') {
+        if (pathEl && pathValueEl) {
+          pathValueEl.textContent = decodedPath;
+          pathEl.classList.add('visible');
+        }
+
+        const lowerPath = decodedPath.toLowerCase();
+        const suggestions = [];
+        const addSuggestion = (label, href) => {
+          if (!suggestions.some((s) => s.href === href) && suggestions.length < 4) {
+            suggestions.push({ label, href });
+          }
+        };
+
+        const keywordMap = [
+          { re: /jee[-_\s]?adv/, items: [['JEE Advanced College Predictor', '/exam/jee-advanced/college-predictor'], ['JEE Advanced Rank Predictor', '/exam/jee-advanced/rank-predictor']] },
+          { re: /jee/, items: [['JEE Main College Predictor', '/exam/jee-main/college-predictor'], ['JEE Main Rank Predictor', '/exam/jee-main/rank-predictor'], ['JEE Main Percentile Predictor', '/exam/jee-main/percentile-predictor']] },
+          { re: /mht|maharashtra/, items: [['MHT CET College Predictor', '/exam/mht-cet/college-predictor'], ['MHT CET Rank Predictor', '/exam/mht-cet/rank-predictor']] },
+          { re: /cuet|\bdu\b/, items: [['CUET UG College Predictor', '/exam/cuet/college-predictor'], ['CUET UG Rank Predictor', '/exam/cuet/rank-predictor'], ['DU College Predictor', '/exam/cuet/du-college-predictor']] },
+          { re: /comedk/, items: [['COMEDK College Predictor', '/exam/comedk/college-predictor'], ['COMEDK Rank Predictor', '/exam/comedk/rank-predictor']] },
+          { re: /kcet/, items: [['KCET College Predictor', '/exam/kcet/college-predictor'], ['KCET Rank Predictor', '/exam/kcet/rank-predictor']] },
+          { re: /wbjee/, items: [['WBJEE College Predictor', '/exam/wbjee/college-predictor'], ['WBJEE Rank Predictor', '/exam/wbjee/rank-predictor']] },
+          { re: /tnea/, items: [['TNEA College Predictor', '/counselling/tnea/college-predictor'], ['TNEA Rank Predictor', '/counselling/tnea/rank-predictor']] },
+          { re: /reap/, items: [['REAP College Predictor', '/counselling/reap/college-predictor'], ['REAP Rank Predictor', '/counselling/reap/rank-predictor']] },
+          { re: /keam/, items: [['KEAM College Predictor', '/exam/keam/college-predictor'], ['KEAM Rank Predictor', '/exam/keam/rank-predictor']] },
+          { re: /ap[-_\s]?eap|ap[-_\s]?eam/, items: [['AP EAPCET Rank Predictor', '/exam/ap-eapcet/rank-predictor'], ['AP EAPCET College Predictor', '/exam/ap-eapcet/college-predictor']] },
+          { re: /(tg|ts)[-_\s]?(eap|eam)/, items: [['TG EAPCET Rank Predictor', '/exam/tg-eapcet/rank-predictor'], ['TG EAPCET College Predictor', '/exam/tg-eapcet/college-predictor']] },
+          { re: /gujcet|acpc/, items: [['GUJCET Rank Predictor', '/exam/gujcet/rank-predictor'], ['ACPC College Predictor', '/counselling/acpc/college-predictor']] },
+          { re: /uptac|aktu/, items: [['UPTAC College Predictor', '/counselling/uptac/college-predictor']] },
+          { re: /jac[-_\s]?delhi/, items: [['JAC Delhi College Predictor', '/counselling/jac-delhi/college-predictor']] },
+          { re: /bitsat/, items: [['BITSAT College Predictor', '/exam/bitsat/college-predictor']] },
+          { re: /gate/, items: [['GATE College Predictor', '/exam/gate/college-predictor'], ['GATE Rank Predictor', '/exam/gate/rank-predictor']] },
+          { re: /cat|mba/, items: [['CAT College Predictor', '/exam/cat/college-predictor'], ['CAT Percentile Predictor', '/exam/cat/percentile-predictor']] },
+          { re: /josaa|csab/, items: [['JoSAA Choice Builder', '/navigator/josaa-choice-builder'], ['CSAB College Predictor', '/counselling/csab/college-predictor']] },
+          { re: /rank/, items: [['All Rank Predictors', '/rank-predictor']] },
+          { re: /percentile/, items: [['All Percentile Predictors', '/percentile-predictor']] },
+          { re: /college/, items: [['All College Predictors', '/college-predictor']] }
+        ];
+
+        keywordMap.forEach((entry) => {
+          if (entry.re.test(lowerPath)) {
+            entry.items.forEach(([label, href]) => addSuggestion(label, href));
+          }
+        });
+
+        if (suggestions.length > 0 && suggestionsEl) {
+          const labelSpan = document.createElement('span');
+          labelSpan.className = 'smart-suggestions-label';
+          labelSpan.textContent = 'Were you looking for:';
+          suggestionsEl.appendChild(labelSpan);
+
+          suggestions.forEach((item) => {
+            const link = document.createElement('a');
+            link.href = item.href;
+            link.className = 'suggestion-chip';
+            link.textContent = item.label;
+            suggestionsEl.appendChild(link);
+          });
+
+          suggestionsEl.classList.add('visible');
+        }
+      }
+
+      // 2. Instant client-side predictor filter
+      const searchInput = document.getElementById('predictor-search');
+      const clearBtn = document.getElementById('search-clear');
+      const statusEl = document.getElementById('search-status');
+      const noResultsEl = document.getElementById('no-results-banner');
+      const predictorSections = [
+        document.getElementById('college-predictors'),
+        document.getElementById('rank-predictors'),
+        document.getElementById('percentile-predictors')
+      ].filter(Boolean);
+      const cards = Array.from(document.querySelectorAll('.predictor-card'));
+
+      function applyFilter() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        const terms = query.split(/\s+/).filter(Boolean);
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('visible', query.length > 0);
+        }
+
+        let visibleTotal = 0;
+
+        cards.forEach((card) => {
+          if (terms.length === 0) {
+            card.classList.remove('hidden');
+            visibleTotal++;
+            return;
+          }
+          const haystack = (
+            (card.getAttribute('data-search') || '') + ' ' +
+            (card.textContent || '')
+          ).toLowerCase();
+          const matched = terms.every((term) => haystack.includes(term));
+          card.classList.toggle('hidden', !matched);
+          if (matched) visibleTotal++;
+        });
+
+        predictorSections.forEach((section) => {
+          const hasVisible = section.querySelector('.predictor-card:not(.hidden)') !== null;
+          section.style.display = hasVisible ? '' : 'none';
+        });
+
+        if (noResultsEl) {
+          noResultsEl.classList.toggle('visible', terms.length > 0 && visibleTotal === 0);
+        }
+
+        if (statusEl) {
+          if (terms.length > 0) {
+            statusEl.textContent = visibleTotal === 1
+              ? 'Showing 1 matching predictor'
+              : `Showing ${visibleTotal} matching predictors`;
+            statusEl.classList.add('visible');
+          } else {
+            statusEl.textContent = '';
+            statusEl.classList.remove('visible');
+          }
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          applyFilter();
+          searchInput.focus();
+        });
+      }
+    })();
   </script>
-
-
-
-
 </body>
 
 </html>
