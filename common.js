@@ -552,12 +552,10 @@
                         <a href="/practice/mock-tests">Mock Tests</a>
                         <a href="/practice/test-series">Test Series</a>
                         <a href="/practice/jee-test-series">JEE Test Series 2027</a>
+                        <a href="/practice/bitsat-test-series">BITSAT Test Series 2027</a>
                         <a href="/practice" style="font-weight: 600; color: var(--primary-color, #0067b8); background: var(--surface-color, #f8fafc);">Practice Overview &rarr;</a>
                     </div>
                 </div>
-
-                <a href="/notes" class="nav-link">Notes</a>
-
                 <!-- Counselling Dropdown -->
                 <div class="nav-item dropdown">
                     <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
