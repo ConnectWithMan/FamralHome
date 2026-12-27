@@ -4,11 +4,11 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    <title>Famral Practice — Practice. Prepare. Perform. | JEE Main &amp; JEE Advanced Mock Tests</title>
+    <title>Famral Practice — JEE Main, JEE Advanced &amp; BITSAT Mock Tests, Test Series &amp; PYQs</title>
     <meta name="description"
-        content="Famral Practice (practice.famral.com) is an online preparation platform for JEE Main and JEE Advanced offering mock tests, free &amp; premium test series, PYQ papers with detailed solutions, chapter-wise practice, and performance analytics." />
+        content="Famral Practice (practice.famral.com) is an online CBT preparation platform for JEE Main, JEE Advanced, and BITSAT offering mock tests, free &amp; optional premium test series, PYQ papers with solutions, and deep performance analytics." />
     <meta name="keywords"
-        content="Famral Practice, practice.famral.com, JEE Main Mock Test, JEE Advanced Test Series, JEE PYQ Papers with Solutions, Chapter-wise JEE Practice, JEE Physics Chemistry Maths Questions, JEE Performance Analysis, Practice Prepare Perform" />
+        content="Famral Practice, practice.famral.com, JEE Main Mock Test, JEE Advanced Test Series, BITSAT Test Series, BITSAT Mock Test, JEE PYQ Papers with Solutions, Chapter-wise JEE Practice, Performance Analytics" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="author" content="Famral" />
     <meta name="theme-color" content="#0067b8" />
@@ -22,9 +22,9 @@
     <meta property="og:site_name" content="Famral" />
     <meta property="og:url" content="https://www.famral.com/practice" />
     <meta property="og:title"
-        content="Famral Practice — Practice. Prepare. Perform. | JEE Main &amp; JEE Advanced Prep" />
+        content="Famral Practice — JEE Main, JEE Advanced &amp; BITSAT Mock Tests &amp; Test Series" />
     <meta property="og:description"
-        content="Online preparation platform for JEE Main and JEE Advanced with full-length mock tests, test series, PYQ papers with solutions, chapter-wise practice, and student performance analytics." />
+        content="Online CBT preparation platform for JEE Main, JEE Advanced, and BITSAT with full-length mock tests, free &amp; premium test series, PYQ papers, and performance analytics." />
     <meta property="og:image" content="https://www.famral.com/image/practice.webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -35,9 +35,9 @@
     <meta name="twitter:site" content="@famralofficial" />
     <meta name="twitter:creator" content="@famralofficial" />
     <meta name="twitter:title"
-        content="Famral Practice — Practice. Prepare. Perform. | JEE Main &amp; JEE Advanced Prep" />
+        content="Famral Practice — JEE Main, JEE Advanced &amp; BITSAT Prep" />
     <meta name="twitter:description"
-        content="Attempt timed JEE Main &amp; JEE Advanced mock tests, test series, PYQ papers with detailed solutions, and track accuracy &amp; time analytics." />
+        content="Attempt timed JEE Main, JEE Advanced &amp; BITSAT mock tests, test series, and PYQ papers with instant score, accuracy, and time-per-question analytics." />
     <meta name="twitter:image" content="https://www.famral.com/image/practice.webp" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -76,6 +76,16 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.famral.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Famral Practice", "item": "https://www.famral.com/practice" }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "Famral Practice",
       "alternateName": "Famral Practice — Practice. Prepare. Perform.",
@@ -83,7 +93,7 @@
       "mainEntityOfPage": "https://www.famral.com/practice",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "All",
-      "description": "Online preparation platform for JEE Main and JEE Advanced offering full-length and subject-wise mock tests, free and premium test series, PYQ papers with solutions, chapter-wise practice, detailed solutions, and student performance analytics.",
+      "description": "Online preparation platform for JEE Main, JEE Advanced, and BITSAT offering full-length and subject-wise mock tests, free and optional premium test series, PYQ papers with solutions, chapter-wise practice, detailed solutions, and student performance analytics.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -107,7 +117,7 @@
           "name": "What is Famral Practice?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Famral Practice (practice.famral.com) is an online preparation platform for JEE Main and JEE Advanced offering mock tests, exam-oriented test series, previous-year question papers (PYQs), chapter-wise practice, detailed solutions, and performance analytics."
+            "text": "Famral Practice (practice.famral.com) is an online preparation platform for JEE Main, JEE Advanced, and BITSAT offering mock tests, free and optional premium test series, previous-year question papers (PYQs), chapter-wise practice, detailed solutions, and performance analytics."
           }
         },
         {
@@ -115,7 +125,7 @@
           "name": "Which exams are covered on Famral Practice?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Famral Practice focuses on JEE Main and JEE Advanced, covering Physics, Chemistry, and Mathematics with full-length tests, subject-wise tests, chapter-wise practice, and previous-year question papers."
+            "text": "Famral Practice focuses on JEE Main, JEE Advanced, and BITSAT, covering Physics, Chemistry, Mathematics (plus English Proficiency and Logical Reasoning for BITSAT) with full-length tests, subject-wise tests, PYQ papers, and curated practice banks."
           }
         },
         {
@@ -509,8 +519,14 @@
         /* Exam Categories Grid */
         .exam-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.35rem;
+        }
+
+        @media (max-width: 1080px) {
+            .exam-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         .exam-card {
@@ -896,11 +912,11 @@
                             <span class="hero-badge-dot" aria-hidden="true"></span>
                             Practice. Prepare. Perform.
                         </div>
-                        <h1 id="hero-title">Famral Practice &mdash; JEE Main &amp; JEE Advanced Prep</h1>
-                        <p class="hero-desc">Famral Practice is an online preparation platform for JEE Main and JEE
-                            Advanced, offering full-length and subject-wise mock tests, test series, previous-year
-                            question papers with detailed solutions, and performance analysis to boost your exam
-                            readiness.</p>
+                        <h1 id="hero-title">Famral Practice &mdash; JEE Main, JEE Advanced &amp; BITSAT Prep</h1>
+                        <p class="hero-desc">Famral Practice is an online CBT preparation platform for <strong>JEE
+                                Main, JEE Advanced, and BITSAT</strong>, offering full-length and subject-wise mock
+                            tests, free &amp; optional premium test series, PYQ papers with detailed solutions, and deep
+                            performance analytics.</p>
 
                         <div class="hero-actions">
                             <a href="https://practice.famral.com/" target="_blank" rel="noopener noreferrer"
@@ -917,16 +933,16 @@
 
                         <div class="hero-metrics">
                             <div class="metric-box">
-                                <span class="metric-val">JEE Main &amp; Adv</span>
-                                <span class="metric-lbl">Exam Categories</span>
+                                <span class="metric-val">3 Flagship Exams</span>
+                                <span class="metric-lbl">JEE Main, Adv &amp; BITSAT</span>
                             </div>
                             <div class="metric-box">
                                 <span class="metric-val">Mock + PYQs</span>
                                 <span class="metric-lbl">With Solutions</span>
                             </div>
                             <div class="metric-box">
-                                <span class="metric-val">PCM Topics</span>
-                                <span class="metric-lbl">Chapter Practice</span>
+                                <span class="metric-val">Free + Premium</span>
+                                <span class="metric-lbl">Flexible Tracks</span>
                             </div>
                             <div class="metric-box">
                                 <span class="metric-val">Analytics</span>
@@ -1000,10 +1016,10 @@
                 <div class="section-header">
                     <div>
                         <span class="section-eyebrow">Exam Categories</span>
-                        <h2 class="section-title" id="categories-heading">Dedicated Prep for JEE Main &amp; JEE Advanced
+                        <h2 class="section-title" id="categories-heading">Dedicated Prep for JEE Main, JEE Advanced &amp; BITSAT
                         </h2>
                         <p class="section-subtitle">Practice with exam-aligned tests, previous-year papers, and
-                            topic-wise drills tailored for both stages of JEE.</p>
+                            topic-wise drills tailored for India&rsquo;s top three engineering entrance exams.</p>
                     </div>
                     <a href="https://practice.famral.com/" target="_blank" rel="noopener noreferrer"
                         class="btn btn-primary">
@@ -1044,9 +1060,9 @@
                             </li>
                         </ul>
                         <div class="exam-links">
-                            <a href="https://practice.famral.com/" target="_blank" rel="noopener noreferrer">Practice
-                                JEE Main &rarr;</a>
-                            <a href="/exam/jee-main/rank-predictor">JEE Main Rank Predictor</a>
+                            <a href="/exam/jee-main/test-series">Test Series &rarr;</a>
+                            <a href="/exam/jee-main/mock-test">Mock Test Guide</a>
+                            <a href="/exam/jee-main/rank-predictor">Rank Predictor</a>
                         </div>
                     </article>
 
@@ -1056,35 +1072,73 @@
                             <span class="exam-tag">IIT Admissions</span>
                         </div>
                         <h3>JEE Advanced Preparation</h3>
-                        <p>Sharpen multi-concept problem solving for IIT JEE Advanced with challenging test series,
-                            past-year papers, detailed explanations, and time-per-question analytics.</p>
+                        <p>Sharpen multi-concept problem solving for IIT JEE Advanced with challenging Paper 1 &amp; 2
+                            test series, past-year papers, MSQ risk analytics, and time-per-question reports.</p>
                         <ul class="exam-bullets">
                             <li>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg>
-                                Exam-oriented free &amp; premium JEE Advanced test series
+                                Dual-shift Paper 1 + Paper 2 free &amp; optional premium series
                             </li>
                             <li>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg>
-                                JEE Advanced previous-year papers with solutions
+                                Official past-year papers &amp; MSQ partial-marking drills
                             </li>
                             <li>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg>
-                                Accuracy &amp; time diagnostics in Student Dashboard
+                                Subject-cutoff balance &amp; P1 vs P2 stamina diagnostics
                             </li>
                         </ul>
                         <div class="exam-links">
-                            <a href="https://practice.famral.com/" target="_blank" rel="noopener noreferrer">Practice
-                                JEE Advanced &rarr;</a>
-                            <a href="/exam/jee-advanced/rank-predictor">JEE Advanced Rank Predictor</a>
+                            <a href="/exam/jee-advanced/test-series">Test Series &rarr;</a>
+                            <a href="/exam/jee-advanced/mock-test">Mock Test Guide</a>
+                            <a href="/exam/jee-advanced/college-predictor">IIT Predictor</a>
+                        </div>
+                    </article>
+
+                    <article class="exam-card">
+                        <div class="exam-top">
+                            <span class="exam-badge">BITSAT 2027</span>
+                            <span class="exam-tag">Pilani &bull; Goa &bull; Hyd</span>
+                        </div>
+                        <h3>BITSAT Preparation</h3>
+                        <p>Train for the high-speed 130-question, 390-mark BITSAT CBT with Full Mock Tests, Subject Mock
+                            Tests, PYQ Papers, Question Bank drills, and 5-section accuracy diagnostics.</p>
+                        <ul class="exam-bullets">
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Full Mock Tests, Subject Mock Tests &amp; PYQ Papers
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Physics, Chemistry, Maths, English &amp; Logical Reasoning
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                +3/&minus;1 negative-mark audit &amp; time-per-question tracker
+                            </li>
+                        </ul>
+                        <div class="exam-links">
+                            <a href="/exam/bitsat/test-series">Test Series &rarr;</a>
+                            <a href="/exam/bitsat/mock-test">Mock Test Guide</a>
+                            <a href="/exam/bitsat/college-predictor">BITS Predictor</a>
                         </div>
                     </article>
                 </div>
@@ -1327,16 +1381,16 @@
                                 Famral Practice (<a href="https://practice.famral.com/" target="_blank"
                                     rel="noopener noreferrer"
                                     style="color: var(--primary-color); font-weight: 600;">practice.famral.com</a>) is
-                                an online preparation platform for JEE Main and JEE Advanced offering full-length and
-                                subject-wise mock tests, free and premium test series, PYQ papers with solutions,
-                                chapter-wise practice, and performance analytics.
+                                an online preparation platform for <strong>JEE Main, JEE Advanced, and BITSAT</strong>
+                                offering full-length and subject-wise mock tests, free and optional premium test series,
+                                PYQ papers with solutions, chapter-wise practice, and performance analytics.
                             </div>
                         </div>
                     </div>
 
                     <div class="faq-item">
                         <button type="button" class="faq-question">
-                            What subjects and question formats are covered?
+                            Which exams and subjects are covered?
                             <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -1344,9 +1398,9 @@
                         </button>
                         <div class="faq-answer">
                             <div class="faq-answer-inner">
-                                You can practice topic-wise and full-length questions across Physics, Chemistry, and
-                                Mathematics aligned with JEE Main and JEE Advanced exam patterns, including PYQ papers
-                                and detailed solutions.
+                                Famral Practice covers <strong>JEE Main, JEE Advanced, and BITSAT</strong> across
+                                Physics, Chemistry, and Mathematics — plus English Proficiency and Logical Reasoning for
+                                BITSAT — with PYQ papers and detailed solutions.
                             </div>
                         </div>
                     </div>
@@ -1370,22 +1424,57 @@
             </div>
         </section>
 
+        <!-- CONNECTED FAMRAL ECOSYSTEM -->
+        <section class="section bg-surface" id="ecosystem-links" aria-labelledby="eco-heading">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-eyebrow">Connected Student Journey</span>
+                        <h2 class="section-title" id="eco-heading">Continue From Practice to Admission</h2>
+                        <p class="section-subtitle">Pair your mock-test scores directly with revision PDFs, cutoff-backed predictors, and counselling choice lists.</p>
+                    </div>
+                </div>
+                <div class="cards-grid-4">
+                    <div class="feature-card">
+                        <h3>Famral Notes</h3>
+                        <p>Revise weak chapters identified in mock analytics using free JEE PDFs &amp; formula sheets.</p>
+                        <a href="/notes" class="feature-cta">Open Free Notes &rarr;</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Rank &amp; Percentile Tools</h3>
+                        <p>Convert your latest mock score into expected NTA percentile and All India Rank.</p>
+                        <a href="/rank-predictor" class="feature-cta">Estimate Rank &rarr;</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>College Predictors</h3>
+                        <p>Check realistic IIT, NIT, IIIT, BITS &amp; state-college cutoffs across 50+ predictors.</p>
+                        <a href="/college-predictor" class="feature-cta">Predict Colleges &rarr;</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Famral Navigator</h3>
+                        <p>Build Dream, Target &amp; Safe JoSAA / CSAB preference lists using 2022&ndash;2026 trends.</p>
+                        <a href="/navigator/josaa-choice-builder" class="feature-cta">Build Choice List &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- 6. FINAL CTA -->
-        <section class="section bg-surface">
+        <section class="section">
             <div class="container">
                 <div class="cta-banner">
                     <div>
-                        <h2>Start Your JEE Preparation</h2>
-                        <p>Practice. Prepare. Perform. Attempt JEE Main and JEE Advanced mock tests, solve PYQ papers,
-                            and track your performance on Famral Practice.</p>
+                        <h2>Start Your JEE &amp; BITSAT Preparation</h2>
+                        <p>Practice. Prepare. Perform. Attempt JEE Main, JEE Advanced, and BITSAT mock tests, solve PYQ
+                            papers, and track performance on Famral Practice (free &amp; optional premium tracks).</p>
                     </div>
                     <div class="cta-actions">
                         <a href="https://practice.famral.com/" target="_blank" rel="noopener noreferrer"
                             class="btn btn-white">
                             Start Practicing &rarr;
                         </a>
-                        <a href="/exam/jee-main/rank-predictor" class="btn btn-outline-white">
-                            JEE Rank Predictor
+                        <a href="/college-predictor" class="btn btn-outline-white">
+                            College Predictors
                         </a>
                     </div>
                 </div>

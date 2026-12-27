@@ -67,9 +67,9 @@
 
         .nav-links-wrapper {
             display: flex;
-            gap: 0.35rem;
+            gap: 0.25rem;
             align-items: center;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
         }
 
         .nav-item.dropdown {
@@ -81,14 +81,14 @@
             border: none;
             cursor: pointer;
             font-family: inherit;
-            font-size: 0.92rem;
+            font-size: 0.89rem;
             color: var(--text-dark);
             display: inline-flex;
             align-items: center;
-            gap: 0.35rem;
-            padding: 0.5rem 0.8rem;
+            gap: 0.3rem;
+            padding: 0.48rem 0.68rem;
             font-weight: 500;
-            border-radius: 4px;
+            border-radius: 6px;
             transition: background-color 0.15s ease, color 0.15s ease;
             height: 38px;
             white-space: nowrap;
@@ -123,8 +123,8 @@
             display: block;
         }
 
-        @media (min-width: 821px) {
-            .nav-item.dropdown:last-child .dropdown-menu {
+        @media (min-width: 961px) {
+            .nav-item.dropdown:nth-last-child(-n+2) .dropdown-menu {
                 left: auto;
                 right: 0;
             }
@@ -332,21 +332,21 @@
             }
         }
 
-        @media (min-width: 821px) and (max-width: 1024px) {
+        @media (min-width: 961px) and (max-width: 1140px) {
             .nav-container {
                 padding: 0 1rem;
             }
             .nav-link {
-                padding: 0.45rem 0.55rem;
-                font-size: 0.88rem;
-                gap: 0.25rem;
+                padding: 0.42rem 0.5rem;
+                font-size: 0.84rem;
+                gap: 0.22rem;
             }
             .nav-links-wrapper {
-                gap: 0.2rem;
+                gap: 0.12rem;
             }
         }
 
-        @media (max-width: 820px) {
+        @media (max-width: 960px) {
             .navbar {
                 padding: 0.5rem 0;
             }
@@ -524,6 +524,47 @@
             <div class="nav-links-wrapper" id="navLinks">
                 <a href="/" class="nav-link">Home</a>
 
+                <!-- Practice Dropdown -->
+                <div class="nav-item dropdown">
+                    <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+                        Practice
+                        <svg class="famral-icon" style="width: 12px; height: 12px;" viewBox="0 0 24 24" stroke-width="2.5">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="/exam/jee-main/test-series">JEE Main Test Series</a>
+                        <a href="/exam/jee-main/mock-test">JEE Main Mock Test</a>
+                        <a href="/exam/jee-advanced/test-series">JEE Advanced Test Series</a>
+                        <a href="/exam/jee-advanced/mock-test">JEE Advanced Mock Test</a>
+                        <a href="/exam/bitsat/test-series">BITSAT Test Series</a>
+                        <a href="/exam/bitsat/mock-test">BITSAT Mock Test</a>
+                        <a href="/practice/mock-tests">All Mock Tests</a>
+                        <a href="/practice" style="font-weight: 600; color: var(--primary-color, #0067b8); background: var(--surface-color, #f8fafc);">Practice Overview &rarr;</a>
+                    </div>
+                </div>
+
+                <a href="/notes" class="nav-link">Notes</a>
+
+                <!-- Predictors Dropdown -->
+                <div class="nav-item dropdown">
+                    <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+                        Predictors
+                        <svg class="famral-icon" style="width: 12px; height: 12px;" viewBox="0 0 24 24" stroke-width="2.5">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="/college-predictor">College Predictors (50+)</a>
+                        <a href="/rank-predictor">Rank Predictors</a>
+                        <a href="/percentile-predictor">Percentile Predictors</a>
+                        <a href="/exam/jee-main/college-predictor">JEE Main College Predictor</a>
+                        <a href="/exam/jee-advanced/college-predictor">JEE Advanced College Predictor</a>
+                        <a href="/exam/bitsat/college-predictor">BITSAT College Predictor</a>
+                        <a href="/exam/cuet/college-predictor">CUET College Predictor</a>
+                    </div>
+                </div>
+
                 <!-- Navigator Dropdown -->
                 <div class="nav-item dropdown">
                     <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
@@ -540,22 +581,6 @@
                     </div>
                 </div>
 
-                <!-- Practice Dropdown -->
-                <div class="nav-item dropdown">
-                    <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-                        Practice
-                        <svg class="famral-icon" style="width: 12px; height: 12px;" viewBox="0 0 24 24" stroke-width="2.5">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg>
-                    </button>
-                    <div class="dropdown-menu">
-                        <a href="/practice/mock-tests">Mock Tests</a>
-                        <a href="/practice/test-series">Test Series</a>
-                        <a href="/practice/jee-test-series">JEE Test Series 2027</a>
-                        <a href="/practice/bitsat-test-series">BITSAT Test Series 2027</a>
-                        <a href="/practice" style="font-weight: 600; color: var(--primary-color, #0067b8); background: var(--surface-color, #f8fafc);">Practice Overview &rarr;</a>
-                    </div>
-                </div>
                 <!-- Counselling Dropdown -->
                 <div class="nav-item dropdown">
                     <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
@@ -575,6 +600,7 @@
                         <a href="/counselling" style="font-weight: 600; color: var(--primary-color, #0067b8); background: var(--surface-color, #f8fafc);">View All Counselling Guides &rarr;</a>
                     </div>
                 </div>
+
                 <!-- Exams Dropdown -->
                 <div class="nav-item dropdown">
                     <button type="button" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
@@ -584,6 +610,7 @@
                         </svg>
                     </button>
                     <div class="dropdown-menu">
+                        <a href="/exams#active-registrations" style="font-weight: 600; color: #059669; background: #ecfdf5;">Active 2027 Registrations</a>
                         <a href="/exam/jee-main">JEE Main</a>
                         <a href="/exam/jee-advanced">JEE Advanced</a>
                         <a href="/exam/bitsat">BITSAT</a>
@@ -609,13 +636,14 @@
                 <div>
                     <h4>Platforms</h4>
                     <ul>
-                        <li><a href="/navigator">Famral Navigator</a></li>
                         <li><a href="/practice">Famral Practice</a></li>
                         <li><a href="/notes">Famral Notes</a></li>
-                        <li><a href="https://cutoff.famral.com/">JoSAA Cutoff Data</a></li>
+                        <li><a href="/navigator">Famral Navigator</a></li>
+                        <li><a href="/exam/jee-main/test-series">JEE Main Test Series</a></li>
+                        <li><a href="/exam/jee-advanced/test-series">JEE Advanced Test Series</a></li>
+                        <li><a href="/exam/bitsat/test-series">BITSAT Test Series</a></li>
                         <li><a href="/exams">All Entrance Exams</a></li>
-                        <li><a href="/counselling">Counselling Hub</a></li>
-                        <li><a href="/college-predictor" style="font-weight: 600; color: var(--primary-color, #0067b8);">All Predictors &rarr;</a></li>
+                        <li><a href="/counselling" style="font-weight: 600; color: var(--primary-color, #0067b8);">Counselling Hub &rarr;</a></li>
                     </ul>
                 </div>
 
@@ -848,7 +876,7 @@
 
         // Reset mobile menu if resized to desktop viewport
         window.addEventListener('resize', () => {
-            if (window.innerWidth > 820 && navLinks && navLinks.classList.contains('active')) {
+            if (window.innerWidth > 960 && navLinks && navLinks.classList.contains('active')) {
                 setMobileNavOpen(false);
             }
         });
