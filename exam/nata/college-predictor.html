@@ -1295,6 +1295,23 @@
             JavaScript is required to use the NATA College Predictor. Please enable JavaScript in your browser settings.
         </div>
     </noscript>
+<style id="fmrl-cluster-css">
+.fmrl-cluster-nav{background:#f8fafc;border-top:1px solid #e5e7eb;padding:2.5rem 0;margin-top:2rem;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;box-sizing:border-box}
+.fmrl-cluster-nav *,.fmrl-cluster-nav *::before,.fmrl-cluster-nav *::after{box-sizing:border-box}
+.fmrl-cluster-inner{max-width:1200px;margin:0 auto;padding:0 1.25rem}
+.fmrl-cluster-eyebrow{display:block;font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#0067b8;margin-bottom:0.3rem}
+.fmrl-cluster-heading{font-size:clamp(1.2rem,2.4vw,1.5rem);font-weight:800;color:#0B1F3A;margin:0 0 0.35rem;line-height:1.25;border:none;padding:0;text-align:left}
+.fmrl-cluster-sub{font-size:0.9rem;color:#4b5563;margin:0 0 1.25rem;line-height:1.5}
+.fmrl-cluster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:0.85rem}
+.fmrl-cluster-card{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:0.95rem 1.05rem;text-decoration:none;color:#0B1F3A;min-width:0;transition:border-color 0.16s ease,box-shadow 0.16s ease,transform 0.16s ease}
+.fmrl-cluster-card:hover{border-color:#0067b8;box-shadow:0 8px 20px rgba(11,31,58,0.06);transform:translateY(-2px);color:#005296}
+.fmrl-cluster-text{min-width:0}
+.fmrl-cluster-card strong{display:block;font-size:0.92rem;font-weight:700;color:#0B1F3A;line-height:1.3;overflow-wrap:break-word;margin-bottom:0.16rem}
+.fmrl-cluster-card:hover strong{color:#005296}
+.fmrl-cluster-card span{display:block;font-size:0.78rem;color:#6b7280;line-height:1.38;overflow-wrap:break-word}
+.fmrl-cluster-arrow{flex-shrink:0;width:16px;height:16px;color:#0067b8}
+@media(max-width:480px){.fmrl-cluster-nav{padding:2rem 0}.fmrl-cluster-inner{padding:0 1rem}.fmrl-cluster-grid{grid-template-columns:minmax(0,1fr);gap:0.7rem}.fmrl-cluster-card{padding:0.85rem 0.95rem}}
+</style>
 </head>
 
 <body>
@@ -1920,7 +1937,44 @@
                 </div>
             </div>
         </section>
-    </main>
+    <section class="fmrl-cluster-nav" aria-label="Explore More NATA Pages">
+  <div class="fmrl-cluster-inner">
+    <span class="fmrl-cluster-eyebrow">NATA Hub</span>
+    <h2 class="fmrl-cluster-heading">Explore More NATA Pages</h2>
+    <p class="fmrl-cluster-sub">Jump directly between the NATA exam guide, registration steps, and prediction tools.</p>
+    <div class="fmrl-cluster-grid">
+      <a href="/exam/nata" class="fmrl-cluster-card">
+        <div class="fmrl-cluster-text">
+          <strong>NATA Full Exam Guide</strong>
+          <span>Dates, pattern, syllabus &amp; cutoffs</span>
+        </div>
+        <svg class="fmrl-cluster-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </a>
+      <a href="/exam/nata/registration" class="fmrl-cluster-card">
+        <div class="fmrl-cluster-text">
+          <strong>NATA Registration Guide</strong>
+          <span>Form dates, fees, docs &amp; steps</span>
+        </div>
+        <svg class="fmrl-cluster-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </a>
+      <a href="/exam/nata/rank-predictor" class="fmrl-cluster-card">
+        <div class="fmrl-cluster-text">
+          <strong>NATA Rank Predictor</strong>
+          <span>Convert score into expected rank</span>
+        </div>
+        <svg class="fmrl-cluster-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </a>
+      <a href="/college-predictor" class="fmrl-cluster-card">
+        <div class="fmrl-cluster-text">
+          <strong>All College Predictors</strong>
+          <span>Compare 50+ cutoff-backed predictors</span>
+        </div>
+        <svg class="fmrl-cluster-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
 
     <div id="floating-basket-badge" class="floating-basket-badge"
         onclick="document.getElementById('choice-basket-section').scrollIntoView({behavior: 'smooth'})">

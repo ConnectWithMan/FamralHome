@@ -1330,6 +1330,23 @@
             settings.
         </div>
     </noscript>
+<style id="fmrl-cluster-css">
+.fmrl-cluster-nav{background:#f8fafc;border-top:1px solid #e5e7eb;padding:2.5rem 0;margin-top:2rem;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;box-sizing:border-box}
+.fmrl-cluster-nav *,.fmrl-cluster-nav *::before,.fmrl-cluster-nav *::after{box-sizing:border-box}
+.fmrl-cluster-inner{max-width:1200px;margin:0 auto;padding:0 1.25rem}
+.fmrl-cluster-eyebrow{display:block;font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#0067b8;margin-bottom:0.3rem}
+.fmrl-cluster-heading{font-size:clamp(1.2rem,2.4vw,1.5rem);font-weight:800;color:#0B1F3A;margin:0 0 0.35rem;line-height:1.25;border:none;padding:0;text-align:left}
+.fmrl-cluster-sub{font-size:0.9rem;color:#4b5563;margin:0 0 1.25rem;line-height:1.5}
+.fmrl-cluster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:0.85rem}
+.fmrl-cluster-card{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:0.95rem 1.05rem;text-decoration:none;color:#0B1F3A;min-width:0;transition:border-color 0.16s ease,box-shadow 0.16s ease,transform 0.16s ease}
+.fmrl-cluster-card:hover{border-color:#0067b8;box-shadow:0 8px 20px rgba(11,31,58,0.06);transform:translateY(-2px);color:#005296}
+.fmrl-cluster-text{min-width:0}
+.fmrl-cluster-card strong{display:block;font-size:0.92rem;font-weight:700;color:#0B1F3A;line-height:1.3;overflow-wrap:break-word;margin-bottom:0.16rem}
+.fmrl-cluster-card:hover strong{color:#005296}
+.fmrl-cluster-card span{display:block;font-size:0.78rem;color:#6b7280;line-height:1.38;overflow-wrap:break-word}
+.fmrl-cluster-arrow{flex-shrink:0;width:16px;height:16px;color:#0067b8}
+@media(max-width:480px){.fmrl-cluster-nav{padding:2rem 0}.fmrl-cluster-inner{padding:0 1rem}.fmrl-cluster-grid{grid-template-columns:minmax(0,1fr);gap:0.7rem}.fmrl-cluster-card{padding:0.85rem 0.95rem}}
+</style>
 </head>
 
 <body>
@@ -1806,371 +1823,46 @@
 
 
             <!-- Complete Institutes List Section -->
-            <section class="section" id="iits-list"
-                style="border-top: 1px solid var(--border-color); background: #ffffff;">
+            <section class="section" id="csab-vs-josaa" style="border-top: 1px solid var(--border-color);">
                 <div class="container">
-                    <h2 style="margin-bottom: 0.5rem;">Complete List of NITs, IIITs &amp; GFTIs &amp; Campus Insights
-                    </h2>
-                    <p
-                        style="color: var(--text-light); margin-bottom: 2rem; font-size: 0.95rem; line-height: 1.6; max-width: 800px;">
-                        The NIT+ system comprises premier centrally funded technical institutes offering world-class
-                        engineering education and outstanding industry placements. Here is the breakdown by institute
-                        category to help you make informed choices.
+                    <h2>CSAB Special Rounds vs. JoSAA Regular Rounds</h2>
+                    <p style="color: var(--text-light); max-width: 820px; margin-bottom: 1.5rem;">
+                        CSAB Special Rounds operate strictly on leftover vacant seats at NITs, IIITs, IIEST Shibpur, and GFTIs after JoSAA finishes. Understanding these rule differences prevents accidental seat loss.
                     </p>
-                    <div style="margin-bottom: 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                        <button onclick="filterInstituteTable('ALL', this)" class="btn btn-primary inst-tab-btn"
-                            style="padding: 0.5rem 1rem; font-size: 0.85rem; border: 1px solid var(--primary-color);">All
-                            Institutes (95)</button>
-                        <button onclick="filterInstituteTable('NIT', this)" class="btn btn-secondary inst-tab-btn"
-                            style="padding: 0.5rem 1rem; font-size: 0.85rem;">NITs (31)</button>
-                        <button onclick="filterInstituteTable('IIIT', this)" class="btn btn-secondary inst-tab-btn"
-                            style="padding: 0.5rem 1rem; font-size: 0.85rem;">IIITs (26)</button>
-                        <button onclick="filterInstituteTable('GFTI', this)" class="btn btn-secondary inst-tab-btn"
-                            style="padding: 0.5rem 1rem; font-size: 0.85rem;">GFTIs (38)</button>
-                    </div>
-
-                    <div
-                        style="font-size: 0.8rem; color: var(--text-light); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem;">
-                        <i class="fas fa-arrows-left-right" style="color: var(--primary-color);"></i>
-                        <span><strong>Tip:</strong> Swipe horizontally on small screens to view full campus &amp;
-                            placement columns.</span>
-                    </div>
-
-                    <div class="table-responsive" style="max-height: 600px; overflow-y: auto;">
-                        <table class="results-table" id="institutes-directory-table"
-                            style="min-width: 680px; width: 100%;">
-                            <thead style="position: sticky; top: 0; background: var(--surface-color); z-index: 10;">
-                                <tr>
-                                    <th style="width: 32%;">Institute Name &amp; Type</th>
-                                    <th style="width: 18%;">Location &amp; State</th>
-                                    <th style="width: 16%;">Est. Year &amp; Campus Area</th>
-                                    <th style="width: 34%;">Top Programs &amp; Placement Insights</th>
+                    <div style="overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--border-color); border-radius:12px; background:#fff;">
+                        <table style="width:100%; border-collapse:collapse; min-width:620px; font-size:0.9rem;">
+                            <thead>
+                                <tr style="background:#f1f5f9; color:#0B1F3A;">
+                                    <th style="padding:0.85rem 1rem; text-align:left; border-bottom:1px solid var(--border-color);">Rule / Feature</th>
+                                    <th style="padding:0.85rem 1rem; text-align:left; border-bottom:1px solid var(--border-color);">JoSAA (Rounds 1&ndash;5)</th>
+                                    <th style="padding:0.85rem 1rem; text-align:left; border-bottom:1px solid var(--border-color);">CSAB Special Rounds (1 &amp; 2)</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <!-- NITs -->
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>NIT Trichy (NITT)</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Top Tier</span></td>
-                                    <td>Tiruchirappalli, Tamil Nadu</td>
-                                    <td>1964 | 800 Acres</td>
-                                    <td>CSE, ECE, EEE, Mechanical | Avg: 16.5 LPA, Max: 52.8 LPA</td>
+                                <tr>
+                                    <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);"><strong>Participating Institutes</strong></td>
+                                    <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">IITs + NITs + IIITs + GFTIs</td>
+                                    <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">NITs + IIITs + GFTIs only (NO IITs)</td>
                                 </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>NIT Surathkal (NITK)</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Top Tier</span></td>
-                                    <td>Mangaluru, Karnataka</td>
-                                    <td>1960 | 295 Acres</td>
-                                    <td>CSE, IT, AI, ECE | Avg: 18.2 LPA, Max: 54.75 LPA</td>
+                                <tr>
+                                    <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);"><strong>Rank Type Used</strong></td>
+                                    <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">Category Rank (for reserved seats)</td>
+                                    <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">JEE Main CRL Rank (even for OBC/EWS/SC/ST)</td>
                                 </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>NIT Warangal (NITW)</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Top Tier</span></td>
-                                    <td>Warangal, Telangana</td>
-                                    <td>1959 | 248 Acres</td>
-                                    <td>CSE, ECE, EEE | Avg: 17.2 LPA, Max: 88.0 LPA</td>
+                                <tr>
+                                    <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);"><strong>Choice List</strong></td>
+                                    <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">Initial JoSAA choices</td>
+                                    <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">Fresh mandatory CSAB choice list</td>
                                 </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>MNNIT Allahabad (Prayagraj)</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Top Tier</span></td>
-                                    <td>Prayagraj, Uttar Pradesh</td>
-                                    <td>1961 | 222 Acres</td>
-                                    <td>CSE, IT, ECE | Avg: 20.3 LPA, Max: 1.35 CPA</td>
+                                <tr>
+                                    <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);"><strong>Seat Vacancy Basis</strong></td>
+                                    <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">Full NIT+ system seat matrix</td>
+                                    <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">Unfilled / withdrawn vacant seats only</td>
                                 </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>VNIT Nagpur</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Top Tier</span></td>
-                                    <td>Nagpur, Maharashtra</td>
-                                    <td>1960 | 225 Acres</td>
-                                    <td>CSE, ECE, Mechanical | Avg: 14.5 LPA, Max: 48.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>NIT Calicut (NITC)</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Top Tier</span></td>
-                                    <td>Kozhikode, Kerala</td>
-                                    <td>1961 | 300 Acres</td>
-                                    <td>CSE, ECE, EEE | Avg: 14.2 LPA, Max: 47.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>MNIT Jaipur</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Top Tier</span></td>
-                                    <td>Jaipur, Rajasthan</td>
-                                    <td>1963 | 317 Acres</td>
-                                    <td>CSE, ECE, AI &amp; DS | Avg: 13.8 LPA, Max: 64.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>SVNIT Surat</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Mid Tier</span></td>
-                                    <td>Surat, Gujarat</td>
-                                    <td>1961 | 250 Acres</td>
-                                    <td>CSE, AI, ECE | Avg: 14.0 LPA, Max: 44.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>MANIT Bhopal</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Mid Tier</span></td>
-                                    <td>Bhopal, Madhya Pradesh</td>
-                                    <td>1960 | 650 Acres</td>
-                                    <td>CSE, ECE, Data Science | Avg: 12.8 LPA, Max: 82.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>NIT Kurukshetra (NITK)</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Mid Tier</span></td>
-                                    <td>Kurukshetra, Haryana</td>
-                                    <td>1963 | 300 Acres</td>
-                                    <td>CSE, IT, ECE | Avg: 13.2 LPA, Max: 50.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>NIT Durgapur (NITD)</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Mid Tier</span></td>
-                                    <td>Durgapur, West Bengal</td>
-                                    <td>1960 | 187 Acres</td>
-                                    <td>CSE, ECE, Biotech | Avg: 12.5 LPA, Max: 45.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>NIT Rourkela (NITR)</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Top Tier</span></td>
-                                    <td>Rourkela, Odisha</td>
-                                    <td>1961 | 1200 Acres</td>
-                                    <td>CSE, ECE, Ceramic | Avg: 15.0 LPA, Max: 53.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>NIT Jamshedpur</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Mid Tier</span></td>
-                                    <td>Jamshedpur, Jharkhand</td>
-                                    <td>1960 | 341 Acres</td>
-                                    <td>CSE, ECE, Metallurgy | Avg: 14.7 LPA, Max: 83.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>NIT Silchar (NITS)</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Mid Tier</span></td>
-                                    <td>Silchar, Assam</td>
-                                    <td>1967 | 625 Acres</td>
-                                    <td>CSE, ECE, Civil | Avg: 13.5 LPA, Max: 44.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>NIT Hamirpur (NITH)</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Mid Tier</span></td>
-                                    <td>Hamirpur, Himachal Pradesh</td>
-                                    <td>1986 | 320 Acres</td>
-                                    <td>CSE, Dual Degree CSE, ECE | Avg: 11.5 LPA, Max: 52.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>NIT Jalandhar (Dr. B R Ambedkar)</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Mid Tier</span></td>
-                                    <td>Jalandhar, Punjab</td>
-                                    <td>1987 | 154 Acres</td>
-                                    <td>CSE, ECE, Textile | Avg: 12.0 LPA, Max: 51.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>NIT Raipur (NITRR)</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Mid Tier</span></td>
-                                    <td>Raipur, Chhattisgarh</td>
-                                    <td>1956 | 100 Acres</td>
-                                    <td>CSE, IT, Mining | Avg: 11.2 LPA, Max: 48.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>NIT Patna (NITP)</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Mid Tier</span></td>
-                                    <td>Patna, Bihar</td>
-                                    <td>1886 | 125 Acres (New Bihta)</td>
-                                    <td>CSE, ECE, Architecture | Avg: 12.2 LPA, Max: 52.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>NIT Goa</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Specialized</span></td>
-                                    <td>Ponda, Goa</td>
-                                    <td>2010 | 113 Acres</td>
-                                    <td>CSE, ECE, EEE | Avg: 11.8 LPA, Max: 44.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>NIT Delhi</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Specialized</span></td>
-                                    <td>Narela, New Delhi</td>
-                                    <td>2010 | 51 Acres</td>
-                                    <td>CSE, ECE, AI | Avg: 14.8 LPA, Max: 55.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-NIT">
-                                    <td><strong>Other North-Eastern &amp; New NITs (11 Institutes)</strong><br><span
-                                            style="font-size:0.75rem; background:#e3f2fd; color:#0d47a1; padding:2px 6px; border-radius:2px;">NIT
-                                            - Regional / New</span></td>
-                                    <td>Meghalaya, Mizoram, Nagaland, Sikkim, Manipur, Arunachal, Agartala, Srinagar,
-                                        Uttarakhand, Puducherry, AP</td>
-                                    <td>2010+ | 100-300 Acres</td>
-                                    <td>Core CSE, ECE | Relaxed cutoffs, growing central infrastructure &amp; mentorship
-                                    </td>
-                                </tr>
-
-                                <!-- IIITs -->
-                                <tr class="inst-row inst-IIIT">
-                                    <td><strong>IIIT Allahabad (IIITA)</strong><br><span
-                                            style="font-size:0.75rem; background:#fff3e0; color:#e65100; padding:2px 6px; border-radius:2px;">IIIT
-                                            - Centrally Funded</span></td>
-                                    <td>Prayagraj, Uttar Pradesh</td>
-                                    <td>1999 | 100 Acres</td>
-                                    <td>IT, IT-Business Informatics, ECE | Avg: 24.5 LPA, Max: 1.21 CPA</td>
-                                </tr>
-                                <tr class="inst-row inst-IIIT">
-                                    <td><strong>ABV-IIITM Gwalior</strong><br><span
-                                            style="font-size:0.75rem; background:#fff3e0; color:#e65100; padding:2px 6px; border-radius:2px;">IIIT
-                                            - Centrally Funded</span></td>
-                                    <td>Gwalior, Madhya Pradesh</td>
-                                    <td>1997 | 160 Acres</td>
-                                    <td>Integrated B.Tech + M.Tech/MBA CSE | Avg: 18.0 LPA, Max: 65.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-IIIT">
-                                    <td><strong>PDPM IIITDM Jabalpur</strong><br><span
-                                            style="font-size:0.75rem; background:#fff3e0; color:#e65100; padding:2px 6px; border-radius:2px;">IIIT
-                                            - Centrally Funded</span></td>
-                                    <td>Jabalpur, Madhya Pradesh</td>
-                                    <td>2005 | 260 Acres</td>
-                                    <td>CSE, ECE, Smart Manufacturing | Avg: 14.5 LPA, Max: 52.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-IIIT">
-                                    <td><strong>IIITDM Kancheepuram (Chennai)</strong><br><span
-                                            style="font-size:0.75rem; background:#fff3e0; color:#e65100; padding:2px 6px; border-radius:2px;">IIIT
-                                            - Centrally Funded</span></td>
-                                    <td>Chennai, Tamil Nadu</td>
-                                    <td>2007 | 51 Acres</td>
-                                    <td>CSE, AI, Mechanical Design | Avg: 13.0 LPA, Max: 42.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-IIIT">
-                                    <td><strong>IIITDM Kurnool</strong><br><span
-                                            style="font-size:0.75rem; background:#fff3e0; color:#e65100; padding:2px 6px; border-radius:2px;">IIIT
-                                            - Centrally Funded</span></td>
-                                    <td>Kurnool, Andhra Pradesh</td>
-                                    <td>2015 | 151 Acres</td>
-                                    <td>CSE, AI &amp; DS, ECE | Avg: 11.5 LPA, Max: 32.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-IIIT">
-                                    <td><strong>IIIT Lucknow (IIITL)</strong><br><span
-                                            style="font-size:0.75rem; background:#fff3e0; color:#e65100; padding:2px 6px; border-radius:2px;">IIIT
-                                            - PPP Model</span></td>
-                                    <td>Lucknow, Uttar Pradesh</td>
-                                    <td>2015 | 50 Acres</td>
-                                    <td>CSE, CS &amp; AI, CS &amp; Business | Avg: 26.5 LPA, Max: 58.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-IIIT">
-                                    <td><strong>IIIT Pune</strong><br><span
-                                            style="font-size:0.75rem; background:#fff3e0; color:#e65100; padding:2px 6px; border-radius:2px;">IIIT
-                                            - PPP Model</span></td>
-                                    <td>Pune, Maharashtra</td>
-                                    <td>2016 | 100 Acres (New Campus)</td>
-                                    <td>CSE, ECE | Avg: 16.8 LPA, Max: 53.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-IIIT">
-                                    <td><strong>IIIT Sri City (Chittoor)</strong><br><span
-                                            style="font-size:0.75rem; background:#fff3e0; color:#e65100; padding:2px 6px; border-radius:2px;">IIIT
-                                            - PPP Model</span></td>
-                                    <td>Sri City, Andhra Pradesh</td>
-                                    <td>2013 | 80 Acres</td>
-                                    <td>CSE, AI &amp; ML, ECE | Avg: 14.2 LPA, Max: 43.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-IIIT">
-                                    <td><strong>IIIT Guwahati</strong><br><span
-                                            style="font-size:0.75rem; background:#fff3e0; color:#e65100; padding:2px 6px; border-radius:2px;">IIIT
-                                            - PPP Model</span></td>
-                                    <td>Guwahati, Assam</td>
-                                    <td>2013 | 70 Acres</td>
-                                    <td>CSE, ECE | Avg: 15.5 LPA, Max: 61.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-IIIT">
-                                    <td><strong>IIIT Vadodara (ICD &amp; Diu)</strong><br><span
-                                            style="font-size:0.75rem; background:#fff3e0; color:#e65100; padding:2px 6px; border-radius:2px;">IIIT
-                                            - PPP Model</span></td>
-                                    <td>Gandhinagar / Diu, Gujarat</td>
-                                    <td>2013 | 50 Acres</td>
-                                    <td>CSE, IT | Avg: 15.4 LPA, Max: 43.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-IIIT">
-                                    <td><strong>Other PPP Model IIITs (16 Institutes)</strong><br><span
-                                            style="font-size:0.75rem; background:#fff3e0; color:#e65100; padding:2px 6px; border-radius:2px;">IIIT
-                                            - PPP Model</span></td>
-                                    <td>Kota, Sonepat, Una, Kalyani, Kilakarai, Dharwad, Kottayam, Manipur, Ranchi,
-                                        Nagpur, Bhopal, Bhagalpur, Surat, Raichur, Agartala</td>
-                                    <td>2013-2018 | 50-100 Acres</td>
-                                    <td>Specialized CSE, AI, Data Science | High ROI &amp; fast-tracked tech career
-                                        placements</td>
-                                </tr>
-
-                                <!-- GFTIs -->
-                                <tr class="inst-row inst-GFTI">
-                                    <td><strong>BIT Mesra (Ranchi)</strong><br><span
-                                            style="font-size:0.75rem; background:#e8f5e9; color:#2e7d32; padding:2px 6px; border-radius:2px;">GFTI
-                                            - Premier Deemed Univ</span></td>
-                                    <td>Ranchi, Jharkhand</td>
-                                    <td>1955 | 780 Acres</td>
-                                    <td>CSE, AI, ECE, Mechanical | Avg: 13.5 LPA, Max: 51.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-GFTI">
-                                    <td><strong>PEC Chandigarh (Punjab Engineering College)</strong><br><span
-                                            style="font-size:0.75rem; background:#e8f5e9; color:#2e7d32; padding:2px 6px; border-radius:2px;">GFTI
-                                            - Premier Deemed Univ</span></td>
-                                    <td>Chandigarh, UT</td>
-                                    <td>1921 | 146 Acres</td>
-                                    <td>CSE, Aerospace, ECE | Avg: 15.2 LPA, Max: 64.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-GFTI">
-                                    <td><strong>IIEST Shibpur (Howrah)</strong><br><span
-                                            style="font-size:0.75rem; background:#e8f5e9; color:#2e7d32; padding:2px 6px; border-radius:2px;">GFTI
-                                            - Institute of National Importance</span></td>
-                                    <td>Howrah, West Bengal</td>
-                                    <td>1856 | 114 Acres</td>
-                                    <td>CSE, IT, Aerospace, Civil | Avg: 11.8 LPA, Max: 45.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-GFTI">
-                                    <td><strong>JNU New Delhi (School of Engineering)</strong><br><span
-                                            style="font-size:0.75rem; background:#e8f5e9; color:#2e7d32; padding:2px 6px; border-radius:2px;">GFTI
-                                            - Central University</span></td>
-                                    <td>New Delhi</td>
-                                    <td>2018 | 1019 Acres</td>
-                                    <td>Dual Degree CSE + MS/M.Tech | High academic prestige &amp; low tuition fees</td>
-                                </tr>
-                                <tr class="inst-row inst-GFTI">
-                                    <td><strong>University of Hyderabad (School of CS)</strong><br><span
-                                            style="font-size:0.75rem; background:#e8f5e9; color:#2e7d32; padding:2px 6px; border-radius:2px;">GFTI
-                                            - Central University</span></td>
-                                    <td>Hyderabad, Telangana</td>
-                                    <td>1974 | 2300 Acres</td>
-                                    <td>5-Year Integrated M.Tech CSE | Exceptional research facilities &amp; placements
-                                    </td>
-                                </tr>
-                                <tr class="inst-row inst-GFTI">
-                                    <td><strong>Sant Longowal Institute of Eng. &amp; Tech (SLIET)</strong><br><span
-                                            style="font-size:0.75rem; background:#e8f5e9; color:#2e7d32; padding:2px 6px; border-radius:2px;">GFTI
-                                            - Central Technical Univ</span></td>
-                                    <td>Longowal, Punjab</td>
-                                    <td>1989 | 451 Acres</td>
-                                    <td>CSE, ECE, Chemical, Food Tech | Avg: 6.5 LPA, Max: 21.0 LPA</td>
-                                </tr>
-                                <tr class="inst-row inst-GFTI">
-                                    <td><strong>Other Participating GFTIs (32 Institutes)</strong><br><span
-                                            style="font-size:0.75rem; background:#e8f5e9; color:#2e7d32; padding:2px 6px; border-radius:2px;">GFTI
-                                            - Central/State Univs</span></td>
-                                    <td>Assam Univ Silchar, GKV Haridwar, SMVDU Katra, NIFFT Ranchi, NIFTEM Kundli,
-                                        Central Univ Rajasthan/Jammu/Haryana, SPA Delhi/Bhopal/Vijayawada</td>
-                                    <td>Various | 100-500 Acres</td>
-                                    <td>Diverse specialized programs | Excellent opportunities during CSAB Special
-                                        Rounds</td>
+                                <tr>
+                                    <td style="padding:0.85rem 1rem;"><strong>Withdrawal After Final Round</strong></td>
+                                    <td style="padding:0.85rem 1rem;">Allowed before final NIT+ cut-off</td>
+                                    <td style="padding:0.85rem 1rem;">NO withdrawal after Special Round 2 allotment</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -2178,200 +1870,66 @@
                 </div>
             </section>
 
-
-            <!-- SEO Information Section -->
-            <section class="section bg-surface" id="admission-info">
+            <section class="section bg-surface" id="csab-willingness">
                 <div class="container">
-                    <h2>NIT, IIIT &amp; GFTI B.Tech Admissions, Expected Cutoffs &amp; JEE Main Rank Insights</h2>
-                    <p style="color: var(--text-light); max-width: 800px; margin-bottom: 2rem;">
-                        Securing admission into premier engineering colleges through JEE Main requires a clear
-                        understanding of JoSAA &amp; CSAB allocation rules, Home State vs Other State seat quotas, and
-                        previous closing rank trends.
+                    <h2>CSAB Special Round 1 Willingness &amp; Fee Rules</h2>
+                    <p style="color: var(--text-light); max-width: 820px; margin-bottom: 1.5rem;">
+                        Every decision in CSAB Special Round 1 directly impacts whether your fee is adjusted, refunded, or forfeited — review all five options carefully before clicking submit on csab.nic.in.
                     </p>
-                    <div class="content-grid">
-                        <div class="content-card">
-                            <h3
-                                style="display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                                <i class="fas fa-building-columns" style="color: var(--primary-color);"></i> Home State
-                                vs Other State Quota Rules
-                            </h3>
-                            <p style="margin-top: 1rem; font-size: 0.95rem; line-height: 1.7;">Unlike IITs which
-                                allocate 100% seats purely on All India ranks, NITs follow a unique dual-quota
-                                structure:</p>
-                            <ul class="checklist-list" style="margin-top: 1rem;">
-                                <li class="checklist-item">
-                                    <i class="fas fa-circle-chevron-right"
-                                        style="color: var(--primary-color); margin-top: 0.25rem;"></i>
-                                    <div><strong>50% Home State (HS) Quota:</strong> Half of the seats in every NIT are
-                                        reserved for candidates who passed their Class 12 (or equivalent qualifying
-                                        exam) from the state where the NIT is located. This often provides a significant
-                                        cutoff relaxation.</div>
-                                </li>
-                                <li class="checklist-item">
-                                    <i class="fas fa-circle-chevron-right"
-                                        style="color: var(--primary-color); margin-top: 0.25rem;"></i>
-                                    <div><strong>50% Other State (OS) Quota:</strong> The remaining 50% seats in every
-                                        NIT are open to students from all other states and union territories across
-                                        India based on All India competition.</div>
-                                </li>
-                                <li class="checklist-item">
-                                    <i class="fas fa-circle-chevron-right"
-                                        style="color: var(--primary-color); margin-top: 0.25rem;"></i>
-                                    <div><strong>IIITs &amp; GFTIs Seat Allocation:</strong> Most IIITs fill 100% of
-                                        their seats through All India (AI) quota without state distinction, ensuring
-                                        high peer group diversity. Certain GFTIs like PEC Chandigarh and BIT Mesra
-                                        maintain specific state/home quotas.</div>
-                                </li>
-                            </ul>
+                    <div class="services-list">
+                        <div class="service-box">
+                            <span class="service-icon" aria-hidden="true"><i class="fas fa-lock"></i></span>
+                            <h3>Freeze</h3>
+                            <p>Lock your newly allotted Special Round 1 seat permanently, pay the Institute Admission Fee (IAF-II), and skip Round 2 upgradation.</p>
                         </div>
-                        <div class="content-card">
-                            <h3
-                                style="display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                                <i class="fas fa-chart-line" style="color: var(--primary-color);"></i> CSAB Special
-                                Round Allotment Rules
-                            </h3>
-                            <p style="margin-top: 1rem; font-size: 0.95rem; line-height: 1.7;">CSAB seat allocation
-                                operates under rules distinct from regular JoSAA rounds:</p>
-                            <ul class="checklist-list" style="margin-top: 1rem;">
-                                <li class="checklist-item">
-                                    <i class="fas fa-circle-chevron-right"
-                                        style="color: var(--primary-color); margin-top: 0.25rem;"></i>
-                                    <div><strong>CRL Rank Allocation:</strong> In CSAB Special Rounds, seat allotment
-                                        for all reservation categories (OBC-NCL, SC, ST, EWS) is done purely on the
-                                        Common Rank List (CRL) rank, rather than category-specific ranks.</div>
-                                </li>
-                                <li class="checklist-item">
-                                    <i class="fas fa-circle-chevron-right"
-                                        style="color: var(--primary-color); margin-top: 0.25rem;"></i>
-                                    <div><strong>JoSAA Seat Upgradation:</strong> Candidates who have already secured
-                                        and paid the fee for a JoSAA seat can participate. If allocated a new seat in
-                                        CSAB, their old JoSAA seat is automatically released.</div>
-                                </li>
-                                <li class="checklist-item">
-                                    <i class="fas fa-circle-chevron-right"
-                                        style="color: var(--primary-color); margin-top: 0.25rem;"></i>
-                                    <div><strong>Mandatory Fresh Choice Filling:</strong> Your previous JoSAA choices
-                                        are discarded. You must submit a brand new preference list specifically on the
-                                        CSAB portal for the Special Rounds.</div>
-                                </li>
-                            </ul>
+                        <div class="service-box">
+                            <span class="service-icon" aria-hidden="true"><i class="fas fa-arrow-up"></i></span>
+                            <h3>Float</h3>
+                            <p>Hold the allotted Round 1 seat safely while remaining eligible for strictly higher preferences across any NIT, IIIT, or GFTI in Round 2.</p>
+                        </div>
+                        <div class="service-box">
+                            <span class="service-icon" aria-hidden="true"><i class="fas fa-sliders"></i></span>
+                            <h3>Slide</h3>
+                            <p>Keep the allotted institute fixed while checking strictly higher preferred branches inside the exact same NIT, IIIT, or GFTI in Round 2.</p>
+                        </div>
+                        <div class="service-box">
+                            <span class="service-icon" aria-hidden="true"><i class="fas fa-rotate"></i></span>
+                            <h3>Surrender &amp; Participate in Round 2</h3>
+                            <p>Release your Round 1 seat back into the vacant pool (cannot be reclaimed!) while staying active for Round 2 allotment.</p>
+                        </div>
+                        <div class="service-box">
+                            <span class="service-icon" aria-hidden="true"><i class="fas fa-right-from-bracket"></i></span>
+                            <h3>Surrender &amp; Withdraw</h3>
+                            <p>Give up your Round 1 seat and exit CSAB completely. Check the official brochure deduction rules and refund timelines before confirming.</p>
+                        </div>
+                        <div class="service-box">
+                            <span class="service-icon" aria-hidden="true"><i class="fas fa-shield-halved"></i></span>
+                            <h3>JoSAA Seat Protection Rule</h3>
+                            <p>If you already hold a JoSAA NIT+ seat and get NO new seat in CSAB, your JoSAA seat stays safe; if allotted ANY CSAB choice, your old JoSAA seat cancels automatically.</p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Expected JEE Main Marks vs Percentile vs Rank Section -->
-            <section class="section" id="marks-vs-rank"
-                style="border-top: 1px solid var(--border-color); background: #ffffff;">
+            <section class="section" id="csab-checklist">
                 <div class="container">
-                    <div style="max-width: 900px; margin: 0 auto;">
-                        <h2 style="margin-bottom: 0.5rem;">Expected JEE Main 2027 Marks &amp; Percentile vs Rank
-                            Analysis</h2>
-                        <p style="color: var(--text-light); margin-bottom: 2rem; font-size: 0.95rem; line-height: 1.6;">
-                            Based on historical NTA normalization trends across multi-shift sessions, here is an
-                            indicative estimate of how your JEE Main score (out of 300) maps to expected percentiles and
-                            CRL rank ranges.
-                        </p>
-                        <div
-                            style="overflow-x: auto; border: 1px solid var(--border-color); border-radius: 8px; background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.02); margin-bottom: 1rem;">
-                            <table
-                                style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
-                                <thead>
-                                    <tr
-                                        style="background: var(--surface-color); border-bottom: 2px solid var(--border-color);">
-                                        <th style="padding: 1rem 1.5rem; font-weight: 600; color: var(--text-dark);">
-                                            JEE Main Marks Range (Out of 300)</th>
-                                        <th style="padding: 1rem 1.5rem; font-weight: 600; color: var(--text-dark);">
-                                            Expected Percentile Range</th>
-                                        <th style="padding: 1rem 1.5rem; font-weight: 600; color: var(--text-dark);">
-                                            Expected CRL Rank Range</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr style="border-bottom: 1px solid var(--border-color);">
-                                        <td
-                                            style="padding: 1rem 1.5rem; font-weight: 500; color: var(--primary-color);">
-                                            250 - 300</td>
-                                        <td style="padding: 1rem 1.5rem;">99.85 - 100 Percentile</td>
-                                        <td style="padding: 1rem 1.5rem;"><span
-                                                style="background: #e1f5fe; color: #0288d1; padding: 0.25rem 0.6rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600;">Rank
-                                                1 - 2,500</span></td>
-                                    </tr>
-                                    <tr style="border-bottom: 1px solid var(--border-color);">
-                                        <td
-                                            style="padding: 1rem 1.5rem; font-weight: 500; color: var(--primary-color);">
-                                            220 - 249</td>
-                                        <td style="padding: 1rem 1.5rem;">99.50 - 99.84 Percentile</td>
-                                        <td style="padding: 1rem 1.5rem;"><span
-                                                style="background: #e8f5e9; color: #2e7d32; padding: 0.25rem 0.6rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600;">Rank
-                                                2,500 - 8,000</span></td>
-                                    </tr>
-                                    <tr style="border-bottom: 1px solid var(--border-color);">
-                                        <td
-                                            style="padding: 1rem 1.5rem; font-weight: 500; color: var(--primary-color);">
-                                            190 - 219</td>
-                                        <td style="padding: 1rem 1.5rem;">99.00 - 99.49 Percentile</td>
-                                        <td style="padding: 1rem 1.5rem;"><span
-                                                style="background: #e8f5e9; color: #2e7d32; padding: 0.25rem 0.6rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600;">Rank
-                                                8,000 - 16,000</span></td>
-                                    </tr>
-                                    <tr style="border-bottom: 1px solid var(--border-color);">
-                                        <td
-                                            style="padding: 1rem 1.5rem; font-weight: 500; color: var(--primary-color);">
-                                            165 - 189</td>
-                                        <td style="padding: 1rem 1.5rem;">98.00 - 98.99 Percentile</td>
-                                        <td style="padding: 1rem 1.5rem;"><span
-                                                style="background: #fff8e1; color: #f57f17; padding: 0.25rem 0.6rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600;">Rank
-                                                16,000 - 32,000</span></td>
-                                    </tr>
-                                    <tr style="border-bottom: 1px solid var(--border-color);">
-                                        <td
-                                            style="padding: 1rem 1.5rem; font-weight: 500; color: var(--primary-color);">
-                                            140 - 164</td>
-                                        <td style="padding: 1rem 1.5rem;">96.50 - 97.99 Percentile</td>
-                                        <td style="padding: 1rem 1.5rem;"><span
-                                                style="background: #fff8e1; color: #f57f17; padding: 0.25rem 0.6rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600;">Rank
-                                                32,000 - 55,000</span></td>
-                                    </tr>
-                                    <tr style="border-bottom: 1px solid var(--border-color);">
-                                        <td
-                                            style="padding: 1rem 1.5rem; font-weight: 500; color: var(--primary-color);">
-                                            115 - 139</td>
-                                        <td style="padding: 1rem 1.5rem;">94.00 - 96.49 Percentile</td>
-                                        <td style="padding: 1rem 1.5rem;"><span
-                                                style="background: #ffebee; color: #c62828; padding: 0.25rem 0.6rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600;">Rank
-                                                55,000 - 95,000</span></td>
-                                    </tr>
-                                    <tr style="border-bottom: 1px solid var(--border-color);">
-                                        <td
-                                            style="padding: 1rem 1.5rem; font-weight: 500; color: var(--primary-color);">
-                                            90 - 114</td>
-                                        <td style="padding: 1rem 1.5rem;">90.00 - 93.99 Percentile</td>
-                                        <td style="padding: 1rem 1.5rem;"><span
-                                                style="background: #ffebee; color: #c62828; padding: 0.25rem 0.6rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600;">Rank
-                                                95,000 - 1,60,000</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td
-                                            style="padding: 1rem 1.5rem; font-weight: 500; color: var(--primary-color);">
-                                            Below 90</td>
-                                        <td style="padding: 1rem 1.5rem;">Below 90 Percentile</td>
-                                        <td style="padding: 1rem 1.5rem;"><span
-                                                style="background: #ffebee; color: #c62828; padding: 0.25rem 0.6rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600;">Rank
-                                                1,60,000+</span></td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                    <h2>Who Should Fill CSAB Choices (and How to Order Them)</h2>
+                    <div class="services-list">
+                        <div class="service-box">
+                            <h3>Only Add Strictly Better Choices</h3>
+                            <p>If holding a JoSAA seat, NEVER include colleges or branches worse than or equal to your current seat inside your CSAB list &mdash; receiving even your last CSAB option permanently cancels your JoSAA seat.</p>
+                        </div>
+                        <div class="service-box">
+                            <h3>Check Actual Vacant Seat Matrix First</h3>
+                            <p>CSAB releases the live institute-and-branch vacant seat matrix right before choice filling opens. Prioritize branches showing real category-pool vacancies rather than blind guesswork.</p>
+                        </div>
+                        <div class="service-box">
+                            <h3>Track Reporting &amp; Physical Verification</h3>
+                            <p>Round 2 allotment is final with no withdrawal refund. Keep Class 10/12 marksheets, CRL scorecard, medical form, and category certificates ready for immediate physical institute reporting.</p>
                         </div>
                     </div>
                 </div>
             </section>
-
-
-
-
-
-            <!-- FAQ Section -->
             <section class="section bg-surface" id="faqs">
                 <div class="container">
                     <h2>Frequently Asked Questions</h2>
@@ -2462,7 +2020,44 @@
                     </div>
                 </div>
             </section>
-    </main>
+    <section class="fmrl-cluster-nav" aria-label="Continue Your CSAB Planning">
+  <div class="fmrl-cluster-inner">
+    <span class="fmrl-cluster-eyebrow">CSAB Resources</span>
+    <h2 class="fmrl-cluster-heading">Continue Your CSAB Planning</h2>
+    <p class="fmrl-cluster-sub">Review official counselling steps, cutoffs, and related Famral admission tools.</p>
+    <div class="fmrl-cluster-grid">
+      <a href="/counselling/csab" class="fmrl-cluster-card">
+        <div class="fmrl-cluster-text">
+          <strong>CSAB Counselling Guide</strong>
+          <span>Rounds, dates, fees, docs &amp; choice filling</span>
+        </div>
+        <svg class="fmrl-cluster-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </a>
+      <a href="/counselling" class="fmrl-cluster-card">
+        <div class="fmrl-cluster-text">
+          <strong>All Counselling Systems</strong>
+          <span>Browse central &amp; state counselling hubs</span>
+        </div>
+        <svg class="fmrl-cluster-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </a>
+      <a href="/college-predictor" class="fmrl-cluster-card">
+        <div class="fmrl-cluster-text">
+          <strong>All College Predictors</strong>
+          <span>50+ cutoff-backed admission predictors</span>
+        </div>
+        <svg class="fmrl-cluster-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </a>
+      <a href="/navigator/josaa-choice-builder" class="fmrl-cluster-card">
+        <div class="fmrl-cluster-text">
+          <strong>JoSAA Choice Builder</strong>
+          <span>Build Dream/Target/Safe preference lists</span>
+        </div>
+        <svg class="fmrl-cluster-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
 
     <div id="floating-basket-badge" class="floating-basket-badge"
         onclick="document.getElementById('choice-basket-section').scrollIntoView({behavior: 'smooth'})">

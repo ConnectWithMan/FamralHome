@@ -957,7 +957,7 @@
                     </a>
 
                     <!-- CUET UG Percentile Predictor -->
-                    <a href="/exam/cuet/percentile-predictor" class="predictor-card-link" id="card-mht-cet">
+                    <a href="/exam/cuet/percentile-predictor" class="predictor-card-link" id="card-cuet-ug">
                         <div class="predictor-card-body">
                             <div class="predictor-card-state">India</div>
                             <h3 class="predictor-card-title">CUET UG Percentile Predictor</h3>
@@ -990,7 +990,7 @@
                     </a>
 
                     <!-- CMAT Percentile Predictor -->
-                    <a href="/exam/cmat/percentile-predictor" class="predictor-card-link" id="card-nmat">
+                    <a href="/exam/cmat/percentile-predictor" class="predictor-card-link" id="card-cmat">
                         <div class="predictor-card-body">
                             <div class="predictor-card-state">India</div>
                             <h3 class="predictor-card-title">CMAT Percentile Predictor</h3>
@@ -1005,8 +1005,83 @@
             </div>
         </section>
 
+        <!-- Normalization & Comparison Guide -->
+        <section class="section bg-surface" id="normalization-guide">
+            <div class="container">
+                <h2 class="section-title">How Percentile Normalization Works Across Exams</h2>
+                <p style="color:var(--text-light); max-width:780px; margin-bottom:1.5rem; font-size:0.98rem;">
+                    Multi-shift national and state exams normalize raw marks into percentiles so students across easier and tougher papers are evaluated fairly on a relative scale from 0 to 100.
+                </p>
+                <div style="overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--border-color); border-radius:12px; background:#fff; margin-bottom:1.85rem;">
+                    <table style="width:100%; border-collapse:collapse; min-width:600px; font-size:0.9rem;">
+                        <thead>
+                            <tr style="background:#f1f5f9; color:#0B1F3A;">
+                                <th style="padding:0.85rem 1rem; text-align:left; border-bottom:1px solid var(--border-color);">Exam</th>
+                                <th style="padding:0.85rem 1rem; text-align:left; border-bottom:1px solid var(--border-color);">Total Marks</th>
+                                <th style="padding:0.85rem 1rem; text-align:left; border-bottom:1px solid var(--border-color);">Shift / Normalization Model</th>
+                                <th style="padding:0.85rem 1rem; text-align:left; border-bottom:1px solid var(--border-color);">What You Estimate Next</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);"><strong>JEE Main 2027</strong></td>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">300 (75 compulsory Qs)</td>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">NTA equipercentile session-wise normalization</td>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">AIR Range &amp; JoSAA / CSAB Colleges</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);"><strong>MHT CET 2027</strong></td>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">200 (PCM / PCB)</td>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">Shift-wise percentile score by CET Cell</td>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">Maharashtra CAP State Merit Rank</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);"><strong>CUET UG 2027</strong></td>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">Subject-wise (varies by papers)</td>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">NTA normalized subject scores</td>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">DU CSAS, BHU &amp; Central Universities</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);"><strong>CAT 2026/27</strong></td>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">Scaled across 3 slots</td>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">Z-score scaling across VARC, DILR &amp; QA</td>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">IIM &amp; Non-IIM Shortlist Chances</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);"><strong>NMAT by GMAC</strong></td>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">Scaled score / 360</td>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">Computer-adaptive item-response scaling</td>
+                                <td style="padding:0.85rem 1rem; border-bottom:1px solid var(--border-color);">NMIMS, XIMB, KJ Somaiya Calls</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.85rem 1rem;"><strong>CMAT 2027</strong></td>
+                                <td style="padding:0.85rem 1rem;">400 (100 MCQs)</td>
+                                <td style="padding:0.85rem 1rem;">NTA percentile ranking across 5 sections</td>
+                                <td style="padding:0.85rem 1rem;">JBIMS, SIMSREE, GIM &amp; AICTE B-Schools</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.1rem;">
+                    <div style="background:#fff; border:1px solid var(--border-color); border-radius:12px; padding:1.25rem;">
+                        <h3 style="font-size:1.02rem; margin-bottom:0.4rem; color:#0B1F3A;">Percentile vs. Percentage</h3>
+                        <p style="font-size:0.88rem; color:#4b5563; line-height:1.58;">Percentage divides your raw marks by total paper marks. Percentile measures what share of test-takers in your shift scored equal to or below you — so a tougher shift yields a higher percentile at fewer raw marks.</p>
+                    </div>
+                    <div style="background:#fff; border:1px solid var(--border-color); border-radius:12px; padding:1.25rem;">
+                        <h3 style="font-size:1.02rem; margin-bottom:0.4rem; color:#0B1F3A;">Percentile vs. Rank</h3>
+                        <p style="font-size:0.88rem; color:#4b5563; line-height:1.58;">Your All India Rank depends on total unique candidates appearing in the cycle. For example, a 99.0 percentile among 14 lakh candidates corresponds roughly to ~14,000 CRL rank, before tie-breaking rules.</p>
+                    </div>
+                    <div style="background:#fff; border:1px solid var(--border-color); border-radius:12px; padding:1.25rem;">
+                        <h3 style="font-size:1.02rem; margin-bottom:0.4rem; color:#0B1F3A;">Why Predictions Are Ranges</h3>
+                        <p style="font-size:0.88rem; color:#4b5563; line-height:1.58;">Score-vs-percentile shifts by 5–20 marks between easy and difficult shifts. Use a conservative band when shortlisting target colleges and always pair percentile checks with our <a href="/rank-predictor" style="color:var(--primary-color); font-weight:600; text-decoration:underline;">Rank Predictor</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- FAQ Section -->
-        <section class="section bg-surface" id="faqs">
+        <section class="section" id="faqs">
             <div class="container" style="max-width: 800px;">
                 <h2 class="section-title" style="text-align: center; margin-bottom: 3rem;">Frequently Asked Questions
                 </h2>
@@ -1031,11 +1106,7 @@
                             <span class="faq-icon"></span>
                         </button>
                         <div class="faq-answer">
-                            <p>Famral offers free percentile predictors for JEE Main (National Engineering), MHT CET
-                                (Maharashtra Engineering/Pharmacy), CAT (National MBA/Management), and NMAT by GMAC
-                                (NMIMS &amp; Top Business Schools). Each predictor uses exam-specific historical
-                                score-percentile
-                                data for accurate estimates.</p>
+                            <p>Famral offers free percentile predictors for six major exams: JEE Main (National Engineering), MHT CET (Maharashtra Engineering &amp; Pharmacy), CUET UG (Central Universities including DU &amp; BHU), CAT (IIMs &amp; top MBA schools), NMAT by GMAC (NMIMS &amp; partner B-schools), and CMAT (AICTE-approved MBA colleges). Each predictor uses exam-specific historical score-to-percentile trends.</p>
                         </div>
                     </div>
                     <div class="faq-item">
