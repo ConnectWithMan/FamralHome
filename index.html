@@ -282,15 +282,15 @@
 
         /* Layout Utilities */
         .container {
-            max-width: 1220px;
+            max-width: 1260px;
             margin: 0 auto;
             padding: 0 1.5rem;
             width: 100%;
         }
 
         .section {
-            padding: 4rem 0;
-            scroll-margin-top: 124px;
+            padding: 4.25rem 0;
+            scroll-margin-top: 84px;
         }
 
         .section-sm {
@@ -314,12 +314,47 @@
             overflow-wrap: break-word;
         }
 
+        .section-header-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.85rem;
+        }
+
+        .section-header-row .section-subtitle {
+            margin-bottom: 0;
+        }
+
+        .section-view-all {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--blue);
+            background: var(--blue-soft);
+            border: 1px solid var(--blue-border);
+            padding: 0.48rem 0.95rem;
+            border-radius: 9999px;
+            white-space: nowrap;
+            transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+        }
+
+        .section-view-all:hover {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
         .section-title {
             font-size: clamp(1.38rem, 2.6vw, 1.9rem);
             font-weight: 800;
             color: var(--navy);
             letter-spacing: -0.02em;
-            margin-bottom: 0.65rem;
+            margin-bottom: 0.55rem;
             position: relative;
             padding-left: 0.95rem;
         }
@@ -333,6 +368,32 @@
             width: 4px;
             background: var(--blue);
             border-radius: 999px;
+        }
+
+        .section-title-centered {
+            text-align: center;
+            padding-left: 0;
+            margin-bottom: 0.55rem;
+        }
+
+        .section-title-centered::before {
+            display: none;
+        }
+
+        .section-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--blue);
+            background: var(--blue-soft);
+            border: 1px solid var(--blue-border);
+            padding: 0.24rem 0.72rem;
+            border-radius: 9999px;
+            margin-bottom: 0.7rem;
         }
 
         .section-subtitle {
@@ -508,7 +569,7 @@
             position: relative;
             z-index: 6;
             margin-top: -2.85rem;
-            margin-bottom: 1.25rem;
+            margin-bottom: 0.5rem;
         }
 
         .hero-stats {
@@ -517,17 +578,31 @@
             background: #ffffff;
             border: 1px solid #e2e6ef;
             border-radius: 18px;
-            box-shadow: 0 18px 44px -18px rgba(14, 20, 70, 0.22);
+            box-shadow: 0 18px 44px -18px rgba(14, 20, 70, 0.2);
             overflow: hidden;
         }
 
         .stat-item {
             display: flex;
             flex-direction: column;
-            padding: 1.1rem 1.25rem;
+            padding: 1.15rem 1.35rem;
             min-width: 0;
             border-right: 1px solid #eaeef8;
         }
+
+        .stat-item::before {
+            content: '';
+            display: block;
+            width: 26px;
+            height: 3px;
+            border-radius: 9999px;
+            background: var(--blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item:nth-child(2)::before { background: var(--green); }
+        .stat-item:nth-child(3)::before { background: var(--amber); }
+        .stat-item:nth-child(4)::before { background: var(--purple); }
 
         .stat-item:last-child {
             border-right: none;
@@ -535,80 +610,156 @@
 
         .stat-num {
             font-family: 'JetBrains Mono', ui-monospace, monospace;
-            font-size: 1.32rem;
+            font-size: 1.38rem;
             font-weight: 700;
-            color: var(--blue);
+            font-variant-numeric: tabular-nums;
+            color: var(--navy);
             line-height: 1.2;
         }
 
         .stat-label {
-            font-size: 0.79rem;
+            font-size: 0.8rem;
             color: var(--text-light);
             font-weight: 600;
-            margin-top: 0.22rem;
+            margin-top: 0.24rem;
         }
 
-        /* Sticky Quick Nav */
-        .quick-nav {
-            position: sticky;
-            top: 64px;
-            z-index: 30;
-            max-width: 100%;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--border-color);
+        /* Predictor Filter Toolbar */
+        .predictor-toolbar {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1rem 1.1rem;
+            margin-bottom: 2.25rem;
+            box-shadow: 0 4px 16px -10px rgba(14, 20, 70, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
         }
 
-        .quick-nav-inner {
+        .predictor-toolbar-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .predictor-search-box {
+            position: relative;
+            flex: 1 1 280px;
+            min-width: 0;
+        }
+
+        .predictor-search-box svg {
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            pointer-events: none;
+        }
+
+        .predictor-search-input {
+            width: 100%;
+            padding: 0.65rem 0.95rem 0.65rem 2.4rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 500;
+            outline: none;
+            transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .predictor-search-input::placeholder {
+            color: var(--text-light);
+        }
+
+        .predictor-search-input:focus {
+            background: #ffffff;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(36, 71, 214, 0.12);
+        }
+
+        .predictor-result-meta {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-medium);
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 0.42rem 0.85rem;
+            border-radius: 9999px;
+            white-space: nowrap;
+        }
+
+        .filter-chips {
             display: flex;
             align-items: center;
             gap: 0.45rem;
-            width: 100%;
-            min-width: 0;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            padding: 0.7rem 0;
-            scrollbar-width: none;
+            flex-wrap: wrap;
         }
 
-        .quick-nav-inner::-webkit-scrollbar {
-            display: none;
-        }
-
-        .quick-link {
-            flex-shrink: 0;
-            font-size: 0.82rem;
-            font-weight: 600;
+        .filter-chip {
+            appearance: none;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
             color: var(--text-medium);
-            padding: 0.36rem 0.78rem;
-            border-radius: 999px;
-            border: 1px solid transparent;
-            white-space: nowrap;
-            transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.36rem 0.82rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
         }
 
-        .quick-link:hover {
+        .filter-chip:hover {
             background: var(--blue-soft);
             border-color: var(--blue-border);
             color: var(--blue-dark);
+        }
+
+        .filter-chip.active {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #ffffff;
+        }
+
+        .predictor-empty-state {
+            display: none;
+            background: #ffffff;
+            border: 1px dashed var(--blue-border);
+            border-radius: 16px;
+            padding: 2rem 1.25rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .predictor-empty-state p {
+            font-size: 0.94rem;
+            color: var(--text-medium);
+            margin-bottom: 0.9rem;
         }
 
         /* Predictor Cards Grid */
         .predictor-cards-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 1.1rem;
+            gap: 1rem;
         }
 
         .predictor-card-link {
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: stretch;
             background: #ffffff;
             border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 1.35rem 1.25rem;
+            border-radius: 15px;
+            padding: 1.25rem 1.2rem 1.1rem;
             text-decoration: none;
             color: inherit;
             box-shadow: 0 2px 8px rgba(14, 20, 70, 0.03);
@@ -752,18 +903,18 @@
         }
 
         .predictor-card-title {
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: var(--text-dark);
-            margin-bottom: 0.4rem;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.38rem;
             line-height: 1.35;
         }
 
         .predictor-card-desc {
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             color: var(--text-light);
-            line-height: 1.45;
-            margin-top: 0.35rem;
+            line-height: 1.48;
+            margin-top: 0.2rem;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -771,34 +922,81 @@
         }
 
         .predictor-card-cta {
-            margin-top: 1.15rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            font-size: 0.88rem;
-            display: inline-flex;
+            margin-top: 1rem;
+            padding-top: 0.72rem;
+            border-top: 1px solid #f0f2f8;
+            width: 100%;
+            font-weight: 700;
+            color: var(--blue);
+            font-size: 0.84rem;
+            display: flex;
             align-items: center;
-            gap: 0.25rem;
+            justify-content: space-between;
             transition: color 0.15s ease;
         }
 
         .predictor-card-cta::after {
-            content: ' →';
-            transition: transform 0.15s ease;
+            content: '→';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            background: var(--blue-soft);
+            color: var(--blue);
+            font-size: 0.85rem;
+            transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
         }
 
         .predictor-card-link:hover .predictor-card-cta {
-            color: #005294;
+            color: var(--blue-dark);
         }
 
         .predictor-card-link:hover .predictor-card-cta::after {
-            transform: translateX(4px);
+            background: var(--blue);
+            color: #ffffff;
+            transform: translateX(2px);
         }
 
         /* Services / Resource Boxes */
         .services-list {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.15rem;
+        }
+
+        .services-list.bento-dark-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.35rem;
+        }
+
+        .resource-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-light);
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 0.16rem 0.5rem;
+            border-radius: 9999px;
+            margin-left: auto;
+        }
+
+        .service-box-head {
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-box-head .service-icon {
+            margin-bottom: 0;
         }
 
         .service-box {
@@ -1102,111 +1300,6 @@
             align-items: center;
         }
 
-        /* Toast notification */
-        .toast-msg {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            background: #111827;
-            color: #ffffff;
-            padding: 0.75rem 1.25rem;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-            z-index: 9999;
-            display: none;
-            animation: fadeIn 0.2s ease;
-        }
-
-        /* Footer */
-        .site-footer {
-            background-color: #ffffff;
-            border-top: 1px solid var(--border-color);
-            padding: 4.5rem 0 2rem;
-            margin-top: auto;
-        }
-
-        .footer-links-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .footer-links-grid h4 {
-            margin-bottom: 1.1rem;
-            font-size: 0.95rem;
-            color: var(--text-dark);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-        }
-
-        .footer-links-grid ul li {
-            margin-bottom: 0.65rem;
-        }
-
-        .footer-links-grid a {
-            color: var(--text-light);
-            transition: color 0.15s ease;
-            font-size: 0.88rem;
-        }
-
-        .footer-links-grid a:hover {
-            color: var(--primary-color);
-            text-decoration: underline;
-        }
-
-        .footer-content {
-            border-top: 1px solid var(--border-color);
-            padding-top: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            color: var(--text-light);
-            font-size: 0.875rem;
-        }
-
-        .footer-bottom-links {
-            display: flex;
-            gap: 0.75rem;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .footer-bottom-links a {
-            color: var(--text-light);
-            text-decoration: none;
-        }
-
-        .footer-bottom-links a:hover {
-            color: var(--primary-color);
-            text-decoration: underline;
-        }
-
-        .footer-bottom-links .sep {
-            color: #d1d5db;
-        }
-
-        .back-to-top {
-            color: var(--text-light);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            font-size: 0.875rem;
-            transition: color 0.15s ease;
-        }
-
-        .back-to-top:hover {
-            color: var(--primary-color);
-        }
-
-        .sep {
-            color: #cbd5e1;
-        }
-
         /* Icon styles */
         .icon {
             width: 1em;
@@ -1224,13 +1317,23 @@
             }
         }
 
-        @media (max-width: 960px) {
-            .quick-nav {
-                top: 56px;
+        @media (max-width: 1024px) {
+            .services-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
+            .services-list.bento-dark-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 960px) {
             .section {
-                scroll-margin-top: 112px;
+                scroll-margin-top: 76px;
+            }
+
+            .services-list.bento-dark-grid {
+                grid-template-columns: minmax(0, 1fr);
             }
         }
 
@@ -1259,48 +1362,58 @@
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 0.9rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.85rem;
         }
 
         .journey-step {
-            background: var(--surface-color);
+            background: #ffffff;
             border: 1px solid var(--border-color);
-            border-top: 3px solid var(--primary-color);
-            border-radius: 12px;
-            padding: 1rem 1.05rem;
+            border-top: 3px solid var(--blue);
+            border-radius: 14px;
+            padding: 1.05rem 1.1rem;
             display: flex;
             flex-direction: column;
-            gap: 0.25rem;
-            transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease;
+            gap: 0.28rem;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(14, 20, 70, 0.03);
+            transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
         }
 
         .journey-step:hover {
-            border-color: var(--primary-color);
-            background: #ffffff;
+            border-color: var(--blue-border);
+            box-shadow: 0 12px 26px -14px rgba(14, 20, 70, 0.2);
             transform: translateY(-2px);
         }
 
-        .journey-step.js-em { border-top-color: var(--accent-emerald); }
-        .journey-step.js-pu { border-top-color: var(--accent-purple); }
-        .journey-step.js-am { border-top-color: var(--accent-amber); }
+        .journey-step.js-em { border-top-color: var(--green); }
+        .journey-step.js-pu { border-top-color: var(--purple); }
+        .journey-step.js-am { border-top-color: var(--amber); }
 
         .journey-num {
-            font-size: 0.7rem;
-            font-weight: 800;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.69rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--primary-color);
+            letter-spacing: 0.05em;
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
+
+        .journey-step.js-em .journey-num { color: var(--green); }
+        .journey-step.js-pu .journey-num { color: var(--purple); }
+        .journey-step.js-am .journey-num { color: var(--amber); }
 
         .journey-step strong {
-            font-size: 0.94rem;
-            color: var(--text-dark);
+            font-size: 0.96rem;
+            color: var(--navy);
         }
 
-        .journey-step span {
+        .journey-step span:not(.journey-num) {
             font-size: 0.8rem;
             color: var(--text-light);
-            line-height: 1.4;
+            line-height: 1.42;
         }
 
         .platforms-showcase-grid {
@@ -1311,31 +1424,32 @@
         }
 
         .platform-pill.pill-amber {
-            background: #fffbeb;
-            color: #b45309;
+            background: var(--amber-soft);
+            color: var(--amber);
         }
 
         .access-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.1rem;
+            gap: 1.15rem;
             margin-bottom: 1.35rem;
         }
 
         .access-card {
-            background: var(--surface-color);
+            background: #ffffff;
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1.25rem 1.35rem;
+            border-radius: 16px;
+            padding: 1.3rem 1.4rem;
+            box-shadow: 0 2px 10px rgba(14, 20, 70, 0.03);
         }
 
-        .access-card.free-card { border-left: 4px solid var(--accent-emerald); }
-        .access-card.prem-card { border-left: 4px solid var(--primary-color); }
+        .access-card.free-card { border-left: 4px solid var(--green); }
+        .access-card.prem-card { border-left: 4px solid var(--blue); }
 
         .access-card h4 {
-            font-size: 0.98rem;
+            font-size: 1rem;
             font-weight: 800;
-            color: var(--text-dark);
+            color: var(--navy);
             margin-bottom: 0.35rem;
             display: flex;
             align-items: center;
@@ -1351,18 +1465,35 @@
         .platform-feature-card {
             background: var(--surface-card);
             border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 1.5rem;
+            border-radius: 18px;
+            padding: 1.55rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 16px -8px rgba(14, 20, 70, 0.08);
             transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
         }
 
+        .platform-feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--blue);
+        }
+
+        .platform-feature-card.pf-emerald::before { background: var(--green); }
+        .platform-feature-card.pf-amber::before { background: var(--saffron); }
+        .platform-feature-card.pf-purple::before { background: var(--purple); }
+
         .platform-feature-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
-            border-color: #bfdbfe;
+            box-shadow: 0 18px 36px -18px rgba(14, 20, 70, 0.22);
+            border-color: #b8c4f4;
         }
 
         .platform-card-top {
@@ -1375,28 +1506,29 @@
         }
 
         .platform-pill {
-            font-size: 0.72rem;
-            font-weight: 700;
+            font-size: 0.71rem;
+            font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            padding: 0.25rem 0.65rem;
+            padding: 0.25rem 0.68rem;
             border-radius: 999px;
-            background: var(--primary-light);
-            color: var(--primary-color);
+            background: var(--blue-soft);
+            color: var(--blue-dark);
         }
 
         .platform-pill.pill-emerald {
-            background: #ecfdf5;
-            color: var(--accent-emerald);
+            background: var(--green-soft);
+            color: var(--green);
         }
 
         .platform-pill.pill-purple {
-            background: #f5f3ff;
-            color: var(--accent-purple);
+            background: var(--purple-soft);
+            color: var(--purple);
         }
 
         .platform-domain {
-            font-size: 0.76rem;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.73rem;
             font-weight: 600;
             color: var(--text-light);
         }
@@ -1404,7 +1536,7 @@
         .platform-feature-card h3 {
             font-size: 1.25rem;
             font-weight: 800;
-            color: var(--text-dark);
+            color: var(--navy);
             margin-bottom: 0.45rem;
         }
 
@@ -1419,7 +1551,7 @@
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
+            gap: 0.48rem;
             margin-bottom: 1.15rem;
         }
 
@@ -1434,44 +1566,49 @@
 
         .platform-features-list li::before {
             content: "✓";
-            color: var(--primary-color);
+            color: var(--blue);
             font-weight: 800;
             flex-shrink: 0;
         }
 
+        .pf-emerald .platform-features-list li::before { color: var(--green); }
+        .pf-amber .platform-features-list li::before { color: var(--amber); }
+        .pf-purple .platform-features-list li::before { color: var(--purple); }
+
         .platform-sublinks {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-bottom: 1.15rem;
+            gap: 0.42rem;
+            margin-bottom: 1.2rem;
         }
 
         .platform-sublink {
-            font-size: 0.78rem;
+            font-size: 0.77rem;
             font-weight: 600;
-            color: var(--primary-color);
+            color: var(--blue-dark);
             background: var(--surface-color);
             border: 1px solid var(--border-color);
-            border-radius: 7px;
-            padding: 0.28rem 0.6rem;
-            transition: background 0.15s ease, border-color 0.15s ease;
+            border-radius: 8px;
+            padding: 0.28rem 0.62rem;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
         }
 
         .platform-sublink:hover {
-            background: var(--primary-light);
-            border-color: #93c5fd;
+            background: var(--blue-soft);
+            border-color: var(--blue-border);
+            color: var(--blue);
         }
 
         .platform-actions {
             display: flex;
             gap: 0.6rem;
             flex-wrap: wrap;
-            padding-top: 0.9rem;
+            padding-top: 0.95rem;
             border-top: 1px solid var(--border-color);
         }
 
         .platform-actions .btn {
-            padding: 0.62rem 1rem;
+            padding: 0.64rem 1rem;
             font-size: 0.85rem;
             flex: 1 1 auto;
             text-align: center;
@@ -1480,30 +1617,32 @@
         .ecosystem-strip {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1rem;
+            gap: 1.1rem;
         }
 
         .ecosystem-mini-card {
-            background: var(--surface-color);
+            background: #ffffff;
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1.15rem 1.25rem;
+            border-radius: 15px;
+            padding: 1.2rem 1.25rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            transition: border-color 0.18s ease, background 0.18s ease;
+            box-shadow: 0 2px 10px rgba(14, 20, 70, 0.03);
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
         }
 
         .ecosystem-mini-card:hover {
-            border-color: var(--primary-color);
-            background: #ffffff;
+            border-color: #b8c4f4;
+            box-shadow: 0 12px 24px -14px rgba(14, 20, 70, 0.2);
+            transform: translateY(-2px);
         }
 
         .ecosystem-mini-card h4 {
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: var(--text-dark);
+            font-size: 0.97rem;
+            font-weight: 800;
+            color: var(--navy);
             margin-bottom: 0.2rem;
         }
 
@@ -1514,28 +1653,42 @@
         }
 
         .ecosystem-mini-arrow {
+            width: 30px;
+            height: 30px;
+            border-radius: 9999px;
+            background: var(--blue-soft);
+            color: var(--blue);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             font-weight: 800;
-            color: var(--primary-color);
-            font-size: 1.05rem;
+            font-size: 0.95rem;
             flex-shrink: 0;
+            transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+        }
+
+        .ecosystem-mini-card:hover .ecosystem-mini-arrow {
+            background: var(--blue);
+            color: #ffffff;
+            transform: translateX(2px);
         }
 
         /* Hero Layout & Quick-Launch Panel */
         .hero-layout {
             display: grid;
-            grid-template-columns: 1.18fr 0.82fr;
-            gap: 2.25rem;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 2.35rem;
             align-items: center;
         }
 
         .hero-hub-card {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: 20px;
-            padding: 1.3rem;
-            box-shadow: 0 24px 54px -22px rgba(6, 11, 51, 0.72);
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 22px;
+            padding: 1.35rem;
+            box-shadow: 0 26px 56px -22px rgba(6, 11, 51, 0.76);
             min-width: 0;
         }
 
@@ -1544,13 +1697,13 @@
             align-items: center;
             justify-content: space-between;
             gap: 0.5rem;
-            padding-bottom: 0.8rem;
+            padding-bottom: 0.82rem;
             margin-bottom: 0.85rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.14);
         }
 
         .hero-hub-title {
-            font-size: 0.92rem;
+            font-size: 0.94rem;
             font-weight: 800;
             color: #ffffff;
         }
@@ -1562,25 +1715,25 @@
             letter-spacing: 0.05em;
             background: var(--saffron);
             color: var(--navy);
-            padding: 0.2rem 0.58rem;
+            padding: 0.22rem 0.62rem;
             border-radius: 9999px;
             white-space: nowrap;
         }
 
         .hero-search-wrap {
             position: relative;
-            margin-bottom: 0.78rem;
+            margin-bottom: 0.58rem;
         }
 
         .hero-search-input {
             width: 100%;
-            padding: 0.58rem 0.9rem 0.58rem 2.2rem;
+            padding: 0.62rem 0.95rem 0.62rem 2.25rem;
             border-radius: 9999px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            background: rgba(6, 11, 51, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(6, 11, 51, 0.55);
             color: #ffffff;
             font-family: inherit;
-            font-size: 0.82rem;
+            font-size: 0.83rem;
             outline: none;
             transition: border-color 0.16s ease, background 0.16s ease;
         }
@@ -1591,22 +1744,53 @@
 
         .hero-search-input:focus {
             border-color: var(--saffron);
-            background: rgba(6, 11, 51, 0.75);
+            background: rgba(6, 11, 51, 0.8);
         }
 
         .hero-search-icon {
             position: absolute;
-            left: 0.82rem;
+            left: 0.85rem;
             top: 50%;
             transform: translateY(-50%);
             color: #9fb0d6;
             pointer-events: none;
         }
 
+        .hero-quick-tags {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-quick-tag {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #dce4f7;
+            font-family: inherit;
+            font-size: 0.71rem;
+            font-weight: 600;
+            padding: 0.18rem 0.55rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .hero-quick-tag:hover {
+            background: rgba(255, 204, 34, 0.18);
+            border-color: rgba(255, 204, 34, 0.45);
+            color: var(--saffron);
+        }
+
         .hero-hub-list {
             display: flex;
             flex-direction: column;
-            gap: 0.55rem;
+            gap: 0.52rem;
+            max-height: 380px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
         }
 
         .hero-hub-item {
@@ -1614,29 +1798,50 @@
             align-items: center;
             justify-content: space-between;
             gap: 0.75rem;
-            padding: 0.72rem 0.88rem;
-            border: 1px solid rgba(255, 255, 255, 0.11);
-            border-radius: 12px;
+            padding: 0.7rem 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 13px;
             background: rgba(255, 255, 255, 0.05);
             transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
         }
 
         .hero-hub-item:hover {
-            border-color: rgba(255, 204, 34, 0.5);
-            background: rgba(255, 255, 255, 0.11);
+            border-color: rgba(255, 204, 34, 0.55);
+            background: rgba(255, 255, 255, 0.12);
             transform: translateX(3px);
+        }
+
+        .hero-hub-item-left {
+            display: flex;
+            align-items: center;
+            gap: 0.72rem;
+            min-width: 0;
+        }
+
+        .hero-hub-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--saffron);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
         .hero-hub-item strong {
             display: block;
-            font-size: 0.88rem;
+            font-size: 0.87rem;
             color: #ffffff;
+            line-height: 1.25;
         }
 
         .hero-hub-item span {
             display: block;
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             color: #b8c4e0;
+            line-height: 1.35;
         }
 
         .hero-hub-arrow {
@@ -1661,13 +1866,6 @@
         .hero-layout > *,
         .hero-hub-item > div {
             min-width: 0;
-        }
-
-        .platform-domain {
-            font-size: 0.76rem;
-            font-weight: 600;
-            color: var(--text-light);
-            overflow-wrap: anywhere;
         }
 
         .access-badge {
@@ -1709,12 +1907,8 @@
                 padding: 0 1rem;
             }
 
-            .quick-nav {
-                position: static;
-            }
-
             .section {
-                padding: 2.75rem 0;
+                padding: 2.85rem 0;
                 scroll-margin-top: 72px;
             }
 
@@ -1741,7 +1935,7 @@
             }
 
             .stat-item {
-                padding: 0.88rem 0.95rem;
+                padding: 0.95rem 1rem;
                 border-bottom: 1px solid #eaeef8;
             }
 
@@ -1774,7 +1968,7 @@
             }
 
             .predictor-card-link {
-                padding: 1.15rem 1rem;
+                padding: 1.1rem 1rem;
             }
 
             .faq-question {
@@ -1937,48 +2131,86 @@
                         </div>
                         <div class="hero-search-wrap">
                             <svg class="hero-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                            <input type="search" id="hero-quick-search" class="hero-search-input" placeholder="Quick filter: JEE, MHT CET, JoSAA, Notes..." aria-label="Filter quick launch tools">
+                            <input type="search" id="hero-quick-search" class="hero-search-input" placeholder="Search any exam, predictor, notes, or JoSAA..." aria-label="Filter quick launch tools">
+                        </div>
+                        <div class="hero-quick-tags" aria-label="Popular quick searches">
+                            <button type="button" class="hero-quick-tag" data-quick-term="JEE Main">JEE Main</button>
+                            <button type="button" class="hero-quick-tag" data-quick-term="BITSAT">BITSAT</button>
+                            <button type="button" class="hero-quick-tag" data-quick-term="MHT CET">MHT CET</button>
+                            <button type="button" class="hero-quick-tag" data-quick-term="JoSAA">JoSAA</button>
+                            <button type="button" class="hero-quick-tag" data-quick-term="KCET">KCET</button>
+                            <button type="button" class="hero-quick-tag" data-quick-term="CUET">CUET</button>
                         </div>
                         <div class="hero-hub-list" id="hero-hub-list">
                             <a href="/practice" class="hero-hub-item" data-keywords="practice mock tests jee main advanced bitsat cbt">
-                                <div>
-                                    <strong>Famral Practice</strong>
-                                    <span>JEE Main, JEE Advanced &amp; BITSAT mocks &amp; test series</span>
+                                <div class="hero-hub-item-left">
+                                    <span class="hero-hub-icon" aria-hidden="true">
+                                        <svg class="icon" style="width:17px;height:17px;" stroke-width="2"><use href="#icon-check-circle"></use></svg>
+                                    </span>
+                                    <div>
+                                        <strong>Famral Practice</strong>
+                                        <span>JEE Main, JEE Advanced &amp; BITSAT mocks &amp; test series</span>
+                                    </div>
                                 </div>
                                 <span class="hero-hub-arrow">&rarr;</span>
                             </a>
                             <a href="/notes" class="hero-hub-item" data-keywords="notes pdf revision formula sheets physics chemistry maths">
-                                <div>
-                                    <strong>Famral Notes</strong>
-                                    <span>Free chapter-wise JEE PDFs &amp; formula sheets</span>
+                                <div class="hero-hub-item-left">
+                                    <span class="hero-hub-icon" aria-hidden="true">
+                                        <svg class="icon" style="width:17px;height:17px;" stroke-width="2"><use href="#icon-layers"></use></svg>
+                                    </span>
+                                    <div>
+                                        <strong>Famral Notes</strong>
+                                        <span>Free chapter-wise JEE PDFs &amp; formula sheets</span>
+                                    </div>
                                 </div>
                                 <span class="hero-hub-arrow">&rarr;</span>
                             </a>
                             <a href="#college-predictors" class="hero-hub-item" data-keywords="college rank percentile predictor cutoffs mht cet kcet wbjee">
-                                <div>
-                                    <strong>College, Rank &amp; Percentile Predictors</strong>
-                                    <span>50+ free cutoff-backed tools for 2027 admissions</span>
+                                <div class="hero-hub-item-left">
+                                    <span class="hero-hub-icon" aria-hidden="true">
+                                        <svg class="icon" style="width:17px;height:17px;" stroke-width="2"><use href="#icon-chart-line"></use></svg>
+                                    </span>
+                                    <div>
+                                        <strong>College, Rank &amp; Percentile Predictors</strong>
+                                        <span>50+ free cutoff-backed tools for 2027 admissions</span>
+                                    </div>
                                 </div>
                                 <span class="hero-hub-arrow">&rarr;</span>
                             </a>
                             <a href="/navigator" class="hero-hub-item" data-keywords="navigator josaa csab choice builder filling">
-                                <div>
-                                    <strong>Famral Navigator</strong>
-                                    <span>JoSAA &amp; CSAB choice builder with 2022&ndash;2026 cutoffs</span>
+                                <div class="hero-hub-item-left">
+                                    <span class="hero-hub-icon" aria-hidden="true">
+                                        <svg class="icon" style="width:17px;height:17px;" stroke-width="2"><use href="#icon-university"></use></svg>
+                                    </span>
+                                    <div>
+                                        <strong>Famral Navigator</strong>
+                                        <span>JoSAA &amp; CSAB choice builder with 2022&ndash;2026 cutoffs</span>
+                                    </div>
                                 </div>
                                 <span class="hero-hub-arrow">&rarr;</span>
                             </a>
                             <a href="/exam/mht-cet/registration" class="hero-hub-item" data-keywords="mht cet registration maharashtra dates fees" style="display:none;" data-search-extra="true">
-                                <div>
-                                    <strong>MHT CET 2027 Registration</strong>
-                                    <span>PCB/PCM dates, fees &amp; Aadhaar/APAAR guide</span>
+                                <div class="hero-hub-item-left">
+                                    <span class="hero-hub-icon" aria-hidden="true">
+                                        <svg class="icon" style="width:17px;height:17px;" stroke-width="2"><use href="#icon-list"></use></svg>
+                                    </span>
+                                    <div>
+                                        <strong>MHT CET 2027 Registration</strong>
+                                        <span>PCB/PCM dates, fees &amp; Aadhaar/APAAR guide</span>
+                                    </div>
                                 </div>
                                 <span class="hero-hub-arrow">&rarr;</span>
                             </a>
                             <a href="/exams#active-registrations" class="hero-hub-item" data-keywords="exams 2027 active registrations viteee bitsat comedk" style="display:none;" data-search-extra="true">
-                                <div>
-                                    <strong>All 2027 Exam Registration Guides</strong>
-                                    <span>Live timelines, fees &amp; document checklists</span>
+                                <div class="hero-hub-item-left">
+                                    <span class="hero-hub-icon" aria-hidden="true">
+                                        <svg class="icon" style="width:17px;height:17px;" stroke-width="2"><use href="#icon-globe"></use></svg>
+                                    </span>
+                                    <div>
+                                        <strong>All 2027 Exam Registration Guides</strong>
+                                        <span>Live timelines, fees &amp; document checklists</span>
+                                    </div>
                                 </div>
                                 <span class="hero-hub-arrow">&rarr;</span>
                             </a>
@@ -2011,48 +2243,37 @@
             </div>
         </div>
 
-        <!-- Sticky Quick Navigation -->
-        <nav class="quick-nav" aria-label="Homepage sections">
-            <div class="container">
-                <div class="quick-nav-inner">
-                    <a href="#famral-platforms" class="quick-link">Platforms</a>
-                    <a href="#percentile-predictors" class="quick-link">Percentile</a>
-                    <a href="#rank-predictors" class="quick-link">Rank Predictors</a>
-                    <a href="#college-predictors" class="quick-link">College Predictors</a>
-                    <a href="#strategy-guides" class="quick-link">Resources</a>
-                    <a href="#predictor-features" class="quick-link">Features</a>
-                    <a href="#why-choose-us" class="quick-link">Why Famral</a>
-                    <a href="#faqs" class="quick-link">FAQs</a>
-                </div>
-            </div>
-        </nav>
-
         <!-- FAMRAL ECOSYSTEM PLATFORMS -->
         <section class="section" id="famral-platforms">
             <div class="container">
-                <h2 class="section-title">One Unified Student Journey</h2>
-                <p class="section-subtitle">Move seamlessly from mock-test preparation and revision notes to rank
-                    prediction, cutoff research, and final counselling choice filling.</p>
+                <div class="section-header-row">
+                    <div>
+                        <h2 class="section-title">One Unified Student Journey</h2>
+                        <p class="section-subtitle">Move seamlessly from mock-test preparation and revision notes to rank
+                            prediction, cutoff research, and final counselling choice filling.</p>
+                    </div>
+                    <a href="/exams" class="section-view-all">Explore 2027 Exams &rarr;</a>
+                </div>
 
                 <!-- 4-Stage Student Journey Strip -->
                 <div class="journey-strip" aria-label="Student Journey Across Famral">
                     <a href="/practice" class="journey-step js-em">
-                        <span class="journey-num">Step 01 &bull; Prepare</span>
+                        <span class="journey-num">Step 01 &bull; Prepare <span>&rarr;</span></span>
                         <strong>Practice &amp; Mock Tests</strong>
                         <span>JEE Main, JEE Advanced &amp; BITSAT CBT tests with analytics</span>
                     </a>
                     <a href="/notes" class="journey-step js-pu">
-                        <span class="journey-num">Step 02 &bull; Revise</span>
+                        <span class="journey-num">Step 02 &bull; Revise <span>&rarr;</span></span>
                         <strong>Notes &amp; Formula Sheets</strong>
                         <span>Free chapter-wise PCM PDFs with zero login</span>
                     </a>
                     <a href="/college-predictor" class="journey-step js-am">
-                        <span class="journey-num">Step 03 &bull; Estimate</span>
+                        <span class="journey-num">Step 03 &bull; Estimate <span>&rarr;</span></span>
                         <strong>Predict Ranks &amp; Colleges</strong>
                         <span>Percentile, AIR &amp; admission chances from real cutoffs</span>
                     </a>
                     <a href="/navigator" class="journey-step">
-                        <span class="journey-num">Step 04 &bull; Admit</span>
+                        <span class="journey-num">Step 04 &bull; Admit <span>&rarr;</span></span>
                         <strong>Navigator &amp; Counselling</strong>
                         <span>Build Dream, Target &amp; Safe JoSAA/CSAB lists</span>
                     </a>
@@ -2061,7 +2282,7 @@
                 <!-- 2x2 Flagship Platforms Showcase -->
                 <div class="platforms-showcase-grid">
                     <!-- Famral Practice -->
-                    <article class="platform-feature-card">
+                    <article class="platform-feature-card pf-emerald">
                         <div>
                             <div class="platform-card-top">
                                 <span class="platform-pill pill-emerald">Free &amp; Premium Prep</span>
@@ -2094,7 +2315,7 @@
                     </article>
 
                     <!-- College, Rank & Percentile Predictors -->
-                    <article class="platform-feature-card">
+                    <article class="platform-feature-card pf-amber">
                         <div>
                             <div class="platform-card-top">
                                 <span class="platform-pill pill-amber">Free Core Tools</span>
@@ -2155,7 +2376,7 @@
                     </article>
 
                     <!-- Famral Notes -->
-                    <article class="platform-feature-card">
+                    <article class="platform-feature-card pf-purple">
                         <div>
                             <div class="platform-card-top">
                                 <span class="platform-pill pill-purple">Free &bull; Zero Login</span>
@@ -2233,9 +2454,14 @@
         <!-- SECTION 1: PERCENTILE PREDICTORS -->
         <section class="section bg-surface" id="percentile-predictors">
             <div class="container">
-                <h2 class="section-title">Percentile Predictors 2027</h2>
-                <p class="section-subtitle">Convert your raw exam marks into indicative percentiles based on slot-wise
-                    historical normalization data.</p>
+                <div class="section-header-row">
+                    <div>
+                        <h2 class="section-title">Percentile Predictors 2027</h2>
+                        <p class="section-subtitle">Convert your raw exam marks into indicative percentiles based on slot-wise
+                            historical normalization data.</p>
+                    </div>
+                    <a href="/percentile-predictor" class="section-view-all">Percentile Guide &rarr;</a>
+                </div>
                 <div class="predictor-cards-grid">
 
                     <!-- JEE Main Percentile Predictor -->
@@ -2292,9 +2518,14 @@
 
                 <!-- National Level Rank Predictors -->
                 <div id="rank-predictors-national">
-                    <h2 class="section-title">National Level Rank Predictors</h2>
-                    <p class="section-subtitle">Estimate your All India Rank (AIR) based on scores, category, and
-                        historical merit lists.</p>
+                    <div class="section-header-row">
+                        <div>
+                            <h2 class="section-title">National Level Rank Predictors</h2>
+                            <p class="section-subtitle">Estimate your All India Rank (AIR) based on scores, category, and
+                                historical merit lists.</p>
+                        </div>
+                        <a href="/rank-predictor" class="section-view-all">All Rank Predictors &rarr;</a>
+                    </div>
                     <div class="predictor-cards-grid">
 
                         <a href="/exam/jee-main/rank-predictor" class="predictor-card-link">
@@ -2487,11 +2718,41 @@
         <section class="section bg-surface" id="college-predictors">
             <div class="container">
 
+                <!-- Interactive Filter Toolbar for College Predictors -->
+                <div class="predictor-toolbar" aria-label="Filter college predictors">
+                    <div class="predictor-toolbar-top">
+                        <div class="predictor-search-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="search" id="college-predictor-search" class="predictor-search-input" placeholder="Filter 51 college predictors by exam, state, or institute (e.g. MHT CET, NIT, Delhi, REAP)..." aria-label="Filter college predictors">
+                        </div>
+                        <span class="predictor-result-meta" id="college-predictor-count">Showing 51 predictors</span>
+                    </div>
+                    <div class="filter-chips" id="college-state-chips" role="group" aria-label="Filter by region or state">
+                        <button type="button" class="filter-chip active" data-state-filter="all">All (51)</button>
+                        <button type="button" class="filter-chip" data-state-filter="india">National (18)</button>
+                        <button type="button" class="filter-chip" data-state-filter="maharashtra">Maharashtra</button>
+                        <button type="button" class="filter-chip" data-state-filter="karnataka">Karnataka</button>
+                        <button type="button" class="filter-chip" data-state-filter="delhi">Delhi</button>
+                        <button type="button" class="filter-chip" data-state-filter="uttar pradesh">UP</button>
+                        <button type="button" class="filter-chip" data-state-filter="gujarat">Gujarat</button>
+                        <button type="button" class="filter-chip" data-state-filter="rajasthan">Rajasthan</button>
+                        <button type="button" class="filter-chip" data-state-filter="andhra pradesh|telangana">AP &amp; Telangana</button>
+                        <button type="button" class="filter-chip" data-state-filter="tamil nadu">Tamil Nadu</button>
+                        <button type="button" class="filter-chip" data-state-filter="west bengal">West Bengal</button>
+                        <button type="button" class="filter-chip" data-state-filter="kerala|madhya pradesh|haryana|odisha|chandigarh|chhattisgarh|bihar|jharkhand|uttarakhand|assam">More States</button>
+                    </div>
+                </div>
+
                 <!-- National Level College Predictors -->
                 <div id="college-predictors-national">
-                    <h2 class="section-title">National Level College Predictors</h2>
-                    <p class="section-subtitle">Explore admission chances across premier central universities, IITs,
-                        NITs, IIITs, IIMs, and national institutes.</p>
+                    <div class="section-header-row">
+                        <div>
+                            <h2 class="section-title">National Level College Predictors</h2>
+                            <p class="section-subtitle">Explore admission chances across premier central universities, IITs,
+                                NITs, IIITs, IIMs, and national institutes.</p>
+                        </div>
+                        <a href="/college-predictor" class="section-view-all">All College Predictors &rarr;</a>
+                    </div>
                     <div class="predictor-cards-grid">
 
                         <a href="/exam/jee-main/college-predictor" class="predictor-card-link">
@@ -3017,6 +3278,11 @@
                     </div>
                 </div>
 
+                <div class="predictor-empty-state" id="college-predictor-empty">
+                    <p>No college predictors matched your filter. Try a different exam, state, or reset filters.</p>
+                    <button type="button" class="btn btn-primary" id="college-predictor-reset">Show All 51 Predictors</button>
+                </div>
+
             </div>
         </section>
 
@@ -3029,44 +3295,56 @@
                 <div class="services-list">
 
                     <div class="service-box">
-                        <span class="service-icon" aria-hidden="true">
-                            <svg class="icon">
-                                <use href="#icon-list"></use>
-                            </svg>
-                        </span>
+                        <div class="service-box-head">
+                            <span class="service-icon" aria-hidden="true">
+                                <svg class="icon">
+                                    <use href="#icon-list"></use>
+                                </svg>
+                            </span>
+                            <span class="resource-num">01</span>
+                        </div>
                         <h3>Choice Filling Strategy</h3>
                         <p>Learn how to arrange colleges and branch choices in hierarchical dream, realistic, and safe
                             tiers to optimize your allotment outcome.</p>
                     </div>
 
                     <div class="service-box">
-                        <span class="service-icon" aria-hidden="true">
-                            <svg class="icon">
-                                <use href="#icon-check-circle"></use>
-                            </svg>
-                        </span>
+                        <div class="service-box-head">
+                            <span class="service-icon" aria-hidden="true">
+                                <svg class="icon">
+                                    <use href="#icon-check-circle"></use>
+                                </svg>
+                            </span>
+                            <span class="resource-num">02</span>
+                        </div>
                         <h3>Document Checklist</h3>
                         <p>Keep your admission paperwork ready including domicile certificates, category certificates,
                             income proofs, and transfer certificates.</p>
                     </div>
 
                     <div class="service-box">
-                        <span class="service-icon" aria-hidden="true">
-                            <svg class="icon">
-                                <use href="#icon-chart-line"></use>
-                            </svg>
-                        </span>
+                        <div class="service-box-head">
+                            <span class="service-icon" aria-hidden="true">
+                                <svg class="icon">
+                                    <use href="#icon-chart-line"></use>
+                                </svg>
+                            </span>
+                            <span class="resource-num">03</span>
+                        </div>
                         <h3>Reservation &amp; Quota Policies</h3>
                         <p>Understand state-specific vertical (OBC/SC/ST/EWS) and horizontal (Female, PwD, Defence,
                             TFWS) reservation mechanics.</p>
                     </div>
 
                     <div class="service-box">
-                        <span class="service-icon" aria-hidden="true">
-                            <svg class="icon">
-                                <use href="#icon-globe"></use>
-                            </svg>
-                        </span>
+                        <div class="service-box-head">
+                            <span class="service-icon" aria-hidden="true">
+                                <svg class="icon">
+                                    <use href="#icon-globe"></use>
+                                </svg>
+                            </span>
+                            <span class="resource-num">04</span>
+                        </div>
                         <h3>Score Normalization &amp; Percentiles</h3>
                         <p>Understand how multi-shift exam normalization works and how slot difficulty differences
                             translate into fair percentile ranks.</p>
@@ -3223,8 +3501,11 @@
         <!-- SECTION 7: FAQS ACCORDION -->
         <section class="section" id="faqs">
             <div class="container" style="max-width: 860px;">
-                <h2 class="section-title" style="text-align: center; margin-bottom: 2.5rem; padding-left: 0;">Frequently
-                    Asked Questions</h2>
+                <div style="text-align: center; margin-bottom: 2.25rem;">
+                    <span class="section-eyebrow">Common Questions</span>
+                    <h2 class="section-title section-title-centered">Frequently Asked Questions</h2>
+                    <p class="section-subtitle" style="margin: 0 auto;">Quick answers on predictors, accuracy, quotas, and free vs. optional premium access across Famral.</p>
+                </div>
                 <div class="faq-accordion">
 
                     <div class="faq-item active">
@@ -3418,29 +3699,167 @@
         syncFaqHeights();
         window.addEventListener('resize', syncFaqHeights);
 
-        // Hero Quick Search Filter
+        // Hero Quick Search Filter (searches hub shortcuts + all predictor tools on page)
         const heroSearchInput = document.getElementById('hero-quick-search');
+        const heroHubList = document.getElementById('hero-hub-list');
         const heroHubItems = document.querySelectorAll('#hero-hub-list .hero-hub-item');
         const heroHubEmpty = document.getElementById('hero-hub-empty');
-        if (heroSearchInput && heroHubItems.length) {
-            heroSearchInput.addEventListener('input', () => {
-                const q = heroSearchInput.value.trim().toLowerCase();
-                let visibleCount = 0;
-                heroHubItems.forEach(item => {
-                    const isExtra = item.hasAttribute('data-search-extra');
-                    if (!q) {
-                        item.style.display = isExtra ? 'none' : 'flex';
-                        if (!isExtra) visibleCount++;
-                    } else {
-                        const haystack = (item.textContent + ' ' + (item.getAttribute('data-keywords') || '')).toLowerCase();
-                        const match = haystack.includes(q);
-                        item.style.display = match ? 'flex' : 'none';
-                        if (match) visibleCount++;
+        const heroQuickTags = document.querySelectorAll('.hero-quick-tag');
+        const allPredictorCards = Array.from(document.querySelectorAll('.predictor-card-link'));
+
+        function runHeroSearch(rawQuery) {
+            if (!heroHubList) return;
+            const q = rawQuery.trim().toLowerCase();
+
+            // Remove previous dynamic predictor matches
+            heroHubList.querySelectorAll('[data-dynamic-result="true"]').forEach(el => el.remove());
+
+            let visibleCount = 0;
+            const seenHrefs = new Set();
+
+            heroHubItems.forEach(item => {
+                const isExtra = item.hasAttribute('data-search-extra');
+                if (!q) {
+                    item.style.display = isExtra ? 'none' : 'flex';
+                    if (!isExtra) visibleCount++;
+                } else {
+                    const haystack = (item.textContent + ' ' + (item.getAttribute('data-keywords') || '')).toLowerCase();
+                    const match = haystack.includes(q);
+                    item.style.display = match ? 'flex' : 'none';
+                    if (match) {
+                        visibleCount++;
+                        seenHrefs.add(item.getAttribute('href'));
                     }
-                });
-                if (heroHubEmpty) {
-                    heroHubEmpty.style.display = visibleCount === 0 ? 'block' : 'none';
                 }
+            });
+
+            if (q) {
+                let added = 0;
+                for (const card of allPredictorCards) {
+                    if (added >= 6) break;
+                    const href = card.getAttribute('href');
+                    if (seenHrefs.has(href)) continue;
+                    const title = card.querySelector('.predictor-card-title')?.textContent.trim() || '';
+                    const state = card.querySelector('.predictor-card-state')?.textContent.trim() || '';
+                    const desc = card.querySelector('.predictor-card-desc')?.textContent.trim() || '';
+                    const haystack = `${title} ${state} ${desc}`.toLowerCase();
+                    if (haystack.includes(q)) {
+                        seenHrefs.add(href);
+                        const matchEl = document.createElement('a');
+                        matchEl.href = href;
+                        matchEl.className = 'hero-hub-item';
+                        matchEl.setAttribute('data-dynamic-result', 'true');
+                        matchEl.innerHTML = `
+                            <div class="hero-hub-item-left">
+                                <span class="hero-hub-icon" aria-hidden="true">
+                                    <svg class="icon" style="width:17px;height:17px;" stroke-width="2"><use href="#icon-chart-line"></use></svg>
+                                </span>
+                                <div>
+                                    <strong></strong>
+                                    <span></span>
+                                </div>
+                            </div>
+                            <span class="hero-hub-arrow">&rarr;</span>
+                        `;
+                        matchEl.querySelector('strong').textContent = title;
+                        matchEl.querySelector('span:not(.hero-hub-icon):not(.hero-hub-arrow)').textContent = `${state} • ${desc}`;
+                        heroHubList.appendChild(matchEl);
+                        visibleCount++;
+                        added++;
+                    }
+                }
+            }
+
+            if (heroHubEmpty) {
+                heroHubEmpty.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+        }
+
+        if (heroSearchInput && heroHubItems.length) {
+            heroSearchInput.addEventListener('input', () => runHeroSearch(heroSearchInput.value));
+            heroQuickTags.forEach(tag => {
+                tag.addEventListener('click', () => {
+                    const term = tag.getAttribute('data-quick-term') || '';
+                    if (heroSearchInput.value.trim().toLowerCase() === term.toLowerCase()) {
+                        heroSearchInput.value = '';
+                    } else {
+                        heroSearchInput.value = term;
+                    }
+                    runHeroSearch(heroSearchInput.value);
+                    heroSearchInput.focus();
+                });
+            });
+        }
+
+        // College Predictors Live Search & State Chips
+        const collegeSearchInput = document.getElementById('college-predictor-search');
+        const collegeChips = document.querySelectorAll('#college-state-chips .filter-chip');
+        const collegeCountBadge = document.getElementById('college-predictor-count');
+        const collegeEmptyState = document.getElementById('college-predictor-empty');
+        const collegeResetBtn = document.getElementById('college-predictor-reset');
+        const nationalSection = document.getElementById('college-predictors-national');
+        const stateSection = document.getElementById('college-predictors-state');
+        const nationalCards = nationalSection ? Array.from(nationalSection.querySelectorAll('.predictor-card-link')) : [];
+        const stateCards = stateSection ? Array.from(stateSection.querySelectorAll('.predictor-card-link')) : [];
+        let activeStateFilter = 'all';
+
+        function applyCollegePredictorFilter() {
+            const q = (collegeSearchInput ? collegeSearchInput.value : '').trim().toLowerCase();
+            const allowedStates = activeStateFilter === 'all' ? null : activeStateFilter.split('|');
+
+            const filterGroup = (cards, sectionEl) => {
+                let shown = 0;
+                cards.forEach(card => {
+                    const stateText = (card.querySelector('.predictor-card-state')?.textContent || '').trim().toLowerCase();
+                    const fullText = card.textContent.toLowerCase();
+                    const stateMatch = !allowedStates || allowedStates.includes(stateText);
+                    const queryMatch = !q || fullText.includes(q);
+                    const visible = stateMatch && queryMatch;
+                    card.style.display = visible ? 'flex' : 'none';
+                    if (visible) shown++;
+                });
+                if (sectionEl) {
+                    sectionEl.style.display = shown > 0 ? 'block' : 'none';
+                }
+                return shown;
+            };
+
+            const natShown = filterGroup(nationalCards, nationalSection);
+            const stateShown = filterGroup(stateCards, stateSection);
+            const totalShown = natShown + stateShown;
+
+            if (stateSection) {
+                stateSection.style.marginTop = natShown > 0 ? '4rem' : '0';
+            }
+
+            if (collegeCountBadge) {
+                collegeCountBadge.textContent = totalShown === 1 ? 'Showing 1 predictor' : `Showing ${totalShown} predictors`;
+            }
+
+            if (collegeEmptyState) {
+                collegeEmptyState.style.display = totalShown === 0 ? 'block' : 'none';
+            }
+        }
+
+        if (collegeSearchInput) {
+            collegeSearchInput.addEventListener('input', applyCollegePredictorFilter);
+        }
+
+        collegeChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                collegeChips.forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                activeStateFilter = chip.getAttribute('data-state-filter') || 'all';
+                applyCollegePredictorFilter();
+            });
+        });
+
+        if (collegeResetBtn) {
+            collegeResetBtn.addEventListener('click', () => {
+                if (collegeSearchInput) collegeSearchInput.value = '';
+                activeStateFilter = 'all';
+                collegeChips.forEach(c => c.classList.toggle('active', c.getAttribute('data-state-filter') === 'all'));
+                applyCollegePredictorFilter();
             });
         }
     </script>
