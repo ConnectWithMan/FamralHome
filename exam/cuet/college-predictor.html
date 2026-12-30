@@ -174,18 +174,50 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the CUET College Predictor?",
+          "name": "Is the predicted seat guaranteed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The CUET College Predictor is a free tool that estimates your admission chances in top central universities like DU, BHU, and JNU based on your CUET scores or percentile. It uses historical cutoff data to provide accurate predictions."
+            "text": "No, seat allotments are governed by official university bodies (like DU CSAS, BHU Counseling) based on real-time registrations, category-wise vacancies, and locked preferences. This predictor provides logical estimates based on previous year NTA cutoff scores."
           }
         },
         {
           "@type": "Question",
-          "name": "How does category reservation affect CUET cutoffs?",
+          "name": "How does the predictor handle different category relaxations?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Central universities have strict reservation policies (UR, OBC, SC, ST, EWS). The predictor adjusts the effective cutoffs based on the category you select, showing you realistic admission chances for your specific profile."
+            "text": "Cutoffs for OBC-NCL, EWS, SC, ST, and PwD categories are significantly relaxed compared to the Unreserved (UR) category. This tool applies appropriate historical offset point adjustments to simulate seat chances for each specific category."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are women-only colleges handled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Colleges like Lady Shri Ram College (LSR), Miranda House, Gargi, and Maitreyi under DU, and MMV under BHU are exclusive to female candidates. If the gender filter is set to Male/Co-Ed, these colleges are filtered out, while selecting Female unlocks these premium options."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between CUET Score and Percentile modes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CUET Score represents the normalized marks on an 800-point Best-4 scale. Percentile represents your relative standing among candidates. If Percentile is selected, the tool maps the percentile value to an estimated normalized score using non-linear score mappings before processing predictions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I use this predictor if my NTA CUET UG score is out of 1000 or 750?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because revised NTA CUET UG papers carry 250 marks per test (50 compulsory questions), 4 papers sum to 1000 marks and 3 papers sum to 750 marks, whereas BHU and JNU sometimes evaluate language + General Aptitude Test out of 500. Use the Percentile tab for a scale-independent lookup or scale your aggregate score to 800."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to register separately on DU CSAS, BHU CAP, and JNU portals after CUET?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. NTA only conducts CUET UG and declares scores. You must separately apply on each participating university's counselling portal (such as DU CSAS, BHU CAP-UG, JNU UG Portal, and AUD Portal), lock course preferences, and upload category certificates."
           }
         }
       ]
@@ -1720,7 +1752,7 @@
                             University (DU) CSAS Portal
                         </h3>
                         <p style="margin-top: 1.25rem; font-size: 0.975rem; line-height: 1.7;">
-                            DU allocates seats through the **Common Seat Allocation System (CSAS)** in three primary
+                            DU allocates seats through the <strong>Common Seat Allocation System (CSAS)</strong> in three primary
                             phases:
                         </p>
                         <ul class="checklist-list">
@@ -1787,6 +1819,62 @@
                         </ul>
                     </div>
                 </div>
+
+                <!-- Central & State Universities Comparison Matrix -->
+                <div style="margin-top: 2.5rem; overflow-x: auto;">
+                    <h3 style="margin-bottom: 0.75rem; font-size: 1.2rem;">Participating Central &amp; State Universities Comparison (CUET UG 2027)</h3>
+                    <p style="color: var(--text-light); font-size: 0.94rem; margin-bottom: 1rem; line-height: 1.65;">
+                        Unlike our dedicated <a href="/exam/cuet/du-college-predictor" style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">DU College Predictor</a> focused strictly on Delhi University CSAS campuses, this master CUET predictor evaluates merit across multiple participating universities that each use different subject combinations, portals, and fee bands. Remember also that NTA reports normalized scores per individual test paper rather than a single global average across universities — a student applying simultaneously to DU Economics (H), BHU B.Com (H), and JNU Foreign Languages will see three separate programme-specific merit totals computed on each university&rsquo;s counselling dashboard.
+                    </p>
+                    <table style="width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--border-color); font-size: 0.92rem;">
+                        <thead>
+                            <tr style="background: var(--surface-color); text-align: left;">
+                                <th style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">University</th>
+                                <th style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">Counselling Portal &amp; Quota Nuance</th>
+                                <th style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">Merit Subject Formula</th>
+                                <th style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">Approx. Annual UG Tuition</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);"><strong>Delhi University (DU)</strong></td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">DU CSAS — 100% All-India Merit; Christian/Sikh minority in select colleges</td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">1 Language + 3 Class-12 Domains (Program-specific)</td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">₹15,000 – ₹35,000</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);"><strong>Banaras Hindu Univ (BHU)</strong></td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">BHU CAP-UG — 50% BHU Employee Ward / 15% Paid Seats options; MMV women-only</td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">Language + Domains or Accountancy/Business/GAT (stream dependent)</td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">₹3,000 – ₹4,800 (FMC)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);"><strong>JNU, New Delhi</strong></td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">JNU UG Portal — Deprivation points for backward districts &amp; female candidates</td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">English + General Aptitude Test (for B.A. Foreign Languages)</td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">~₹1,200 – ₹2,000</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);"><strong>Jamia Millia Islamia (JMI)</strong></td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">JMI Admission Portal — 50% Muslim Minority Reservation across designated CUET seats</td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">Specific single Domain/GAT subject depending on programme</td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">₹7,200 – ₹15,000</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);"><strong>Allahabad Univ &amp; BBAU</strong></td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">Separate AU / BBAU Samarth Portals — High seat intake across Arts/Commerce/Science</td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">1 Language + 1–2 Domains + General Aptitude Test</td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">₹3,500 – ₹12,000</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.8rem 1rem;"><strong>AUD (Ambedkar Univ Delhi)</strong></td>
+                                <td style="padding: 0.8rem 1rem;">AUD Portal — 85% NCT Delhi Region Reservation (12th passed from Delhi school)</td>
+                                <td style="padding: 0.8rem 1rem;">1 Language + Best Domains or GAT (discipline-specific)</td>
+                                <td style="padding: 0.8rem 1rem;">₹38,000 – ₹48,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </section>
 
@@ -1835,10 +1923,33 @@
                             <i class="fas fa-chevron-down"></i>
                         </div>
                         <div class="faq-answer">
-                            CUET Score represents the actual normalized marks obtained out of 800. Percentile represents
+                            CUET Score represents the normalized marks on an 800-point Best-4 scale. Percentile represents
                             your relative standing among candidates. If Percentile is selected, the tool maps the
                             percentile value to an estimated normalized score using non-linear score mappings before
                             processing predictions.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            How do I use this predictor if my NTA CUET UG score is out of 1000 or 750?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Because revised NTA CUET UG papers carry 250 marks per test (50 compulsory questions), 4 papers
+                            sum to 1000 marks and 3 papers sum to 750 marks, whereas BHU and JNU sometimes evaluate language +
+                            General Aptitude Test out of 500. Use the Percentile tab for a scale-independent lookup or
+                            scale your aggregate score to 800.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Do I need to register separately on DU CSAS, BHU CAP, and JNU portals after CUET?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Yes. NTA only conducts CUET UG and declares scores. You must separately apply on each
+                            participating university&rsquo;s counselling portal (such as DU CSAS, BHU CAP-UG, JNU UG
+                            Portal, and AUD Portal), lock course preferences, and upload category certificates.
                         </div>
                     </div>
                 </div>

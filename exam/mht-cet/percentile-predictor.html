@@ -105,18 +105,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How is MHT CET Percentile Score calculated?",
+          "name": "How does the MHT CET Percentile Predictor calculate my Percentile & State Merit Rank?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MHT CET Percentile Score is calculated using: Percentile = (100 x Number of candidates who scored equal to or less than you) / Total number of candidates in that group. The State Board uses this to rank students for CAP counselling."
+            "text": "The MHT CET Percentile Predictor applies the Maharashtra State percentile normalization formula: Percentile = (100 x Candidates scoring <= you) / Total candidates in that group (PCM or PCB). Estimated State Merit Rank is calibrated from multi-year MHT CET distributions across roughly 3.5-4 lakh PCM applicants."
           }
         },
         {
           "@type": "Question",
-          "name": "What MHT CET percentile is required for COEP Pune or VJTI Mumbai?",
+          "name": "What is the difference between MHT CET Marks, Percentile Score, and State Merit Rank?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For top branches (CSE) at COEP Pune and VJTI Mumbai, General category candidates typically need a percentile of 99.80+ (State Merit Rank within 100-500). OBC candidates can secure these branches with 99.0-99.5 percentile."
+            "text": "MHT CET Marks are raw marks obtained out of 200 (Maths 100 + Physics 50 + Chemistry 50). The Percentile Score (0-100) reflects relative standing within your shift, while State Merit Rank (State CML) is the Maharashtra CAP admission rank generated across all shifts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What MHT CET percentile is needed for COEP Pune or VJTI Mumbai CSE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For COEP Pune CSE (General category), candidates typically need a percentile of 99.90+ (State Rank within 100-300). For VJTI Mumbai CSE, the cutoff is around 99.85+ (State Rank ~200-500). Autonomous institutes like PICT Pune and SPIT Mumbai typically require 98.8-99.6+ percentile for CSE/IT."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does MHT CET CAP counselling work in 2027?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CAP (Centralized Admission Process) is managed by the State CET Cell, Maharashtra across CAP Rounds 1, 2, and 3, followed by Institute Level ACAP/Spot rounds. Maharashtra domicile candidates compete for 85% State Quota seats using MHT CET percentile, whereas OMS candidates compete for 15% All India Quota seats primarily using JEE Main."
           }
         },
         {
@@ -124,7 +140,15 @@
           "name": "Is there negative marking in MHT CET 2027?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No, there is NO negative marking in MHT CET 2027. Each correct answer carries +2 marks for Maths and +1 mark for Physics/Chemistry. Incorrect or unattempted questions carry 0 marks."
+            "text": "No, there is no negative marking in MHT CET 2027. Mathematics carries +2 marks per correct answer and Physics/Chemistry carry +1 mark per correct answer, with zero penalty for wrong responses."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use MHT CET score for colleges outside Maharashtra?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MHT CET scores are primarily used for engineering, pharmacy, and agriculture admissions inside Maharashtra via State CET Cell CAP. Outside Maharashtra, engineering admissions generally rely on JEE Main or respective state CET exams."
           }
         }
       ]
@@ -832,6 +856,55 @@
       </div>
     </section>
 
+    <!-- MHT CET Shift Difficulty Normalization & CAP Counselling Allocation Note -->
+    <section class="section bg-surface" id="mhtcet-cap-strategy" style="border-top: 1px solid var(--border-color);">
+      <div class="container">
+        <div style="max-width: 960px; margin: 0 auto;">
+          <h2 style="margin-bottom: 0.75rem;">MHT CET 2027 Subject Weightage, CAP Quotas &amp; TFWS Tuition Rules</h2>
+          <p style="color: var(--text-light); margin-bottom: 1.75rem; line-height: 1.7;">
+            Unlike JEE Main's equal 100-100-100 subject weightage, MHT CET allocates <strong>50% of total marks to Mathematics alone (50 questions &times; 2 marks = 100)</strong> and 25% each to Physics and Chemistry with zero negative marking. During Maharashtra State CET Cell CAP rounds, check how Home University (HU) vs Other-Than-Home University (OHU) vs State Level seats split across autonomous colleges.
+          </p>
+
+          <div style="overflow-x: auto; border: 1px solid var(--border-color); border-radius: 6px; margin-bottom: 1.5rem; background: #fff;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem;">
+              <thead>
+                <tr style="background: var(--surface-color); border-bottom: 2px solid var(--border-color);">
+                  <th style="padding: 0.85rem 1.2rem;">MHT CET Marks (/200)</th>
+                  <th style="padding: 0.85rem 1.2rem;">Expected Percentile Band</th>
+                  <th style="padding: 0.85rem 1.2rem;">MH State CML Rank Range</th>
+                  <th style="padding: 0.85rem 1.2rem;">Realistic Maharashtra CAP Target</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 0.85rem 1.2rem;"><strong>160 – 200</strong></td>
+                  <td style="padding: 0.85rem 1.2rem;">99.75 – 100%ile</td>
+                  <td style="padding: 0.85rem 1.2rem;">1 – 950</td>
+                  <td style="padding: 0.85rem 1.2rem;">COEP Pune, VJTI Mumbai, ICT Mumbai, PICT Pune, SPIT Mumbai CSE/IT</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 0.85rem 1.2rem;"><strong>135 – 159</strong></td>
+                  <td style="padding: 0.85rem 1.2rem;">98.50 – 99.74%ile</td>
+                  <td style="padding: 0.85rem 1.2rem;">951 – 5,800</td>
+                  <td style="padding: 0.85rem 1.2rem;">Walchand Sangli, VIT Pune, DJ Sanghvi, Cummins Women, PCCOE CSE/ECE</td>
+                </tr>
+                <tr>
+                  <td style="padding: 0.85rem 1.2rem;"><strong>105 – 134</strong></td>
+                  <td style="padding: 0.85rem 1.2rem;">93.00 – 98.49%ile</td>
+                  <td style="padding: 0.85rem 1.2rem;">5,801 – 26,000</td>
+                  <td style="padding: 0.85rem 1.2rem;">GECA Aurangabad, VIIT Pune, Thadomal, FRCRCE, KJSIT, DY Patil Akurdi</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p style="color: var(--text-light); font-size: 0.94rem; line-height: 1.7;">
+            Also note for All-India OMS students: Maharashtra CAP prefers <strong>JEE Main scores ahead of MHT CET</strong> for the 15% All-India quota in unaided colleges, while Govt/Govt-aided autonomous icons (COEP, VJTI, Walchand) remain predominantly reserved for MH State candidates. Compare branch cutoffs using our <a href="/exam/mht-cet/college-predictor" style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">MHT CET College Predictor</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ Section -->
     <section class="section" id="faqs">
       <div class="container">
@@ -843,7 +916,7 @@
               <i class="fas fa-chevron-down"></i>
             </div>
             <div class="faq-answer">
-              The MHT CET Percentile Predictor applies the Maharashtra State percentile normalization method: Percentile = (100 &times; Candidates scoring &le; you) / Total candidates in that group (PCM or PCB). The estimated State Merit Rank is derived from historical percentile-to-rank conversion data calibrated with actual MHT CET results across 2022&ndash;2025, accounting for a total candidate pool of approximately 3.5&ndash;4 lakh PCM group students.
+              The MHT CET Percentile Predictor applies the Maharashtra State percentile normalization method: Percentile = (100 &times; Candidates scoring &le; you) / Total candidates in that group (PCM or PCB). The estimated State Merit Rank is derived from multi-year MHT CET percentile-to-rank conversion distributions calibrated across roughly 3.5&ndash;4 lakh PCM group students.
             </div>
           </div>
           <div class="faq-item">

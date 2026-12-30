@@ -8,7 +8,7 @@
     <meta name="description"
         content="Free DU College Predictor 2027: Predict admission chances in top Delhi University (DU) colleges. Enter CUET score (out of 800) or percentile for instant cutoff-based predictions.">
     <meta name="keywords"
-        content="CUET college predictor, CUET 2027, DU college predictor, Delhi University predictor, BHU predictor, JNU admission predictor, Jamia Millia cutoff, DU CSAS portal predictor, SRCC cutoff 2027, Hindu college cutoff, Miranda House, Lady Shri Ram college, CUET marks vs percentile, CUET choice filling">
+        content="DU college predictor, Delhi University college predictor 2027, DU CSAS portal predictor, CUET DU cutoff 2027, SRCC cutoff 2027, Hindu college cutoff, St Stephen's cutoff, Miranda House, Lady Shri Ram college, SGTB Khalsa, Hansraj college, North Campus South Campus DU">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="author" content="Famral" />
     <meta name="theme-color" content="#6366f1" />
@@ -120,8 +120,8 @@
         "CUET Score based prediction (out of 800)",
         "CUET Percentile mapping mode",
         "Category-wise cutoff adjustment (UR, OBC, SC, ST, EWS, PwD)",
-        "Delhi Domicile vs All India Domicile quota for AUD",
-        "Minority quotas (Christian, Sikh, Muslim)",
+        "DU CSAS Phase 1-3 preference strategy & simulated rank insights",
+        "Minority quotas (Christian at St. Stephen's & JMC; Sikh at SGTB Khalsa & SGGSCC)",
         "Sports/ECA and CW special quotas",
         "Side-by-side college comparison drawer",
         "Choice basket with export functionality for CSAS portal choice locking",
@@ -173,18 +173,50 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is the DU College Predictor?",
+          "name": "Does Delhi University apply a state domicile quota like state universities?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The DU College Predictor is a free tool that estimates your admission chances in Delhi University based on your CUET scores or percentile. It uses historical cutoff data to provide accurate predictions."
+            "text": "No. As a Central University, Delhi University does not reserve seats for Delhi domicile students. Admission is open equally to candidates across India under UR, OBC-NCL, EWS, SC, ST, PwBD, CW, KM, and minority college quotas."
           }
         },
         {
           "@type": "Question",
-          "name": "How does category reservation affect CUET cutoffs?",
+          "name": "Can I reorder my DU CSAS preference list after seeing Simulated Ranks?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Central universities have strict reservation policies (UR, OBC, SC, ST, EWS). The predictor adjusts the effective cutoffs based on the category you select, showing you realistic admission chances for your specific profile."
+            "text": "Yes. Every cycle, DU opens a short preference-edit window right after publishing Simulated Ranks so applicants can safely refine college-course priority before Round 1 allotment locks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Mathematics compulsory for B.Com (Hons) and Economics (Hons) at DU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes for B.A. (Hons) Economics, Mathematics or Applied Mathematics is compulsory. For B.Com (Hons), DU permits either Mathematics/Applied Mathematics OR Accountancy/Book Keeping alongside one language and two additional List-B1/B2 domains."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if I miss DU Round 1 seat acceptance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Failing to accept an allotted DU seat and pay the admission fee within the deadline forfeits that allocation and removes you from standard subsequent CSAS rounds, subject to later spot-round eligibility notices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do recent CUET DU cutoffs reference both 800-mark and 1000-mark scales?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Older CUET UG cycles scored each paper out of 200 marks (making 1 Language + 3 Domains equal 800 total), whereas revised NTA patterns score 50 compulsory questions per paper at 250 marks each (making 4 papers equal 1000 total). Use the CUET Percentile mode in this predictor if you want a scale-neutral estimate across 250-mark papers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which DU colleges offer Women-only or Sikh/Christian Minority quotas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Women-only DU colleges include Miranda House, LSR, Gargi, Maitreyi, Daulat Ram, IPCW, Jesus & Mary, and Kamala Nehru. St. Stephen's and Jesus & Mary reserve 50% seats for Christian candidates, while SGTB Khalsa, SGGSCC, Mata Sundri, and SGND Khalsa reserve seats for Sikh minority candidates."
           }
         }
       ]
@@ -1458,13 +1490,13 @@
                                         placeholder="Enter Marks (e.g., 745)" required min="1" max="800" step="any">
                                 </div>
 
-                                <!-- Domicile -->
+                                <!-- Domicile (All India Merit for Central University DU) -->
                                 <div class="form-group">
-                                    <label for="domicile"><i class="fas fa-location-dot"></i> Regional Domicile</label>
+                                    <label for="domicile"><i class="fas fa-location-dot"></i> Applicant Region (All-India
+                                        Merit)</label>
                                     <select id="domicile" class="form-control">
-                                        <option value="DL" selected>Delhi State Candidate (85% AUD regional quota)
-                                        </option>
-                                        <option value="OS">Outside Delhi (All India Quota)</option>
+                                        <option value="DL" selected>Delhi / NCR Resident (All-India DU Merit)</option>
+                                        <option value="OS">Outside Delhi (All-India DU Merit)</option>
                                     </select>
                                 </div>
 
@@ -1529,9 +1561,9 @@
                                         Quotas</label>
                                     <select id="quota" class="form-control">
                                         <option value="NONE" selected>None (Standard Cutoff Apply)</option>
-                                        <option value="CHRISTIAN">Christian Minority Quota (St. Stephen's etc.)</option>
-                                        <option value="SIKH">Sikh Minority Quota (SGTB Khalsa etc.)</option>
-                                        <option value="MUSLIM">Muslim Minority Quota (JMI, Zakir Husain etc.)</option>
+                                        <option value="CHRISTIAN">Christian Minority Quota (St. Stephen's, JMC)</option>
+                                        <option value="SIKH">Sikh Minority Quota (SGTB Khalsa, SGGSCC)</option>
+                                        <option value="MUSLIM">Supernumerary / Orphan / Single Girl Child</option>
                                         <option value="SPORTS">ECA / Sports Quota Seat Allocation</option>
                                         <option value="CW">CW Quota (Armed Forces Personnel Wards)</option>
                                     </select>
@@ -1746,6 +1778,44 @@
                         </ul>
                     </div>
                 </div>
+
+                <!-- DU CSAS Score Bands & Course Subject Combination Matrix -->
+                <div style="margin-top: 2.5rem; overflow-x: auto;">
+                    <h3 style="margin-bottom: 0.75rem; font-size: 1.2rem;">DU Campus Cutoff Tiers &amp; Mandatory Subject Combinations</h3>
+                    <p style="color: var(--text-light); font-size: 0.94rem; margin-bottom: 1rem; line-height: 1.65;">
+                        Note on scoring scale: Most DU Hons programmes compute Best-4 merit across <strong>1 List-A Language + 3 Class-12-matched List-B Domains</strong>. Where NTA runs 50 compulsory questions at 250 marks/paper (1,000 Best-4 total) rather than the historical 200 marks/paper (800 Best-4 total), enter your <strong>CUET Percentile</strong> tab above for scale-neutral mapping or convert proportionally (<code>(Score &divide; Max) &times; 800</code>). Beyond standard category and women&rsquo;s college rules, DU allocates supernumerary seats for Armed Forces Wards (CW), Kashmiri Migrants (KM), Single Girl Child, Orphan Quota, and Performance-Based ECA/Sports trials (up to 75% weightage for certificates/trials plus 25% CUET merit).
+                    </p>
+                    <table style="width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--border-color); font-size: 0.92rem;">
+                        <thead>
+                            <tr style="background: var(--surface-color); text-align: left;">
+                                <th style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">DU Campus Tier</th>
+                                <th style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">Flagship Colleges</th>
+                                <th style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">Typical UR Equivalence (800-Scale / Percentile)</th>
+                                <th style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">Mandatory Subject Mapping Examples</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);"><strong>Tier 1 North &amp; Top South</strong></td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">SRCC, Hindu, St. Stephen&rsquo;s, LSR, Miranda House, Hansraj, KMC, Venky</td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">755 – 792 / 800 (98.5 – 99.9%ile)</td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">Economics (H): Language + Maths/App. Maths + 2 B1/B2 domains; B.Com (H): Language + Maths or Accountancy + 2 domains</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);"><strong>Tier 2 Prime South &amp; Minority</strong></td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">Ramjas, SGTB Khalsa, Gargi, ARSD, Daulat Ram, JMC, SBSC, SGGSCC</td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">710 – 755 / 800 (95.5 – 98.5%ile)</td>
+                                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">BMS / BBA (FIA): Any 1 Language + Maths/App. Maths + Section III General Aptitude Test; B.Sc (H) CS: Language + Maths + 2 domains</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.8rem 1rem;"><strong>Tier 3 Off-Campus &amp; Evening/Prog</strong></td>
+                                <td style="padding: 0.8rem 1rem;">DDU, KMV, Ramanujan, PGDAV, Shivaji, CVS, Aryabhatta, Deshbandhu</td>
+                                <td style="padding: 0.8rem 1rem;">615 – 710 / 800 (86.0 – 95.5%ile)</td>
+                                <td style="padding: 0.8rem 1rem;">B.A. Program: Either 1 Lang + 3 B1/B2 domains OR 1 Lang + 1 B1/B2 + General Test (DU takes whichever score is higher)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </section>
 
@@ -1778,7 +1848,7 @@
                             <i class="fas fa-chevron-down"></i>
                         </div>
                         <div class="faq-answer">
-                            Yes for B.A. (Hons) Economics, Mathematics/Applied Mathematics is compulsory. For B.Com (Hons), DU permits either Mathematics/Applied Mathematics OR Accountancy/Book Keeping alongside one language and two additional List-B1/B2 domains.
+                            Yes for B.A. (Hons) Economics, Mathematics or Applied Mathematics is compulsory. For B.Com (Hons), DU permits either Mathematics/Applied Mathematics OR Accountancy/Book Keeping alongside one language and two additional List-B1/B2 domains.
                         </div>
                     </div>
                     <div class="faq-item">
@@ -1788,6 +1858,24 @@
                         </div>
                         <div class="faq-answer">
                             Failing to accept an allotted DU seat and pay the admission fee within the deadline forfeits that allocation and removes you from standard subsequent CSAS rounds (subject to later spot-round eligibility notices).
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Why do recent CUET DU cutoffs reference both 800-mark and 1000-mark scales?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Older CUET UG cycles scored each paper out of 200 marks (making 1 Language + 3 Domains equal 800 total), whereas revised NTA patterns score 50 compulsory questions per paper at 250 marks each (making 4 papers equal 1000 total). Use the CUET Percentile mode in this predictor if you want a scale-neutral estimate across 250-mark papers.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Which DU colleges offer Women-only or Sikh/Christian Minority quotas?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Women-only DU colleges include Miranda House, LSR, Gargi, Maitreyi, Daulat Ram, IPCW, Jesus &amp; Mary, and Kamala Nehru. St. Stephen&rsquo;s and Jesus &amp; Mary reserve 50% seats for Christian candidates, while SGTB Khalsa, SGGSCC, Mata Sundri, and SGND Khalsa reserve seats for Sikh minority candidates.
                         </div>
                     </div>
                 </div>
@@ -2515,227 +2603,242 @@
                 ]
             },
             {
-                id: "bhu-fmc",
-                name: "Faculty of Main Campus (FMC), BHU",
-                university: "Banaras Hindu University (BHU)",
-                city: "Varanasi",
-                established: 1916,
-                rating: 4.7,
-                nirfRank: 11,
-                avgPlacement: "6.8 LPA",
-                highestPlacement: "22.0 LPA",
-                fees: "₹4,500 / year",
-                type: "central",
-                genderAllowed: "Co-Ed",
-                pros: [
-                    "Historic sprawling central university campus in Varanasi",
-                    "Extremely low hostel and study fees",
-                    "Rich academic resources and high class library systems"
-                ],
-                cons: [
-                    "Traditional curriculum setup",
-                    "Placements are moderate for general humanities streams"
-                ],
-                branches: [
-                    { code: "BCOM", name: "B.Com (Hons)", baseCutoff: 650, hasGas: true },
-                    { code: "BSC_PCM", name: "B.Sc (Hons) Mathematics", baseCutoff: 620, hasGas: true },
-                    { code: "POLSCI", name: "B.A. (Hons) Social Sciences", baseCutoff: 610, hasGas: true }
-                ]
-            },
-            {
-                id: "bhu-mmv",
-                name: "Mahila Mahavidyalaya (MMV), BHU",
-                university: "Banaras Hindu University (BHU)",
-                city: "Varanasi",
-                established: 1947,
-                rating: 4.5,
-                nirfRank: 15,
-                avgPlacement: "5.5 LPA",
-                highestPlacement: "16.0 LPA",
-                fees: "₹4,200 / year",
-                type: "central",
-                genderAllowed: "Female",
-                pros: [
-                    "Women-only college located inside safety of BHU main campus",
-                    "Excellent research facilities and low fees",
-                    "Dedicated hostel wings"
-                ],
-                cons: [
-                    "Strict curfew hours",
-                    "Fewer independent tech placements"
-                ],
-                branches: [
-                    { code: "BSC_PCM", name: "B.Sc (Hons) Mathematics", baseCutoff: 590, hasGas: true },
-                    { code: "POLSCI", name: "B.A. (Hons) Social Sciences", baseCutoff: 580, hasGas: true }
-                ]
-            },
-            {
-                id: "jnu",
-                name: "School of Language Studies, JNU",
-                university: "Jawaharlal Nehru University (JNU)",
-                city: "Delhi",
-                established: 1969,
-                rating: 4.8,
-                nirfRank: 2,
-                avgPlacement: "6.2 LPA",
-                highestPlacement: "16.0 LPA",
-                fees: "₹1,200 / year",
-                type: "central",
-                genderAllowed: "Co-Ed",
-                pros: [
-                    "Legendary institution for language and research programs",
-                    "Vibrant intellectual and debates culture",
-                    "Nominal fee structure (under ₹1500 per year)"
-                ],
-                cons: [
-                    "Politics can lead to campus disturbances",
-                    "Limited undergraduate branch choices"
-                ],
-                branches: [
-                    { code: "ENGLISH", name: "B.A. (Hons) English", baseCutoff: 720, hasGas: true },
-                    { code: "ENGLISH", name: "B.A. (Hons) Foreign Languages", baseCutoff: 705, hasGas: true }
-                ]
-            },
-            {
-                id: "jmi",
-                name: "Jamia Millia Islamia",
-                university: "Jamia Millia Islamia (JMI)",
-                city: "Delhi",
-                established: 1920,
-                rating: 4.6,
-                nirfRank: 3,
-                avgPlacement: "7.2 LPA",
-                highestPlacement: "25.0 LPA",
-                fees: "₹14,000 / year",
-                type: "central",
-                genderAllowed: "Co-Ed",
-                pros: [
-                    "Superb NAAC score and central university credentials",
-                    "Excellent placement training cells",
-                    "Strong focus on competitive exam prep"
-                ],
-                cons: [
-                    "Has 50% Muslim reservation (competes hard for open category)",
-                    "Restricted local campus area"
-                ],
-                branches: [
-                    { code: "POLSCI", name: "B.A. (Hons) Political Science", baseCutoff: 715, hasGas: true },
-                    { code: "ECON", name: "B.A. (Hons) Economics", baseCutoff: 710, hasGas: true },
-                    { code: "BSC_CS", name: "B.Sc (Hons) Computer Science", baseCutoff: 730, hasGas: true }
-                ]
-            },
-            {
-                id: "au",
-                name: "University Departments, AU",
-                university: "University of Allahabad (AU)",
-                city: "Prayagraj",
-                established: 1887,
-                rating: 4.1,
-                nirfRank: 120,
-                avgPlacement: "4.0 LPA",
-                highestPlacement: "11.0 LPA",
-                fees: "₹3,500 / year",
-                type: "central",
-                genderAllowed: "Co-Ed",
-                pros: [
-                    "Historically known as 'Oxford of the East'",
-                    "Great coaching hub for civil services aspirants",
-                    "Very economical boarding and lodge costs"
-                ],
-                cons: [
-                    "Slower updating syllabus",
-                    "Corporate placement footprints are low"
-                ],
-                branches: [
-                    { code: "POLSCI", name: "B.A. (Hons) Program", baseCutoff: 570, hasGas: true },
-                    { code: "BCOM", name: "B.Com (Hons)", baseCutoff: 580, hasGas: true },
-                    { code: "BSC_PCM", name: "B.Sc (Hons) Physics", baseCutoff: 560, hasGas: true }
-                ]
-            },
-            {
-                id: "bbau",
-                name: "Babasaheb Bhimrao Ambedkar University",
-                university: "Babasaheb Bhimrao Ambedkar Univ (BBAU)",
-                city: "Lucknow",
-                established: 1996,
-                rating: 4.1,
-                nirfRank: 101,
-                avgPlacement: "4.2 LPA",
-                highestPlacement: "12.0 LPA",
-                fees: "₹9,000 / year",
-                type: "central",
-                genderAllowed: "Co-Ed",
-                pros: [
-                    "Fast growing central university infrastructure",
-                    "Strong reservation support for SC/ST and minorities",
-                    "Calm campus environment in Lucknow"
-                ],
-                cons: [
-                    "Limited choice of tech-oriented corporate recruiters",
-                    "Average hostels"
-                ],
-                branches: [
-                    { code: "BSC_CS", name: "Bachelor of Business Administration (BBA)", baseCutoff: 550, hasGas: true },
-                    { code: "BCOM", name: "B.Com (Hons)", baseCutoff: 530, hasGas: true },
-                    { code: "BSC_CS", name: "B.Sc (Hons) Information Technology", baseCutoff: 510, hasGas: true }
-                ]
-            },
-            {
-                id: "aud",
-                name: "School of Undergraduate Studies, AUD",
-                university: "Dr. B.R. Ambedkar University Delhi (AUD)",
-                city: "Delhi",
-                established: 2008,
-                rating: 4.2,
-                nirfRank: 115,
-                avgPlacement: "4.8 LPA",
-                highestPlacement: "11.5 LPA",
-                fees: "₹45,000 / year",
-                type: "state",
-                genderAllowed: "Co-Ed",
-                pros: [
-                    "Excellent curriculum for Psychology and Social Sciences",
-                    "85% regional reservation benefit for Delhi residents",
-                    "Interactive classrooms and active faculty support"
-                ],
-                cons: [
-                    "Significantly higher fee structures than DU",
-                    "Small multi-campus setups"
-                ],
-                branches: [
-                    { code: "PSYCH", name: "B.A. (Hons) Psychology", baseCutoff: 735, hasGas: true },
-                    { code: "ECON", name: "B.A. (Hons) Economics", baseCutoff: 720, hasGas: true },
-                    { code: "ENGLISH", name: "B.A. (Hons) English", baseCutoff: 705, hasGas: true },
-                    { code: "BAPROG", name: "B.A. Program (Psychology + Econ)", baseCutoff: 690, hasGas: true }
-                ]
-            },
-            {
-                id: "gargi",
-                name: "Gargi College",
+                id: "sbsc",
+                name: "Shaheed Bhagat Singh College (SBSC)",
                 university: "University of Delhi (DU)",
-                city: "Delhi (South Campus)",
+                city: "Delhi (South Campus / Sheikh Sarai)",
                 established: 1967,
-                rating: 4.6,
-                nirfRank: 31,
-                avgPlacement: "6.5 LPA",
-                highestPlacement: "21.0 LPA",
+                rating: 4.5,
+                nirfRank: 39,
+                avgPlacement: "6.4 LPA",
+                highestPlacement: "23.0 LPA",
                 fees: "₹18,000 / year",
                 type: "central",
-                genderAllowed: "Female",
+                genderAllowed: "Co-Ed",
                 pros: [
-                    "Vibrant and extremely active student cultural societies",
-                    "Strong faculty for Applied Psychology and Sciences",
-                    "Spacious campus in a prime South Delhi area"
+                    "Renowned for B.Com (Hons) and Economics in South Campus",
+                    "Strong Deloitte, EY, KPMG, and PwC commerce placements",
+                    "Vibrant placement cell and active finance societies"
                 ],
                 cons: [
-                    "Hostel facility is not available",
-                    "Large batch sizes for B.Com (Prog)"
+                    "No on-campus hostel accommodation",
+                    "Strict internal attendance enforcement"
                 ],
                 branches: [
                     { code: "BCOM", name: "B.Com (Hons)", baseCutoff: 745, hasGas: true },
-                    { code: "PSYCH", name: "B.A. (Hons) Applied Psychology", baseCutoff: 755, hasGas: true },
-                    { code: "PHILOSOPHY", name: "B.A. (Hons) Philosophy", baseCutoff: 710, hasGas: true },
-                    { code: "BSC_BIO", name: "B.Sc (Hons) Botany", baseCutoff: 690, hasGas: true }
+                    { code: "ECON", name: "B.A. (Hons) Economics", baseCutoff: 738, hasGas: true },
+                    { code: "POLSCI", name: "B.A. (Hons) Political Science", baseCutoff: 720, hasGas: true },
+                    { code: "SOCIO_GEO", name: "B.A. (Hons) Geography", baseCutoff: 705, hasGas: true }
+                ]
+            },
+            {
+                id: "sggscc",
+                name: "Sri Guru Gobind Singh College of Commerce (SGGSCC)",
+                university: "University of Delhi (DU)",
+                city: "Delhi (Off Campus / Pitampura)",
+                established: 1984,
+                rating: 4.6,
+                nirfRank: 32,
+                avgPlacement: "6.9 LPA",
+                highestPlacement: "32.0 LPA",
+                fees: "₹35,000 / year",
+                type: "central",
+                genderAllowed: "Co-Ed",
+                pros: [
+                    "Among DU's finest commerce & management campuses with BMS and B.Com (H)",
+                    "50% Sikh Minority Quota available",
+                    "Excellent Pitampura infrastructure and corporate recruitment"
+                ],
+                cons: [
+                    "Limited campus hostel capacity",
+                    "Slightly higher professional-course fee for BMS & BBE"
+                ],
+                branches: [
+                    { code: "BCOM", name: "B.Com (Hons)", baseCutoff: 750, hasGas: true },
+                    { code: "BMS", name: "Bachelor of Management Studies (BMS)", baseCutoff: 742, hasGas: true },
+                    { code: "ECON", name: "B.A. (Hons) Economics", baseCutoff: 740, hasGas: true },
+                    { code: "BBA_BBE", name: "B.A. (Hons) Business Economics (BBE)", baseCutoff: 728, hasGas: true },
+                    { code: "BSC_CS", name: "B.Sc (Hons) Computer Science", baseCutoff: 715, hasGas: true }
+                ]
+            },
+            {
+                id: "kmv",
+                name: "Keshav Mahavidyalaya",
+                university: "University of Delhi (DU)",
+                city: "Delhi (Off Campus / Pitampura)",
+                established: 1994,
+                rating: 4.3,
+                nirfRank: 95,
+                avgPlacement: "5.4 LPA",
+                highestPlacement: "21.5 LPA",
+                fees: "₹28,000 / year",
+                type: "central",
+                genderAllowed: "Co-Ed",
+                pros: [
+                    "Strong BMS, B.Sc (Hons) Computer Science, and Psychology faculty",
+                    "Girls hostel facility available on campus",
+                    "Good Metro connectivity (Rithala / Pitampura line)"
+                ],
+                cons: [
+                    "Smaller campus area compared to North Campus colleges",
+                    "Fewer humanities honours combinations"
+                ],
+                branches: [
+                    { code: "BMS", name: "Bachelor of Management Studies (BMS)", baseCutoff: 720, hasGas: true },
+                    { code: "BSC_CS", name: "B.Sc (Hons) Computer Science", baseCutoff: 705, hasGas: true },
+                    { code: "BCOM", name: "B.Com (Hons)", baseCutoff: 725, hasGas: true },
+                    { code: "PSYCH", name: "B.A. (Hons) Psychology", baseCutoff: 735, hasGas: true },
+                    { code: "STAT_MATH", name: "B.Sc (Hons) Mathematics", baseCutoff: 695, hasGas: true }
+                ]
+            },
+            {
+                id: "drc",
+                name: "Daulat Ram College (DRC)",
+                university: "University of Delhi (DU)",
+                city: "Delhi (North Campus)",
+                established: 1960,
+                rating: 4.5,
+                nirfRank: 26,
+                avgPlacement: "6.1 LPA",
+                highestPlacement: "21.0 LPA",
+                fees: "₹22,000 / year",
+                type: "central",
+                genderAllowed: "Female",
+                pros: [
+                    "Located right inside DU North Campus with dedicated girls hostel",
+                    "High academic reputation for Psychology, Commerce, and Life Sciences",
+                    "Close proximity to Kamla Nagar and Vishwavidyalaya Metro"
+                ],
+                cons: [
+                    "Very high cutoffs for General/UR humanities & psychology seats",
+                    "Older wing classrooms in parts of the complex"
+                ],
+                branches: [
+                    { code: "PSYCH", name: "B.A. (Hons) Psychology", baseCutoff: 760, hasGas: true },
+                    { code: "ECON", name: "B.A. (Hons) Economics", baseCutoff: 750, hasGas: true },
+                    { code: "BCOM", name: "B.Com (Hons)", baseCutoff: 748, hasGas: true },
+                    { code: "POLSCI", name: "B.A. (Hons) Political Science", baseCutoff: 745, hasGas: true },
+                    { code: "BSC_BIO", name: "B.Sc (Hons) Biochemistry", baseCutoff: 700, hasGas: true }
+                ]
+            },
+            {
+                id: "ipcw",
+                name: "Indraprastha College for Women (IPCW)",
+                university: "University of Delhi (DU)",
+                city: "Delhi (North Campus / Civil Lines)",
+                established: 1924,
+                rating: 4.5,
+                nirfRank: 101,
+                avgPlacement: "5.8 LPA",
+                highestPlacement: "22.0 LPA",
+                fees: "₹26,000 / year",
+                type: "central",
+                genderAllowed: "Female",
+                pros: [
+                    "Oldest women's college of Delhi University (est. 1924) with heritage campus",
+                    "On-campus hostel accommodation near Civil Lines Metro",
+                    "Outstanding Psychology, Mass Media, English & CS departments"
+                ],
+                cons: [
+                    "Strict gate and hostel discipline timings",
+                    "Higher fee for self-financed computer science labs"
+                ],
+                branches: [
+                    { code: "PSYCH", name: "B.A. (Hons) Psychology", baseCutoff: 755, hasGas: true },
+                    { code: "ENGLISH", name: "B.A. (Hons) English", baseCutoff: 740, hasGas: true },
+                    { code: "ECON", name: "B.A. (Hons) Economics", baseCutoff: 742, hasGas: true },
+                    { code: "BCOM", name: "B.Com (Hons)", baseCutoff: 740, hasGas: true },
+                    { code: "BSC_CS", name: "B.Sc (Hons) Computer Science", baseCutoff: 710, hasGas: true }
+                ]
+            },
+            {
+                id: "pgdav",
+                name: "PGDAV College",
+                university: "University of Delhi (DU)",
+                city: "Delhi (South Campus / Nehru Nagar)",
+                established: 1957,
+                rating: 4.2,
+                nirfRank: 97,
+                avgPlacement: "5.1 LPA",
+                highestPlacement: "20.0 LPA",
+                fees: "₹15,000 / year",
+                type: "central",
+                genderAllowed: "Co-Ed",
+                pros: [
+                    "Very affordable annual fees for B.Com (H), Statistics, and CS",
+                    "Large playground and direct Ring Road / Vinobapuri Metro access",
+                    "Realistic target across rounds 2–3 and CSAS Spot allocations"
+                ],
+                cons: [
+                    "No hostel facility",
+                    "Higher student density in B.Com Program and B.A. Program"
+                ],
+                branches: [
+                    { code: "BCOM", name: "B.Com (Hons)", baseCutoff: 705, hasGas: true },
+                    { code: "STAT_MATH", name: "B.Sc (Hons) Statistics", baseCutoff: 700, hasGas: true },
+                    { code: "BSC_CS", name: "B.Sc (Hons) Computer Science", baseCutoff: 690, hasGas: true },
+                    { code: "ECON", name: "B.A. (Hons) Economics", baseCutoff: 695, hasGas: true },
+                    { code: "POLSCI", name: "B.A. (Hons) Political Science", baseCutoff: 685, hasGas: true }
+                ]
+            },
+            {
+                id: "ramanujan",
+                name: "Ramanujan College",
+                university: "University of Delhi (DU)",
+                city: "Delhi (South Campus / Kalkaji)",
+                established: 1958,
+                rating: 4.4,
+                nirfRank: 37,
+                avgPlacement: "5.5 LPA",
+                highestPlacement: "21.0 LPA",
+                fees: "₹24,000 / year",
+                type: "central",
+                genderAllowed: "Co-Ed",
+                pros: [
+                    "Strong NIRF standing (#37) with modern labs in Kalkaji",
+                    "Offers sought-after BMS, Applied Psychology, and Statistics Hons",
+                    "Active FDP/research cells and corporate placement drives"
+                ],
+                cons: [
+                    "No hostel inside campus",
+                    "Relatively compact campus adjacent to Deshbandhu College"
+                ],
+                branches: [
+                    { code: "BMS", name: "Bachelor of Management Studies (BMS)", baseCutoff: 715, hasGas: true },
+                    { code: "PSYCH", name: "B.A. (Hons) Applied Psychology", baseCutoff: 730, hasGas: true },
+                    { code: "BCOM", name: "B.Com (Hons)", baseCutoff: 722, hasGas: true },
+                    { code: "STAT_MATH", name: "B.Sc (Hons) Statistics", baseCutoff: 710, hasGas: true },
+                    { code: "BSC_CS", name: "B.Sc (Hons) Computer Science", baseCutoff: 705, hasGas: true }
+                ]
+            },
+            {
+                id: "shivaji",
+                name: "Shivaji College",
+                university: "University of Delhi (DU)",
+                city: "Delhi (West Campus / Raja Garden)",
+                established: 1961,
+                rating: 4.3,
+                nirfRank: 69,
+                avgPlacement: "5.0 LPA",
+                highestPlacement: "20.0 LPA",
+                fees: "₹19,000 / year",
+                type: "central",
+                genderAllowed: "Co-Ed",
+                pros: [
+                    "Green 10-acre West Delhi campus near Ramesh Nagar / Punjabi Bagh",
+                    "Well-equipped science labs for Physics, Chemistry, Biochemistry & Maths",
+                    "Accessible cutoffs for B.Sc (H) and B.A. Program aspirants"
+                ],
+                cons: [
+                    "No hostel accommodation on campus",
+                    "Lacks direct corporate proximity compared to South/North hubs"
+                ],
+                branches: [
+                    { code: "BCOM", name: "B.Com (Hons)", baseCutoff: 700, hasGas: true },
+                    { code: "ECON", name: "B.A. (Hons) Economics", baseCutoff: 692, hasGas: true },
+                    { code: "BSC_PCM", name: "B.Sc (Hons) Physics", baseCutoff: 650, hasGas: true },
+                    { code: "BSC_BIO", name: "B.Sc (Hons) Biochemistry", baseCutoff: 675, hasGas: true },
+                    { code: "BAPROG", name: "B.A. Program", baseCutoff: 645, hasGas: true }
                 ]
             },
             {

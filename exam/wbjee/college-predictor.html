@@ -145,18 +145,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How does the WBJEE Domicile rule affect Jadavpur University admissions?",
+          "name": "Is the predicted seat guaranteed in WBJEE rounds?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Jadavpur University reserves 90% of its engineering seats for candidates holding West Bengal Domicile (Home State). Non-domicile candidates (Other State) can compete only for General/All India seats, which have significantly more competitive closing ranks."
+            "text": "No, seat allotments are governed by official WBJEE Board algorithms based on locked choices, vacancy lists, and seat quotas. This predictor provides statistical chances using historical opening/closing ranks."
           }
         },
         {
           "@type": "Question",
-          "name": "What is the Tuition Fee Waiver (TFW) scheme in WBJEE?",
+          "name": "What is the difference between GMR and PMR in WBJEE?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "TFW is a merit-cum-means quota reserved for West Bengal domicile students with low family income. Candidates admitted under TFW get their academic tuition fees completely waived, making engineering extremely affordable even at top private institutions."
+            "text": "GMR (General Merit Rank) is based on performance in Physics, Chemistry, and Mathematics, and is used for admissions into B.Tech/B.E. engineering degrees. PMR (Pharmacy Merit Rank) is calculated using Physics, Chemistry, and Biology/Mathematics scores and regulates B.Pharm admissions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the tool filter out colleges not compatible with selected ranks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If a college's adjusted closing cutoff rank is significantly lower (more demanding) than the candidate's input rank (specifically, if your rank exceeds the cutoff by more than 35%), it is automatically filtered out as unlikely to keep your results clean."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the Tuition Fee Waiver (TFW) scheme work for private institutions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under the TFW scheme, the tuition fee is completely waived in both government and private colleges. However, candidates still have to pay other nominal components like library fee, caution deposits, and exam fees."
           }
         }
       ]
@@ -1780,7 +1796,7 @@
               <i class="fas fa-arrows-split-up-and-left" style="color: var(--primary-color);"></i> Understanding GMR vs PMR Cutoffs
             </h3>
             <p style="margin-top: 1.25rem; font-size: 0.95rem; line-height: 1.7; color: var(--text-light);">
-              Your **General Merit Rank (GMR)** handles B.Tech/B.E. counseling admissions. It includes mathematics as a heavy scaling parameter alongside physics and chemistry. The **Pharmacy Merit Rank (PMR)** regulates specialized pharmacy courses (B.Pharm) in West Bengal. A pharmacy college predictor uses the PMR list exclusively, ensuring correct placement records.
+              Your <strong>General Merit Rank (GMR)</strong> handles B.Tech/B.E. counseling admissions. It includes mathematics as a heavy scaling parameter alongside physics and chemistry. The <strong>Pharmacy Merit Rank (PMR)</strong> regulates specialized pharmacy courses (B.Pharm) in West Bengal. A pharmacy college predictor uses the PMR list exclusively, ensuring correct placement records.
             </p>
           </div>
           <div class="content-card">
@@ -1788,9 +1804,47 @@
               <i class="fas fa-hand-holding-dollar" style="color: var(--primary-color);"></i> Tuition Fee Waiver (TFW) Rules
             </h3>
             <p style="margin-top: 1.25rem; font-size: 0.95rem; line-height: 1.7; color: var(--text-light);">
-              To qualify for a **Tuition Fee Waiver (TFW)** seat in West Bengal, candidates must hold a West Bengal Domicile, meet specific family annual income limits (typically less than ₹2.5 Lakhs), and apply during standard registrations. TFW seats represent a 5% supernumerary quota per branch. While they lower the academic fees to zero at government colleges, TFW cutoffs are extremely competitive.
+              To qualify for a <strong>Tuition Fee Waiver (TFW)</strong> seat in West Bengal, candidates must hold a West Bengal Domicile, meet specific family annual income limits (typically less than ₹2.5 Lakhs), and apply during standard registrations. TFW seats represent a 5% supernumerary quota per branch. While they lower the academic fees to zero at government colleges, TFW cutoffs are extremely competitive.
             </p>
           </div>
+        </div>
+
+        <!-- WBJEE 2027 Campus Tier & ROI Breakdown -->
+        <div style="margin-top: 2.5rem; overflow-x: auto;">
+          <h3 style="margin-bottom: 0.75rem; font-size: 1.2rem; color: var(--text-dark);">WBJEE 2027 Campus Tiers, 90% Home State Quotas &amp; Fee Matrix</h3>
+          <p style="color: var(--text-light); font-size: 0.94rem; margin-bottom: 1rem; line-height: 1.65;">
+            Unlike private engineering colleges under WBJEEB where All-India candidates compete openly for the majority of seats without WB domicile, <strong>Jadavpur University, Calcutta University, Kalyani (KGEC), and Jalpaiguri (JGEC)</strong> reserve 90% of B.E./B.Tech intake for West Bengal Domicile holders (with 10 years+ continuous residency or WB parental domicile proof via Proforma A1/A2/B).
+          </p>
+          <table style="width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--border-color); font-size: 0.92rem;">
+            <thead>
+              <tr style="background: var(--surface-color); text-align: left;">
+                <th style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">WBJEE Campus Tier</th>
+                <th style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">Key Institutes</th>
+                <th style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">Domicile &amp; Intake Policy</th>
+                <th style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">Approx. 4-Yr Tuition &amp; Open GMR (CSE)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);"><strong>State Flagships</strong></td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">Jadavpur University (JU), Univ. of Calcutta (CU), KGEC Kalyani, JGEC Jalpaiguri</td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">90% WB Domicile / 10% All-India (strictly GMR merit)</td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">~₹20,000 – ₹50,000 total | GMR 1 – 2,200</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);"><strong>Top Autonomous Private (Kolkata)</strong></td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">IEM Salt Lake, Heritage Inst. (HITK), Techno Main Salt Lake</td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">90% WBJEE + 10% JEE Main All-India quota</td>
+                <td style="padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-color);">~₹4.5L – ₹6.8L total | GMR 1,500 – 9,000</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.8rem 1rem;"><strong>Strong Regional &amp; Private</strong></td>
+                <td style="padding: 0.8rem 1rem;">MAKAUT In-house, Haldia (HIT), Narula (NIT), Netaji Subhash (NSEC), RCCIIT</td>
+                <td style="padding: 0.8rem 1rem;">No WB domicile bar for regular seats; TFW strictly WB domicile</td>
+                <td style="padding: 0.8rem 1rem;">~₹3.8L – ₹5.5L total | GMR 7,000 – 32,000</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
