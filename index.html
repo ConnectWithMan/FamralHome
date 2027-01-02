@@ -280,6 +280,20 @@
             color: inherit;
         }
 
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 2px;
+        }
+
+        .hero a:focus-visible,
+        .hero button:focus-visible,
+        .hero input:focus-visible,
+        .cta a:focus-visible {
+            outline-color: var(--saffron);
+        }
+
         /* Layout Utilities */
         .container {
             max-width: 1260px;
@@ -350,23 +364,24 @@
         }
 
         .section-title {
-            font-size: clamp(1.38rem, 2.6vw, 1.9rem);
+            font-size: clamp(1.55rem, 3vw, 2.2rem);
             font-weight: 800;
             color: var(--navy);
-            letter-spacing: -0.02em;
+            letter-spacing: -0.03em;
             margin-bottom: 0.55rem;
             position: relative;
-            padding-left: 0.95rem;
+            padding-left: 1.05rem;
+            line-height: 1.15;
         }
 
         .section-title::before {
             content: '';
             position: absolute;
             left: 0;
-            top: 0.16em;
-            bottom: 0.16em;
-            width: 4px;
-            background: var(--blue);
+            top: 0.12em;
+            bottom: 0.12em;
+            width: 5px;
+            background: linear-gradient(180deg, var(--blue) 0%, #5b78f6 70%, var(--saffron) 100%);
             border-radius: 999px;
         }
 
@@ -494,34 +509,66 @@
             border-color: #ffffff;
         }
 
-        /* Hero Section (Deep Navy Mesh System) */
+        /* Hero Section (Bold Architectural Dark Navy + Grid Overlay) */
         .hero {
             text-align: left;
-            padding: 3.45rem 0 5.3rem;
+            padding: 3.8rem 0 5.9rem;
             background:
-                radial-gradient(ellipse 75% 65% at 82% 10%, rgba(36, 71, 214, 0.5), transparent 62%),
-                radial-gradient(ellipse 50% 40% at 15% 88%, rgba(255, 204, 34, 0.11), transparent 60%),
-                linear-gradient(155deg, #0d1a5c 0%, #0e1446 66%, #060b33 100%);
+                radial-gradient(ellipse 72% 70% at 86% 8%, rgba(56, 94, 255, 0.58), transparent 60%),
+                radial-gradient(ellipse 46% 42% at 8% 92%, rgba(255, 204, 34, 0.16), transparent 62%),
+                linear-gradient(155deg, #0a1452 0%, #0b1140 58%, #040724 100%);
             color: #ffffff;
             position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+            background-size: 46px 46px;
+            mask-image: radial-gradient(ellipse 85% 85% at 50% 38%, #000 35%, transparent 92%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 38%, #000 35%, transparent 92%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, var(--saffron) 22%, #3b5bff 55%, #10b981 82%, transparent 100%);
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
         }
 
         .hero-badge {
             display: inline-flex;
             align-items: center;
-            gap: 0.48rem;
+            gap: 0.5rem;
             max-width: 100%;
-            line-height: 1.35;
+            line-height: 1.3;
             background: rgba(255, 204, 34, 0.14);
             color: #ffe066;
-            border: 1px solid rgba(255, 204, 34, 0.34);
+            border: 1.5px solid rgba(255, 204, 34, 0.45);
             font-size: 0.74rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
-            padding: 0.32rem 0.9rem;
+            letter-spacing: 0.08em;
+            padding: 0.36rem 0.95rem;
             border-radius: 9999px;
-            margin-bottom: 1.05rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 0 24px -8px rgba(255, 204, 34, 0.45);
         }
 
         .hero-live-dot {
@@ -529,29 +576,44 @@
             height: 8px;
             border-radius: 9999px;
             background: #2fd39a;
-            box-shadow: 0 0 0 4px rgba(47, 211, 154, 0.22);
+            box-shadow: 0 0 0 4px rgba(47, 211, 154, 0.28);
             flex-shrink: 0;
         }
 
         .hero h1 {
-            font-size: clamp(1.75rem, 3.85vw, 2.85rem);
-            line-height: 1.14;
-            margin-bottom: 1rem;
+            font-size: clamp(2.1rem, 4.55vw, 3.55rem);
+            line-height: 1.07;
+            margin-bottom: 1.15rem;
             color: #ffffff;
             font-weight: 800;
-            letter-spacing: -0.028em;
+            letter-spacing: -0.036em;
         }
 
-        .hero h1 span {
+        .hero h1 .hero-accent {
             color: var(--saffron);
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+        }
+
+        .hero h1 .hero-accent::after {
+            content: '';
+            position: absolute;
+            left: -2px;
+            right: -2px;
+            bottom: 0.05em;
+            height: 0.16em;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(255, 204, 34, 0.42), rgba(255, 204, 34, 0.15));
+            z-index: -1;
         }
 
         .hero p {
-            font-size: clamp(0.95rem, 1.55vw, 1.04rem);
-            color: #cbd5e1;
-            max-width: 630px;
-            line-height: 1.65;
-            margin-bottom: 1.5rem;
+            font-size: clamp(0.98rem, 1.55vw, 1.08rem);
+            color: #dbe4ff;
+            max-width: 610px;
+            line-height: 1.62;
+            margin-bottom: 1.65rem;
         }
 
         .hero p strong {
@@ -560,44 +622,102 @@
 
         .hero-buttons {
             display: flex;
-            gap: 0.72rem;
+            gap: 0.78rem;
             flex-wrap: wrap;
-            margin-bottom: 0.5rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .hero-buttons .btn {
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            padding: 0.84rem 1.5rem;
+        }
+
+        .hero-buttons .btn-saffron {
+            box-shadow: 0 6px 0 0 rgba(180, 130, 0, 0.55), 0 16px 32px -12px rgba(255, 204, 34, 0.55);
+        }
+
+        .hero-buttons .btn-saffron:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 0 rgba(180, 130, 0, 0.55), 0 20px 36px -12px rgba(255, 204, 34, 0.65);
+        }
+
+        .hero-buttons .btn-saffron:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 0 rgba(180, 130, 0, 0.55);
+        }
+
+        .hero-trust-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.65rem 1.15rem;
+            margin-top: 0.25rem;
+        }
+
+        .hero-trust-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #cbd5f5;
+            letter-spacing: -0.005em;
+        }
+
+        .hero-trust-check {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            background: rgba(47, 211, 154, 0.18);
+            border: 1px solid rgba(47, 211, 154, 0.45);
+            color: #4eeab3;
+            font-size: 0.68rem;
+            font-weight: 900;
+            flex-shrink: 0;
         }
 
         .hero-stats-seam-wrap {
             position: relative;
             z-index: 6;
-            margin-top: -2.85rem;
-            margin-bottom: 0.5rem;
+            margin-top: -3.2rem;
+            margin-bottom: 0.75rem;
         }
 
         .hero-stats {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             background: #ffffff;
-            border: 1px solid #e2e6ef;
-            border-radius: 18px;
-            box-shadow: 0 18px 44px -18px rgba(14, 20, 70, 0.2);
+            border: 1.5px solid #cbd3e6;
+            border-radius: 20px;
+            box-shadow: 0 10px 0 -4px rgba(14, 20, 70, 0.08), 0 26px 56px -20px rgba(6, 11, 51, 0.34);
             overflow: hidden;
         }
 
         .stat-item {
             display: flex;
             flex-direction: column;
-            padding: 1.15rem 1.35rem;
+            padding: 1.3rem 1.45rem;
             min-width: 0;
-            border-right: 1px solid #eaeef8;
+            border-right: 1.5px solid #e5e9f4;
+            transition: background 0.16s ease;
+        }
+
+        .stat-item:hover {
+            background: #f8faff;
         }
 
         .stat-item::before {
             content: '';
             display: block;
-            width: 26px;
-            height: 3px;
+            width: 34px;
+            height: 4px;
             border-radius: 9999px;
             background: var(--blue);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.58rem;
         }
 
         .stat-item:nth-child(2)::before { background: var(--green); }
@@ -610,31 +730,32 @@
 
         .stat-num {
             font-family: 'JetBrains Mono', ui-monospace, monospace;
-            font-size: 1.38rem;
+            font-size: clamp(1.55rem, 2.4vw, 2.05rem);
             font-weight: 700;
             font-variant-numeric: tabular-nums;
             color: var(--navy);
-            line-height: 1.2;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
         }
 
         .stat-label {
-            font-size: 0.8rem;
-            color: var(--text-light);
-            font-weight: 600;
-            margin-top: 0.24rem;
+            font-size: 0.82rem;
+            color: var(--text-medium);
+            font-weight: 700;
+            margin-top: 0.3rem;
         }
 
         /* Predictor Filter Toolbar */
         .predictor-toolbar {
             background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 1rem 1.1rem;
-            margin-bottom: 2.25rem;
-            box-shadow: 0 4px 16px -10px rgba(14, 20, 70, 0.1);
+            border: 1.5px solid #cbd3e6;
+            border-radius: 18px;
+            padding: 1.1rem 1.2rem;
+            margin-bottom: 2.35rem;
+            box-shadow: 0 8px 0 -4px rgba(14, 20, 70, 0.05), 0 14px 30px -16px rgba(14, 20, 70, 0.16);
             display: flex;
             flex-direction: column;
-            gap: 0.85rem;
+            gap: 0.9rem;
         }
 
         .predictor-toolbar-top {
@@ -698,7 +819,7 @@
         .filter-chips {
             display: flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.36rem;
             flex-wrap: wrap;
         }
 
@@ -708,10 +829,12 @@
             border: 1px solid var(--border-color);
             color: var(--text-medium);
             font-family: inherit;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 700;
-            padding: 0.36rem 0.82rem;
+            padding: 0.34rem 0.68rem;
             border-radius: 9999px;
+            white-space: nowrap;
+            flex-shrink: 0;
             cursor: pointer;
             transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
         }
@@ -723,9 +846,10 @@
         }
 
         .filter-chip.active {
-            background: var(--navy);
-            border-color: var(--navy);
+            background: var(--blue);
+            border-color: var(--blue);
             color: #ffffff;
+            box-shadow: 0 4px 12px -4px rgba(36, 71, 214, 0.55);
         }
 
         .predictor-empty-state {
@@ -751,19 +875,38 @@
             gap: 1rem;
         }
 
+        .predictor-cards-grid.predictor-cards-grid--3col {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .predictor-cards-grid.predictor-cards-grid--4col {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .predictor-card-link.predictor-card-link--hub {
+            background: linear-gradient(155deg, #f4f7ff 0%, #eef1ff 100%);
+            border: 1.5px dashed #9fb0f0;
+        }
+
+        .predictor-card-link.predictor-card-link--hub:hover {
+            border-style: solid;
+            border-color: var(--blue);
+            background: #eef1ff;
+        }
+
         .predictor-card-link {
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             align-items: stretch;
             background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 15px;
-            padding: 1.25rem 1.2rem 1.1rem;
+            border: 1.5px solid #d5dceb;
+            border-radius: 16px;
+            padding: 1.3rem 1.25rem 1.12rem;
             text-decoration: none;
             color: inherit;
-            box-shadow: 0 2px 8px rgba(14, 20, 70, 0.03);
-            transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+            box-shadow: 0 3px 0 0 rgba(14, 20, 70, 0.04);
+            transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
             position: relative;
             overflow: hidden;
             min-width: 0;
@@ -775,16 +918,16 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 3.5px;
+            height: 4px;
             background: linear-gradient(90deg, var(--blue), #5b78f6);
             opacity: 0;
-            transition: opacity 0.2s ease;
+            transition: opacity 0.18s ease;
         }
 
         .predictor-card-link:hover {
-            border-color: #b8c4f4;
-            box-shadow: 0 14px 28px -14px rgba(14, 20, 70, 0.22);
-            transform: translateY(-2px);
+            border-color: var(--blue);
+            box-shadow: 0 6px 0 0 rgba(36, 71, 214, 0.16), 0 18px 34px -14px rgba(14, 20, 70, 0.25);
+            transform: translateY(-3px);
         }
 
         .predictor-card-link:hover::before {
@@ -913,12 +1056,8 @@
         .predictor-card-desc {
             font-size: 0.85rem;
             color: var(--text-light);
-            line-height: 1.48;
+            line-height: 1.5;
             margin-top: 0.2rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
         }
 
         .predictor-card-cta {
@@ -1153,20 +1292,21 @@
 
         .faq-item {
             background: #ffffff;
-            border: 1px solid var(--border-color);
+            border: 1.5px solid #d5dceb;
             border-radius: 16px;
             overflow: hidden;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
         }
 
         .faq-item:hover {
-            border-color: #b8c4f4;
-            box-shadow: 0 8px 20px -12px rgba(14, 20, 70, 0.18);
+            border-color: #9bb0f2;
+            box-shadow: 0 10px 22px -12px rgba(14, 20, 70, 0.2);
         }
 
         .faq-item.active {
-            border-color: #b8c4f4;
-            box-shadow: 0 10px 24px -14px rgba(14, 20, 70, 0.2);
+            border-color: var(--blue);
+            border-left-width: 5px;
+            box-shadow: 0 12px 26px -14px rgba(36, 71, 214, 0.24);
             background: #ffffff;
         }
 
@@ -1256,21 +1396,41 @@
             line-height: 1.6;
         }
 
-        /* CTA Banner (Unified Deep Navy System) */
+        /* CTA Banner (Bold Deep Navy System + Grid Texture) */
         .cta {
             background:
-                radial-gradient(ellipse 65% 80% at 90% 15%, rgba(36, 71, 214, 0.45), transparent 60%),
-                linear-gradient(135deg, #0d1a5c 0%, #0e1446 100%);
+                radial-gradient(ellipse 68% 90% at 92% 10%, rgba(56, 94, 255, 0.56), transparent 60%),
+                radial-gradient(ellipse 40% 60% at 6% 90%, rgba(255, 204, 34, 0.14), transparent 60%),
+                linear-gradient(135deg, #0a1452 0%, #0b1140 60%, #040724 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
             color: #ffffff;
-            padding: 2.65rem 2.4rem;
-            border-radius: 20px;
-            box-shadow: 0 22px 46px -22px rgba(14, 20, 70, 0.55);
+            padding: 3rem 2.6rem;
+            border-radius: 22px;
+            box-shadow: 0 10px 0 -4px rgba(14, 20, 70, 0.16), 0 26px 56px -20px rgba(6, 11, 51, 0.65);
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 1.4rem;
-            margin: 1rem 0 3.5rem;
+            gap: 1.5rem;
+            margin: 1rem 0 3.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+            background-size: 38px 38px;
+            pointer-events: none;
+        }
+
+        .cta > * {
+            position: relative;
+            z-index: 1;
         }
 
         .cta-content {
@@ -1315,6 +1475,10 @@
             .predictor-cards-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
             }
+
+            .predictor-cards-grid.predictor-cards-grid--4col {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         @media (max-width: 1024px) {
@@ -1338,7 +1502,9 @@
         }
 
         @media (max-width: 768px) {
-            .predictor-cards-grid {
+            .predictor-cards-grid,
+            .predictor-cards-grid.predictor-cards-grid--3col,
+            .predictor-cards-grid.predictor-cards-grid--4col {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 0.85rem;
             }
@@ -1367,22 +1533,22 @@
 
         .journey-step {
             background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-top: 3px solid var(--blue);
-            border-radius: 14px;
-            padding: 1.05rem 1.1rem;
+            border: 1.5px solid #d5dceb;
+            border-top: 4px solid var(--blue);
+            border-radius: 16px;
+            padding: 1.15rem 1.18rem;
             display: flex;
             flex-direction: column;
-            gap: 0.28rem;
+            gap: 0.34rem;
             position: relative;
-            box-shadow: 0 2px 10px rgba(14, 20, 70, 0.03);
+            box-shadow: 0 3px 0 0 rgba(14, 20, 70, 0.04);
             transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
         }
 
         .journey-step:hover {
-            border-color: var(--blue-border);
-            box-shadow: 0 12px 26px -14px rgba(14, 20, 70, 0.2);
-            transform: translateY(-2px);
+            border-color: var(--blue);
+            box-shadow: 0 6px 0 0 rgba(36, 71, 214, 0.14), 0 16px 30px -14px rgba(14, 20, 70, 0.24);
+            transform: translateY(-3px);
         }
 
         .journey-step.js-em { border-top-color: var(--green); }
@@ -1391,7 +1557,7 @@
 
         .journey-num {
             font-family: 'JetBrains Mono', ui-monospace, monospace;
-            font-size: 0.69rem;
+            font-size: 0.68rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
@@ -1399,7 +1565,21 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            margin-bottom: 0.12rem;
         }
+
+        .journey-num-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.16rem 0.5rem;
+            border-radius: 999px;
+            background: var(--blue-soft);
+            color: var(--blue-dark);
+        }
+
+        .journey-step.js-em .journey-num-badge { background: var(--green-soft); color: var(--green); }
+        .journey-step.js-pu .journey-num-badge { background: var(--purple-soft); color: var(--purple); }
+        .journey-step.js-am .journey-num-badge { background: var(--amber-soft); color: var(--amber); }
 
         .journey-step.js-em .journey-num { color: var(--green); }
         .journey-step.js-pu .journey-num { color: var(--purple); }
@@ -1464,15 +1644,15 @@
 
         .platform-feature-card {
             background: var(--surface-card);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 1.55rem;
+            border: 1.5px solid #d5dceb;
+            border-radius: 20px;
+            padding: 1.65rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 4px 16px -8px rgba(14, 20, 70, 0.08);
+            box-shadow: 0 4px 0 0 rgba(14, 20, 70, 0.045), 0 12px 28px -18px rgba(14, 20, 70, 0.18);
             transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
         }
 
@@ -1482,7 +1662,7 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 4px;
+            height: 6px;
             background: var(--blue);
         }
 
@@ -1491,10 +1671,14 @@
         .platform-feature-card.pf-purple::before { background: var(--purple); }
 
         .platform-feature-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 18px 36px -18px rgba(14, 20, 70, 0.22);
-            border-color: #b8c4f4;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 0 0 rgba(36, 71, 214, 0.12), 0 22px 42px -18px rgba(14, 20, 70, 0.28);
+            border-color: var(--blue);
         }
+
+        .platform-feature-card.pf-emerald:hover { border-color: var(--green); box-shadow: 0 8px 0 0 rgba(18, 122, 71, 0.14), 0 22px 42px -18px rgba(14, 20, 70, 0.26); }
+        .platform-feature-card.pf-amber:hover { border-color: var(--amber); box-shadow: 0 8px 0 0 rgba(255, 204, 34, 0.3), 0 22px 42px -18px rgba(14, 20, 70, 0.26); }
+        .platform-feature-card.pf-purple:hover { border-color: var(--purple); box-shadow: 0 8px 0 0 rgba(106, 60, 184, 0.15), 0 22px 42px -18px rgba(14, 20, 70, 0.26); }
 
         .platform-card-top {
             display: flex;
@@ -1673,23 +1857,35 @@
             transform: translateX(2px);
         }
 
-        /* Hero Layout & Quick-Launch Panel */
+        /* Hero Layout & Bold Quick-Launch Console */
         .hero-layout {
             display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 2.35rem;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 2.65rem;
             align-items: center;
         }
 
         .hero-hub-card {
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            background: linear-gradient(170deg, rgba(16, 26, 86, 0.92) 0%, rgba(6, 11, 46, 0.96) 100%);
+            border: 1.5px solid rgba(163, 184, 255, 0.28);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border-radius: 22px;
-            padding: 1.35rem;
-            box-shadow: 0 26px 56px -22px rgba(6, 11, 51, 0.76);
+            padding: 1.35rem 1.4rem;
+            box-shadow: 0 10px 0 -4px rgba(36, 71, 214, 0.35), 0 32px 68px -20px rgba(0, 0, 0, 0.65);
+            position: relative;
+            overflow: hidden;
             min-width: 0;
+        }
+
+        .hero-hub-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--saffron) 0%, #3b5bff 55%, #2fd39a 100%);
         }
 
         .hero-hub-header {
@@ -1697,45 +1893,71 @@
             align-items: center;
             justify-content: space-between;
             gap: 0.5rem;
-            padding-bottom: 0.82rem;
-            margin-bottom: 0.85rem;
+            padding: 0.15rem 0 0.85rem;
+            margin-bottom: 0.9rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.14);
         }
 
+        .hero-hub-title-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-hub-dots {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+        }
+
+        .hero-hub-dots i {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            display: block;
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .hero-hub-dots i:nth-child(1) { background: #ff5f56; }
+        .hero-hub-dots i:nth-child(2) { background: var(--saffron); }
+        .hero-hub-dots i:nth-child(3) { background: #2fd39a; }
+
         .hero-hub-title {
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             font-weight: 800;
             color: #ffffff;
+            letter-spacing: -0.01em;
         }
 
         .hero-hub-pill {
-            font-size: 0.69rem;
+            font-size: 0.68rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
             background: var(--saffron);
             color: var(--navy);
-            padding: 0.22rem 0.62rem;
+            padding: 0.24rem 0.66rem;
             border-radius: 9999px;
             white-space: nowrap;
         }
 
         .hero-search-wrap {
             position: relative;
-            margin-bottom: 0.58rem;
+            margin-bottom: 0.65rem;
         }
 
         .hero-search-input {
             width: 100%;
-            padding: 0.62rem 0.95rem 0.62rem 2.25rem;
-            border-radius: 9999px;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            background: rgba(6, 11, 51, 0.55);
+            padding: 0.72rem 2.6rem 0.72rem 2.35rem;
+            border-radius: 12px;
+            border: 1.5px solid rgba(163, 184, 255, 0.28);
+            background: rgba(3, 6, 30, 0.78);
             color: #ffffff;
             font-family: inherit;
-            font-size: 0.83rem;
+            font-size: 0.85rem;
+            font-weight: 500;
             outline: none;
-            transition: border-color 0.16s ease, background 0.16s ease;
+            transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
         }
 
         .hero-search-input::placeholder {
@@ -1744,7 +1966,28 @@
 
         .hero-search-input:focus {
             border-color: var(--saffron);
-            background: rgba(6, 11, 51, 0.8);
+            background: rgba(3, 6, 30, 0.95);
+            box-shadow: 0 0 0 3px rgba(255, 204, 34, 0.18);
+        }
+
+        .hero-kbd {
+            position: absolute;
+            right: 0.65rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #9fb0d6;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 6px;
+            padding: 0.12rem 0.42rem;
+            pointer-events: none;
+        }
+
+        .hero-search-input:focus ~ .hero-kbd {
+            opacity: 0;
         }
 
         .hero-search-icon {
@@ -1752,45 +1995,56 @@
             left: 0.85rem;
             top: 50%;
             transform: translateY(-50%);
-            color: #9fb0d6;
+            color: var(--saffron);
             pointer-events: none;
         }
 
         .hero-quick-tags {
             display: flex;
             align-items: center;
-            gap: 0.35rem;
+            gap: 0.38rem;
             flex-wrap: wrap;
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.85rem;
         }
 
         .hero-quick-tag {
             background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #dce4f7;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #e4ebff;
             font-family: inherit;
             font-size: 0.71rem;
-            font-weight: 600;
-            padding: 0.18rem 0.55rem;
+            font-weight: 700;
+            padding: 0.22rem 0.6rem;
             border-radius: 9999px;
             cursor: pointer;
-            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
         }
 
         .hero-quick-tag:hover {
-            background: rgba(255, 204, 34, 0.18);
-            border-color: rgba(255, 204, 34, 0.45);
-            color: var(--saffron);
+            background: var(--saffron);
+            border-color: var(--saffron);
+            color: var(--navy);
+            transform: translateY(-1px);
         }
 
         .hero-hub-list {
             display: flex;
             flex-direction: column;
-            gap: 0.52rem;
+            gap: 0.56rem;
             max-height: 380px;
+            padding-right: 0.25rem;
             overflow-y: auto;
             scrollbar-width: thin;
             scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+        }
+
+        .hero-hub-list::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .hero-hub-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.24);
+            border-radius: 999px;
         }
 
         .hero-hub-item {
@@ -1798,17 +2052,17 @@
             align-items: center;
             justify-content: space-between;
             gap: 0.75rem;
-            padding: 0.7rem 0.85rem;
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 0.76rem 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 13px;
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.055);
             transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
         }
 
         .hero-hub-item:hover {
-            border-color: rgba(255, 204, 34, 0.55);
-            background: rgba(255, 255, 255, 0.12);
-            transform: translateX(3px);
+            border-color: var(--saffron);
+            background: rgba(255, 204, 34, 0.11);
+            transform: translateX(4px);
         }
 
         .hero-hub-item-left {
@@ -1819,10 +2073,11 @@
         }
 
         .hero-hub-icon {
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             border-radius: 10px;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(56, 94, 255, 0.22);
+            border: 1px solid rgba(118, 146, 255, 0.34);
             color: var(--saffron);
             display: inline-flex;
             align-items: center;
@@ -1830,25 +2085,60 @@
             flex-shrink: 0;
         }
 
+        .hero-hub-icon .icon {
+            width: 18px;
+            height: 18px;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .hero-hub-item[href="/practice"] .hero-hub-icon {
+            background: rgba(47, 211, 154, 0.18);
+            border-color: rgba(47, 211, 154, 0.4);
+            color: #4eeab3;
+        }
+
+        .hero-hub-item[href="/notes"] .hero-hub-icon {
+            background: rgba(167, 139, 250, 0.2);
+            border-color: rgba(167, 139, 250, 0.4);
+            color: #c4b5fd;
+        }
+
+        .hero-hub-item[href="#college-predictors"] .hero-hub-icon {
+            background: rgba(255, 204, 34, 0.18);
+            border-color: rgba(255, 204, 34, 0.42);
+            color: var(--saffron);
+        }
+
         .hero-hub-item strong {
             display: block;
-            font-size: 0.87rem;
+            font-size: 0.88rem;
+            font-weight: 800;
             color: #ffffff;
             line-height: 1.25;
         }
 
-        .hero-hub-item span {
+        .hero-hub-item-left > div > span {
             display: block;
             font-size: 0.75rem;
-            color: #b8c4e0;
+            color: #b8c6ea;
             line-height: 1.35;
         }
 
-        .hero-hub-arrow {
+        .hero-hub-item .hero-hub-arrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             font-weight: 800;
             color: var(--saffron);
-            font-size: 0.95rem;
+            font-size: 1.05rem;
+            line-height: 1;
             flex-shrink: 0;
+            transition: transform 0.16s ease;
+        }
+
+        .hero-hub-item:hover .hero-hub-arrow {
+            transform: translateX(3px);
         }
 
         .hero-hub-empty {
@@ -1926,6 +2216,18 @@
                 width: 100%;
             }
 
+            .hero-kbd {
+                display: none;
+            }
+
+            .hero-search-input {
+                padding-right: 0.9rem;
+            }
+
+            .hero-trust-row {
+                gap: 0.5rem 0.9rem;
+            }
+
             .hero-stats-seam-wrap {
                 margin-top: -2.2rem;
             }
@@ -1948,10 +2250,37 @@
             }
 
             .predictor-cards-grid,
+            .predictor-cards-grid.predictor-cards-grid--3col,
+            .predictor-cards-grid.predictor-cards-grid--4col,
             .journey-strip,
             .services-list {
                 grid-template-columns: minmax(0, 1fr);
                 gap: 0.85rem;
+            }
+
+            .predictor-toolbar {
+                padding: 0.85rem;
+            }
+
+            .predictor-toolbar-top {
+                gap: 0.55rem;
+            }
+
+            .predictor-result-meta {
+                width: 100%;
+                text-align: center;
+            }
+
+            .filter-chips {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 0.25rem;
+                scrollbar-width: none;
+            }
+
+            .filter-chips::-webkit-scrollbar {
+                display: none;
             }
 
             .platform-feature-card,
@@ -2111,27 +2440,36 @@
                             <span class="hero-live-dot" aria-hidden="true"></span>
                             All-in-One Education Platform &bull; 2027
                         </div>
-                        <h1>From Exam Preparation to <span>College Admission</span> &mdash; All in One Platform</h1>
+                        <h1>From Exam Prep to <span class="hero-accent">College Admission</span> &mdash; All in One Platform</h1>
                         <p>
                             Practice <strong>JEE Main, JEE Advanced &amp; BITSAT</strong> mock tests, revise with
                             open-access notes, estimate ranks &amp; colleges across 50+ cutoff-backed predictors, and
                             build your JoSAA &amp; CSAB choice list with Famral Navigator.
                         </p>
                         <div class="hero-buttons">
-                            <a href="/practice" class="btn btn-saffron">Explore Famral Practice &rarr;</a>
+                            <a href="/practice" class="btn btn-saffron">Start Free Practice &rarr;</a>
                             <a href="#college-predictors" class="btn btn-hero-glass">College Predictors</a>
                             <a href="/navigator/josaa-choice-builder" class="btn btn-hero-glass">JoSAA Choice Builder</a>
+                        </div>
+                        <div class="hero-trust-row" aria-label="Key platform highlights">
+                            <span class="hero-trust-item"><span class="hero-trust-check" aria-hidden="true">&#10003;</span> Zero-login notes</span>
+                            <span class="hero-trust-item"><span class="hero-trust-check" aria-hidden="true">&#10003;</span> 2022&ndash;2026 cutoffs</span>
+                            <span class="hero-trust-item"><span class="hero-trust-check" aria-hidden="true">&#10003;</span> Free core predictors</span>
                         </div>
                     </div>
 
                     <aside class="hero-hub-card" aria-label="Famral Platforms Quick Launch">
                         <div class="hero-hub-header">
-                            <span class="hero-hub-title">Start Your Journey</span>
+                            <span class="hero-hub-title-wrap">
+                                <span class="hero-hub-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <span class="hero-hub-title">Quick Launch</span>
+                            </span>
                             <span class="hero-hub-pill">Free 2027 Hub</span>
                         </div>
                         <div class="hero-search-wrap">
-                            <svg class="hero-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                            <input type="search" id="hero-quick-search" class="hero-search-input" placeholder="Search any exam, predictor, notes, or JoSAA..." aria-label="Filter quick launch tools">
+                            <svg class="hero-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="search" id="hero-quick-search" class="hero-search-input" placeholder="Search exams, predictors, notes..." aria-label="Filter quick launch tools">
+                            <kbd class="hero-kbd" aria-hidden="true">/</kbd>
                         </div>
                         <div class="hero-quick-tags" aria-label="Popular quick searches">
                             <button type="button" class="hero-quick-tag" data-quick-term="JEE Main">JEE Main</button>
@@ -2145,7 +2483,7 @@
                             <a href="/practice" class="hero-hub-item" data-keywords="practice mock tests jee main advanced bitsat cbt">
                                 <div class="hero-hub-item-left">
                                     <span class="hero-hub-icon" aria-hidden="true">
-                                        <svg class="icon" style="width:17px;height:17px;" stroke-width="2"><use href="#icon-check-circle"></use></svg>
+                                        <svg class="icon" viewBox="0 0 24 24" stroke-width="2"><use href="#icon-check-circle"></use></svg>
                                     </span>
                                     <div>
                                         <strong>Famral Practice</strong>
@@ -2157,7 +2495,7 @@
                             <a href="/notes" class="hero-hub-item" data-keywords="notes pdf revision formula sheets physics chemistry maths">
                                 <div class="hero-hub-item-left">
                                     <span class="hero-hub-icon" aria-hidden="true">
-                                        <svg class="icon" style="width:17px;height:17px;" stroke-width="2"><use href="#icon-layers"></use></svg>
+                                        <svg class="icon" viewBox="0 0 24 24" stroke-width="2"><use href="#icon-layers"></use></svg>
                                     </span>
                                     <div>
                                         <strong>Famral Notes</strong>
@@ -2169,7 +2507,7 @@
                             <a href="#college-predictors" class="hero-hub-item" data-keywords="college rank percentile predictor cutoffs mht cet kcet wbjee">
                                 <div class="hero-hub-item-left">
                                     <span class="hero-hub-icon" aria-hidden="true">
-                                        <svg class="icon" style="width:17px;height:17px;" stroke-width="2"><use href="#icon-chart-line"></use></svg>
+                                        <svg class="icon" viewBox="0 0 24 24" stroke-width="2"><use href="#icon-chart-line"></use></svg>
                                     </span>
                                     <div>
                                         <strong>College, Rank &amp; Percentile Predictors</strong>
@@ -2181,7 +2519,7 @@
                             <a href="/navigator" class="hero-hub-item" data-keywords="navigator josaa csab choice builder filling">
                                 <div class="hero-hub-item-left">
                                     <span class="hero-hub-icon" aria-hidden="true">
-                                        <svg class="icon" style="width:17px;height:17px;" stroke-width="2"><use href="#icon-university"></use></svg>
+                                        <svg class="icon" viewBox="0 0 24 24" stroke-width="2"><use href="#icon-university"></use></svg>
                                     </span>
                                     <div>
                                         <strong>Famral Navigator</strong>
@@ -2193,7 +2531,7 @@
                             <a href="/exam/mht-cet/registration" class="hero-hub-item" data-keywords="mht cet registration maharashtra dates fees" style="display:none;" data-search-extra="true">
                                 <div class="hero-hub-item-left">
                                     <span class="hero-hub-icon" aria-hidden="true">
-                                        <svg class="icon" style="width:17px;height:17px;" stroke-width="2"><use href="#icon-list"></use></svg>
+                                        <svg class="icon" viewBox="0 0 24 24" stroke-width="2"><use href="#icon-list"></use></svg>
                                     </span>
                                     <div>
                                         <strong>MHT CET 2027 Registration</strong>
@@ -2205,7 +2543,7 @@
                             <a href="/exams#active-registrations" class="hero-hub-item" data-keywords="exams 2027 active registrations viteee bitsat comedk" style="display:none;" data-search-extra="true">
                                 <div class="hero-hub-item-left">
                                     <span class="hero-hub-icon" aria-hidden="true">
-                                        <svg class="icon" style="width:17px;height:17px;" stroke-width="2"><use href="#icon-globe"></use></svg>
+                                        <svg class="icon" viewBox="0 0 24 24" stroke-width="2"><use href="#icon-globe"></use></svg>
                                     </span>
                                     <div>
                                         <strong>All 2027 Exam Registration Guides</strong>
@@ -2258,22 +2596,22 @@
                 <!-- 4-Stage Student Journey Strip -->
                 <div class="journey-strip" aria-label="Student Journey Across Famral">
                     <a href="/practice" class="journey-step js-em">
-                        <span class="journey-num">Step 01 &bull; Prepare <span>&rarr;</span></span>
+                        <span class="journey-num"><span class="journey-num-badge">01 &bull; Prepare</span> <span>&rarr;</span></span>
                         <strong>Practice &amp; Mock Tests</strong>
                         <span>JEE Main, JEE Advanced &amp; BITSAT CBT tests with analytics</span>
                     </a>
                     <a href="/notes" class="journey-step js-pu">
-                        <span class="journey-num">Step 02 &bull; Revise <span>&rarr;</span></span>
+                        <span class="journey-num"><span class="journey-num-badge">02 &bull; Revise</span> <span>&rarr;</span></span>
                         <strong>Notes &amp; Formula Sheets</strong>
                         <span>Free chapter-wise PCM PDFs with zero login</span>
                     </a>
                     <a href="/college-predictor" class="journey-step js-am">
-                        <span class="journey-num">Step 03 &bull; Estimate <span>&rarr;</span></span>
+                        <span class="journey-num"><span class="journey-num-badge">03 &bull; Estimate</span> <span>&rarr;</span></span>
                         <strong>Predict Ranks &amp; Colleges</strong>
                         <span>Percentile, AIR &amp; admission chances from real cutoffs</span>
                     </a>
                     <a href="/navigator" class="journey-step">
-                        <span class="journey-num">Step 04 &bull; Admit <span>&rarr;</span></span>
+                        <span class="journey-num"><span class="journey-num-badge">04 &bull; Admit</span> <span>&rarr;</span></span>
                         <strong>Navigator &amp; Counselling</strong>
                         <span>Build Dream, Target &amp; Safe JoSAA/CSAB lists</span>
                     </a>
@@ -2462,7 +2800,7 @@
                     </div>
                     <a href="/percentile-predictor" class="section-view-all">Percentile Guide &rarr;</a>
                 </div>
-                <div class="predictor-cards-grid">
+                <div class="predictor-cards-grid predictor-cards-grid--4col">
 
                     <!-- JEE Main Percentile Predictor -->
                     <a href="/exam/jee-main/percentile-predictor" class="predictor-card-link">
@@ -2526,7 +2864,7 @@
                         </div>
                         <a href="/rank-predictor" class="section-view-all">All Rank Predictors &rarr;</a>
                     </div>
-                    <div class="predictor-cards-grid">
+                    <div class="predictor-cards-grid predictor-cards-grid--3col">
 
                         <a href="/exam/jee-main/rank-predictor" class="predictor-card-link">
                             <div class="predictor-card-body">
@@ -2708,6 +3046,16 @@
                             <div class="predictor-card-cta">Predict Now</div>
                         </a>
 
+                        <a href="/rank-predictor" class="predictor-card-link predictor-card-link--hub">
+                            <div class="predictor-card-body">
+                                <div class="predictor-card-state state-india">All India</div>
+                                <h3 class="predictor-card-title">Explore All Rank Predictors</h3>
+                                <p class="predictor-card-desc">Browse every national and state rank estimator on
+                                    Famral in one directory.</p>
+                            </div>
+                            <div class="predictor-card-cta">View Directory</div>
+                        </a>
+
                     </div>
                 </div>
 
@@ -2723,7 +3071,7 @@
                     <div class="predictor-toolbar-top">
                         <div class="predictor-search-box">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                            <input type="search" id="college-predictor-search" class="predictor-search-input" placeholder="Filter 51 college predictors by exam, state, or institute (e.g. MHT CET, NIT, Delhi, REAP)..." aria-label="Filter college predictors">
+                            <input type="search" id="college-predictor-search" class="predictor-search-input" placeholder="Search 51 predictors (JEE, NIT)..." aria-label="Filter college predictors">
                         </div>
                         <span class="predictor-result-meta" id="college-predictor-count">Showing 51 predictors</span>
                     </div>
@@ -2753,7 +3101,7 @@
                         </div>
                         <a href="/college-predictor" class="section-view-all">All College Predictors &rarr;</a>
                     </div>
-                    <div class="predictor-cards-grid">
+                    <div class="predictor-cards-grid predictor-cards-grid--3col">
 
                         <a href="/exam/jee-main/college-predictor" class="predictor-card-link">
                             <div class="predictor-card-body">
@@ -2943,7 +3291,7 @@
                     <h2 class="section-title">State Level College Predictors</h2>
                     <p class="section-subtitle">Predict B.Tech, Diploma, and Degree admission chances for state
                         government &amp; private engineering colleges.</p>
-                    <div class="predictor-cards-grid">
+                    <div class="predictor-cards-grid predictor-cards-grid--3col">
 
                         <a href="/exam/mht-cet/college-predictor" class="predictor-card-link">
                             <div class="predictor-card-body">
@@ -3297,7 +3645,7 @@
                     <div class="service-box">
                         <div class="service-box-head">
                             <span class="service-icon" aria-hidden="true">
-                                <svg class="icon">
+                                <svg class="icon" viewBox="0 0 24 24">
                                     <use href="#icon-list"></use>
                                 </svg>
                             </span>
@@ -3311,7 +3659,7 @@
                     <div class="service-box">
                         <div class="service-box-head">
                             <span class="service-icon" aria-hidden="true">
-                                <svg class="icon">
+                                <svg class="icon" viewBox="0 0 24 24">
                                     <use href="#icon-check-circle"></use>
                                 </svg>
                             </span>
@@ -3325,7 +3673,7 @@
                     <div class="service-box">
                         <div class="service-box-head">
                             <span class="service-icon" aria-hidden="true">
-                                <svg class="icon">
+                                <svg class="icon" viewBox="0 0 24 24">
                                     <use href="#icon-chart-line"></use>
                                 </svg>
                             </span>
@@ -3339,7 +3687,7 @@
                     <div class="service-box">
                         <div class="service-box-head">
                             <span class="service-icon" aria-hidden="true">
-                                <svg class="icon">
+                                <svg class="icon" viewBox="0 0 24 24">
                                     <use href="#icon-globe"></use>
                                 </svg>
                             </span>
@@ -3364,7 +3712,7 @@
 
                     <div class="service-box">
                         <span class="service-icon" aria-hidden="true">
-                            <svg class="icon">
+                            <svg class="icon" viewBox="0 0 24 24">
                                 <use href="#icon-chart-line"></use>
                             </svg>
                         </span>
@@ -3375,7 +3723,7 @@
 
                     <div class="service-box">
                         <span class="service-icon" aria-hidden="true">
-                            <svg class="icon">
+                            <svg class="icon" viewBox="0 0 24 24">
                                 <use href="#icon-scale"></use>
                             </svg>
                         </span>
@@ -3385,7 +3733,7 @@
 
                     <div class="service-box">
                         <span class="service-icon" aria-hidden="true">
-                            <svg class="icon">
+                            <svg class="icon" viewBox="0 0 24 24">
                                 <use href="#icon-layers"></use>
                             </svg>
                         </span>
@@ -3396,7 +3744,7 @@
 
                     <div class="service-box">
                         <span class="service-icon" aria-hidden="true">
-                            <svg class="icon">
+                            <svg class="icon" viewBox="0 0 24 24">
                                 <use href="#icon-university"></use>
                             </svg>
                         </span>
@@ -3407,7 +3755,7 @@
 
                     <div class="service-box">
                         <span class="service-icon" aria-hidden="true">
-                            <svg class="icon">
+                            <svg class="icon" viewBox="0 0 24 24">
                                 <use href="#icon-filter"></use>
                             </svg>
                         </span>
@@ -3418,7 +3766,7 @@
 
                     <div class="service-box">
                         <span class="service-icon" aria-hidden="true">
-                            <svg class="icon">
+                            <svg class="icon" viewBox="0 0 24 24">
                                 <use href="#icon-tag"></use>
                             </svg>
                         </span>
@@ -3429,7 +3777,7 @@
 
                     <div class="service-box">
                         <span class="service-icon" aria-hidden="true">
-                            <svg class="icon">
+                            <svg class="icon" viewBox="0 0 24 24">
                                 <use href="#icon-briefcase"></use>
                             </svg>
                         </span>
@@ -3440,7 +3788,7 @@
 
                     <div class="service-box">
                         <span class="service-icon" aria-hidden="true">
-                            <svg class="icon">
+                            <svg class="icon" viewBox="0 0 24 24">
                                 <use href="#icon-sliders"></use>
                             </svg>
                         </span>
@@ -3463,7 +3811,7 @@
 
                     <div class="service-box">
                         <span class="service-icon" aria-hidden="true">
-                            <svg class="icon">
+                            <svg class="icon" viewBox="0 0 24 24">
                                 <use href="#icon-check-circle"></use>
                             </svg>
                         </span>
@@ -3474,7 +3822,7 @@
 
                     <div class="service-box">
                         <span class="service-icon" aria-hidden="true">
-                            <svg class="icon">
+                            <svg class="icon" viewBox="0 0 24 24">
                                 <use href="#icon-university"></use>
                             </svg>
                         </span>
@@ -3485,7 +3833,7 @@
 
                     <div class="service-box">
                         <span class="service-icon" aria-hidden="true">
-                            <svg class="icon">
+                            <svg class="icon" viewBox="0 0 24 24">
                                 <use href="#icon-graduation-cap"></use>
                             </svg>
                         </span>
@@ -3499,7 +3847,7 @@
         </section>
 
         <!-- SECTION 7: FAQS ACCORDION -->
-        <section class="section" id="faqs">
+        <section class="section bg-surface" id="faqs">
             <div class="container" style="max-width: 860px;">
                 <div style="text-align: center; margin-bottom: 2.25rem;">
                     <span class="section-eyebrow">Common Questions</span>
@@ -3639,8 +3987,8 @@
                 </div>
                 <div class="cta-actions">
                     <a href="https://whatsapp.com/channel/0029VbDlNBu6LwHdql1GNU0G" target="_blank"
-                        rel="noopener noreferrer" class="btn btn-white">
-                        JEE Updates
+                        rel="noopener noreferrer" class="btn btn-saffron">
+                        JEE Updates &rarr;
                     </a>
                     <a href="https://whatsapp.com/channel/0029Vb8NSw9DZ4LXxr89AW44" target="_blank"
                         rel="noopener noreferrer" class="btn btn-outline-white">
@@ -3656,7 +4004,7 @@
     <!-- Shared Global Footer injected by common.js -->
     <div id="footer-placeholder"></div>
 
-    <script src="/common.js"></script>
+    <script src="/common.js?v=2"></script>
 
     <!-- Interactive Scripts -->
     <script>
@@ -3752,7 +4100,7 @@
                         matchEl.innerHTML = `
                             <div class="hero-hub-item-left">
                                 <span class="hero-hub-icon" aria-hidden="true">
-                                    <svg class="icon" style="width:17px;height:17px;" stroke-width="2"><use href="#icon-chart-line"></use></svg>
+                                    <svg class="icon" viewBox="0 0 24 24" stroke-width="2"><use href="#icon-chart-line"></use></svg>
                                 </span>
                                 <div>
                                     <strong></strong>
@@ -3777,6 +4125,16 @@
 
         if (heroSearchInput && heroHubItems.length) {
             heroSearchInput.addEventListener('input', () => runHeroSearch(heroSearchInput.value));
+            document.addEventListener('keydown', (e) => {
+                if (e.key === '/' && document.activeElement !== heroSearchInput && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+                    e.preventDefault();
+                    heroSearchInput.focus();
+                } else if (e.key === 'Escape' && document.activeElement === heroSearchInput) {
+                    heroSearchInput.value = '';
+                    runHeroSearch('');
+                    heroSearchInput.blur();
+                }
+            });
             heroQuickTags.forEach(tag => {
                 tag.addEventListener('click', () => {
                     const term = tag.getAttribute('data-quick-term') || '';
@@ -3862,10 +4220,6 @@
                 applyCollegePredictorFilter();
             });
         }
-    </script>
-
-    <!-- Interaction delayed loader for Google Adsense, Analytics & OneSignal -->
-    <script>
     </script>
 </body>
 

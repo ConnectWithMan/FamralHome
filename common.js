@@ -160,15 +160,36 @@
             top: calc(100% + 0.45rem);
             left: 0;
             background: #ffffff;
+            background-color: #ffffff;
             border: 1px solid #e2e6ef;
             border-radius: 14px;
             padding: 0.4rem;
-            box-shadow: 0 18px 40px -16px rgba(14, 20, 70, 0.25), 0 4px 12px -4px rgba(14, 20, 70, 0.08);
-            z-index: 1000;
+            box-shadow: 0 20px 44px -14px rgba(14, 20, 70, 0.28), 0 6px 14px -4px rgba(14, 20, 70, 0.1);
+            z-index: 1200;
+            isolation: isolate;
             min-width: 264px;
             max-height: 480px;
             overflow-y: auto;
-            animation: famralFadeIn 0.15s ease-out;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
+            opacity: 1;
+            animation: famralFadeIn 0.14s ease-out;
+        }
+
+        nav.navbar .dropdown-menu::-webkit-scrollbar,
+        nav.navbar .nav-links-wrapper::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        nav.navbar .dropdown-menu::-webkit-scrollbar-track,
+        nav.navbar .nav-links-wrapper::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        nav.navbar .dropdown-menu::-webkit-scrollbar-thumb,
+        nav.navbar .nav-links-wrapper::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 999px;
         }
 
         nav.navbar .dropdown-menu.show {
@@ -183,9 +204,11 @@
         }
 
         .dropdown-toggle .famral-icon {
-            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.16s ease;
+            transform-origin: center center;
             pointer-events: none;
-            display: inline-block;
+            display: inline-flex;
+            flex-shrink: 0;
         }
 
         .dropdown-toggle[aria-expanded="true"] .famral-icon {
@@ -218,11 +241,9 @@
 
         @keyframes famralFadeIn {
             from {
-                opacity: 0;
                 transform: translateY(4px);
             }
             to {
-                opacity: 1;
                 transform: translateY(0);
             }
         }
@@ -387,6 +408,7 @@
         footer.site-footer .footer-links-grid a.footer-highlight-link {
             color: var(--cm-saffron);
             font-weight: 700;
+            white-space: nowrap;
         }
 
         footer.site-footer .footer-content {
@@ -458,17 +480,27 @@
         }
 
         /* Responsive Breakpoints */
-        @media (max-width: 1200px) {
+        @media (max-width: 1024px) {
             footer.site-footer .footer-links-grid {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 2rem;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1.75rem;
             }
         }
 
-        @media (max-width: 992px) {
+        @media (max-width: 768px) {
             footer.site-footer .footer-links-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 2rem;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1.6rem 1.25rem;
+            }
+
+            footer.site-footer .footer-links-grid > div:last-child {
+                grid-column: 1 / -1;
+            }
+
+            footer.site-footer .footer-links-grid > div:last-child ul {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: 1.25rem;
             }
         }
 
@@ -522,6 +554,8 @@
                 max-height: calc(100vh - 65px);
                 max-height: calc(100dvh - 65px);
                 overflow-y: auto;
+                scrollbar-width: thin;
+                scrollbar-color: #cbd5e1 transparent;
                 -webkit-overflow-scrolling: touch;
                 overscroll-behavior: contain;
                 z-index: 1001;
@@ -637,8 +671,17 @@
             }
 
             footer.site-footer .footer-links-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 1.35rem 1rem;
+            }
+
+            footer.site-footer .footer-links-grid a {
+                font-size: 0.81rem;
+            }
+
+            footer.site-footer .footer-links-grid a.footer-highlight-link {
+                font-size: 0.77rem;
+                white-space: nowrap;
             }
 
             footer.site-footer .footer-content {
@@ -824,7 +867,7 @@
                         <li><a href="/exam/comedk/college-predictor">COMEDK Predictor</a></li>
                         <li><a href="/exam/kcet/college-predictor">KCET Predictor</a></li>
                         <li><a href="/exam/wbjee/college-predictor">WBJEE Predictor</a></li>
-                        <li><a href="/college-predictor" class="footer-highlight-link">All College Predictors &rarr;</a></li>
+                        <li><a href="/college-predictor" class="footer-highlight-link">All College Predictors&nbsp;&rarr;</a></li>
                     </ul>
                 </div>
 
@@ -1066,7 +1109,7 @@
         }
 
         // Active link highlighting
-        const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+        const currentPath = window.location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '') || '/';
         const allNavLinks = document.querySelectorAll('.nav-links-wrapper a');
         allNavLinks.forEach(link => {
             const href = link.getAttribute('href');
